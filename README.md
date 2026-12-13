@@ -1,33 +1,39 @@
-# Rainbow bases and related problems
+# Rota’s basis conjecture and related problems
 
-Yan-cheng Lin · [ORCID](https://orcid.org/0009-0000-8474-1268) · Drafts of 13–14 December 2026
+**Yan-cheng Lin** · [ORCID](https://orcid.org/0009-0000-8474-1268) · Preprints, 13–14 December 2026
 
-This collection studies exact rainbow decompositions, their obstructions, and related questions about matroid intersection. The last paper concerns invariant spaces on paths. The general form of Rota's basis conjecture remains open in this work.
+Write *n* bases of a rank-*n* matroid as the rows of a square. Can we permute each row so that every column is a basis? Rota’s conjecture asks for this in full generality. These papers treat special cases, count solutions and study what happens when some entries or entire column sets are prescribed.
 
-These are private working manuscripts. The [Lean companion](lean/README.md) proves the main statements of 01, 03, 04, 06, 09, 10 and 11 in the models described there. Paper 02 uses the published dense triangle decomposition theorem as an explicit input. Paper 08 has verified finite reductions and certificate checkers. Papers 05 and 07 have partial proofs. See the [declarations](lean/RotaSeries/Audit.lean) and [reference audit](lean/audit.json).
+## Suggested reading order
 
-| Paper | Manuscript | Source | Pages |
-|---|---|---|---:|
-| 01 | [The lattice of rainbow bases in a matroid and a polynomial bound for repeated decompositions](papers/01/main.pdf) | [TeX](papers/01/main.tex) | 4 |
-| 02 | [Rota's basis conjecture with a linear bound on the excess of parallel classes](papers/02/main.pdf) | [TeX](papers/02/main.tex) | 4 |
-| 03 | [Common colourings of two matroids when one is paving](papers/03/main.pdf) | [TeX](papers/03/main.tex) | 4 |
-| 04 | [Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids](papers/04/main.pdf) | [TeX](papers/04/main.tex) | 10 |
-| 05 | [Rainbow Spanning Trees from Hamilton Paths of Bounded Edge Multiplicity](papers/05/main.pdf) | [TeX](papers/05/main.tex) | 16 |
-| 06 | [Rota's basis conjecture for three repeated bases](papers/06/main.pdf) | [TeX](papers/06/main.tex) | 5 |
-| 07 | [Prescribed Columns and Sparse Completion for Random Matroid Bases](papers/07/main.pdf) | [TeX](papers/07/main.tex) | 9 |
-| 08 | [Completing Two Rows or Two Columns of a Rainbow Tree Array](papers/08/main.pdf) | [TeX](papers/08/main.tex) | 6 |
-| 09 | [Graphic counterexamples to Chow's rectangular basis conjecture up to width n−2](papers/09/main.pdf) | [TeX](papers/09/main.tex) | 3 |
-| 10 | [When Removable Bases Form a Matroid](papers/10/main.pdf) | [TeX](papers/10/main.tex) | 5 |
-| 11 | [Synchrony and Antisynchrony on a Path](papers/11/main.pdf) | [TeX](papers/11/main.tex) | 4 |
+Start with [random bases and sparse completion](papers/07/main.pdf). For arbitrary finite matroids, [the rainbow basis lattice](papers/01/main.pdf) gives a decomposition after sufficiently many copies. For a single copy, [the parallel class bound](papers/02/main.pdf) gives an exact result when the number of classes is close to the rank.
 
-A [short alternative for paper 04](papers/04/short/main.pdf) covers the first theorem alone. The main manuscript is the recommended version.
+The first column gives the reading order. The paper numbers are stable identifiers for the manuscripts and Lean files.
 
-## Paths and random bases
+| Order | Paper | Manuscript (PDF) | Pages | Sources |
+|---:|:---:|---|---:|---|
+| 1 | 07 | [Prescribed Columns and Sparse Completion for Random Matroid Bases](papers/07/main.pdf) | 9 | [TeX](papers/07/main.tex) · [Lean](lean/RotaSeries/P07/Companion.lean) |
+| 2 | 01 | [The lattice of rainbow bases in a matroid and a polynomial bound for repeated decompositions](papers/01/main.pdf) | 4 | [TeX](papers/01/main.tex) · [Lean](lean/RotaSeries/P01.lean) |
+| 3 | 02 | [Rota's basis conjecture with a linear bound on the excess of parallel classes](papers/02/main.pdf) | 4 | [TeX](papers/02/main.tex) · [Lean](lean/RotaSeries/P02.lean) |
+| 4 | 05 | [Rainbow Spanning Trees from Hamilton Paths of Bounded Edge Multiplicity](papers/05/main.pdf) | 16 | [TeX](papers/05/main.tex) · [Lean](lean/RotaSeries/P05/Companion.lean) |
+| 5 | 03 | [Common colourings of two matroids when one is paving](papers/03/main.pdf) | 4 | [TeX](papers/03/main.tex) · [Lean](lean/RotaSeries/P03.lean) |
+| 6 | 04 | [Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids](papers/04/main.pdf) | 10 | [TeX](papers/04/main.tex) · [Lean](lean/RotaSeries/P04.lean) |
+| 7 | 06 | [Rota's basis conjecture for three repeated bases](papers/06/main.pdf) | 5 | [TeX](papers/06/main.tex) · [Lean](lean/RotaSeries/P06.lean) |
+| 8 | 08 | [Completing Two Rows or Two Columns of a Rainbow Tree Array](papers/08/main.pdf) | 6 | [TeX](papers/08/main.tex) · [Lean](lean/RotaSeries/P08.lean) |
+| 9 | 09 | [Graphic counterexamples to Chow's rectangular basis conjecture up to width n−2](papers/09/main.pdf) | 3 | [TeX](papers/09/main.tex) · [Lean](lean/RotaSeries/P09.lean) |
+| 10 | 10 | [When Removable Bases Form a Matroid](papers/10/main.pdf) | 5 | [TeX](papers/10/main.tex) · [Lean](lean/RotaSeries/P10.lean) |
+| 11 | 11 | [Synchrony and Antisynchrony on a Path](papers/11/main.pdf) | 4 | [TeX](papers/11/main.tex) · [Lean](lean/RotaSeries/P11.lean) |
 
-[Paper 05](papers/05/main.pdf) counts ordinary rainbow tree arrays for paths of bounded edge multiplicity. Its last example has many solutions, yet almost every cell misses the original edge set prescribed for its column. [Paper 07](papers/07/main.pdf) asks when one can keep those prescriptions, even under sparse partial assignments. The exchange method of 02 supplies sampling laws for arbitrary matroids. The two papers use related changes of measure to retain exact marginals.
+Paper 11 concerns invariant spaces on paths. The [short version of paper 04](papers/04/short/main.pdf) covers only its first theorem.
 
-## Reading and reproducing the examples
+## Two ways to arrange a family of trees
 
-Each paper is self-contained. Run \`tectonic main.tex\` in its directory, or compile twice with a recent LaTeX distribution. The bibliography is included in the source. The [finite checks](checks/) use Python and illustrate selected steps. They are independent of the PDF build.
+[Paper 05](papers/05/main.pdf) counts rainbow spanning tree decompositions of Hamilton paths of bounded edge multiplicity. Some families have many such decompositions even though almost every cell misses its prescribed column set. [Paper 07](papers/07/main.pdf) gives conditions under which every column can recover its prescribed set and every sufficiently sparse legal partial filling extends to a solution.
 
-The version and author information for this collection are in [CITATION.cff](CITATION.cff). For a specific paper, cite its own title and the corresponding version.
+## Proofs and reproducibility
+
+The [Lean guide](lean/README.md) states the hypotheses and scope of each formalization. The main results of 01, 03, 04, 06, 09, 10 and 11 are checked in the models described there. Paper 02 takes a published triangle decomposition theorem as an explicit hypothesis. Paper 08 checks the finite reductions and certificates, with the running-time argument in the manuscript. Papers 05 and 07 have partial Lean proofs. The general conjecture remains open in this collection.
+
+- [Audited declarations](lean/RotaSeries/Audit.lean) · [Dependency report and source hashes](lean/audit.json) · [Finite examples](checks/README.md)
+- To build a manuscript, run `tectonic main.tex` in its directory. Each source includes its bibliography.
+- For a citation, use the title and date of the individual preprint. [Collection metadata](CITATION.cff)
