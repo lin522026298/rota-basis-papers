@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "For a specific manuscript, cite the title and version printed in its PDF."
+title: "Rainbow bases and related problems"
+authors:
+  - family-names: Lin
+    given-names: Yan-cheng
+    orcid: "https://orcid.org/0009-0000-8474-1268"
+    affiliation: "Anhui University of Chinese Medicine"
+repository-code: "https://github.com/lin522026298/rota-basis-papers"
+version: "0.1.0-draft"

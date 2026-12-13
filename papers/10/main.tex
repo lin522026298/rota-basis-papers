@@ -1,0 +1,337 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={When Removable Bases Form a Matroid}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[When Removable Bases Form a Matroid]{When Removable Bases Form a Matroid}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 05B35; Secondary 52B40, 05C15}
+\keywords{Matroid base polytope, complementary bases, laminar families, equitable partitions, rainbow bases}
+\begin{document}
+\begin{abstract}
+Given a multiset partitionable into $m$ bases of a finite matroid, call
+a basis removable if deleting it leaves a partition into $m-1$ bases.
+We characterize the matroids for which the removable bases always form
+the bases of a matroid on the labelled copies. It suffices to test $m=2$.
+The criterion is that, in each connected component, the bipartitions
+of the ground set defined by facets of the base polytope are pairwise
+compatible. Crossing facets give two bases witnessing an exchange
+failure. In the compatible case a laminar family of lower and upper
+bounds describes every removal, and any colouring can be balanced
+simultaneously across all parts.
+\end{abstract}
+\maketitle
+
+\section{Which basis can we take first?}
+
+Suppose a graph is the union of two edge-disjoint spanning trees.
+Choosing the first tree leaves the second one no freedom. Even on $K_4$
+the possible first trees have an unexpected property. They are exactly
+the spanning paths, and they fail the basis exchange axiom. To see
+this, write $ij$ for the edge joining $i$ and $j$ and take
+\[
+ A=\{24,12,34\},\qquad B=\{24,14,13\}.
+\]
+To replace $13$ in $B$ by an edge of $A\setminus B$, one can either
+insert $12$, forming a triangle, or insert $34$, forming a star whose
+complement is a triangle.
+
+We give a criterion for this phenomenon using two rank inequalities.
+The proof will explain the two triangles in the example.
+
+Let $M$ be a finite matroid on $E$ of rank $r$, with rank function
+$r_M$. A multiset of elements of $E$ will be given by a finite set $S$
+of labels and a map $\pi\colon S\to E$. A basis on $S$ is a set of
+labels mapped bijectively onto a basis of $M$. In particular, different
+occurrences of the same element are distinguishable. Suppose that $S$
+has a partition into $m\geq 1$ bases. A basis $B\subseteq S$ is
+\emph{removable} if $S\setminus B$ has a partition into $m-1$ bases.
+Write $\mathcal R_m(S)$ for this nonempty family. For $m=2$ these are
+the bases whose complements are also bases.
+
+For a connected component $D$ of $M$, work in the restriction $M|D$.
+A \emph{flacet} is a nonempty proper flat $F\subset D$ whose rank
+inequality defines a facet of the base polytope. Two bipartitions
+$\{F,D\setminus F\}$ and $\{G,D\setminus G\}$ are \emph{compatible}
+if at least one of
+\begin{equation}\label{eq:four}
+ F\cap G,\quad G\setminus F,\quad F\setminus G,\quad
+ D\setminus(F\cup G)
+\end{equation}
+is empty. Otherwise they \emph{cross}. A facet given by a coordinate
+bound yields a singleton side, which is compatible with every bipartition.
+
+\begin{theorem}\label{th:criterion}
+For a finite matroid $M$, the following conditions are equivalent.
+\begin{enumerate}
+\item For every $m\geq 1$ and every $S$ partitionable into $m$ bases,
+$\mathcal R_m(S)$ is the set of bases of a matroid on $S$.
+\item The assertion in (1) holds for $m=2$.
+\item In each connected component the bipartitions defined by its
+flacets are pairwise compatible.
+\end{enumerate}
+In (2) it suffices to allow at most two occurrences of each element.
+\end{theorem}
+
+The compatibility in the theorem concerns the four sets
+in~\eqref{eq:four}. Compatibility of hyperplane splits of a hypersimplex,
+as in Joswig and Schr\"oter~\cite{JS}, is a different condition.
+Our positive direction uses a laminar family, meaning that two of
+its members are disjoint or one contains the other. In the usual
+presentation of a laminar matroid one imposes upper bounds on the
+members of such a family~\cite{FO}. Here the choice of a side of each
+bipartition naturally introduces lower bounds as well.
+
+The distinction between a single chosen basis and a complete partition
+also arises in rainbow basis problems. If the labels have $r$ colours
+of size $m$ each, one wants a partition into $m$ bases meeting every
+colour once. At $m=r$, when the colour classes themselves are bases,
+this is Rota's basis problem. In Section~\ref{sec:balance} we derive
+a simultaneous balancing result for arbitrary colour sizes, including
+a criterion for completing a prescribed list of rainbow bases.
+
+\section{Compatible bipartitions}
+
+A partition into bases restricts to a partition into bases in each
+connected component. Conversely we may order the parts in the components
+arbitrarily and unite parts with the same index. The same argument,
+placing a designated part first, applies to removability. Thus the
+removable family is the product of the component families. Basis
+exchange holds in this product exactly when it holds in each factor.
+A witness in a single component can be extended to the other components
+by taking $m$ copies of one basis in each. Loops never occur in $S$,
+and the assertion for a single coloop is immediate. We henceforth
+work in a connected matroid with at least two elements.
+
+\begin{lemma}\label{lem:lam}
+Assume condition (3). There is a laminar family $\mathcal L$ on $E$,
+containing $E$ and all singletons, and integer bounds $l_A,u_A$
+for $A\in\mathcal L$ with $l_E=u_E=r$, such that the bases on
+any $S$ are exactly the sets $B\subseteq S$ satisfying
+\begin{equation}\label{eq:bounds}
+ l_A\leq |B\cap S_A|\leq u_A\qquad(A\in\mathcal L),
+ \qquad S_A=\pi^{-1}(A).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The base polytope is the convex hull of the indicators of bases.
+In its affine hull $x(E)=r$ it is described by the coordinate bounds
+$0\leq x_e\leq1$ and the rank bounds $x(F)\leq r_M(F)$ for flacets,
+where $x(F)=\sum_{e\in F}x_e$~\cite[Propositions 2.3 and 2.6]{FS}.
+Fix $e_0\in E$. For each flacet keep the side avoiding $e_0$.
+If this is $E\setminus F$, use the equivalent lower bound
+$x(E\setminus F)\geq r-r_M(F)$. The selected sides form a laminar
+family since their common exterior contains $e_0$. Adjoin $E$ and
+all singletons, combine bounds on repeated sets, and supply trivial
+bounds $0$ and $r$ where necessary.
+
+For any $B$ satisfying \eqref{eq:bounds}, the vector
+$x_e=|B\cap\pi^{-1}(e)|$ is a zero-one point of the base polytope.
+Every zero-one vector in a convex combination of zero-one vectors
+equals each vector used with positive weight. Hence $x$ is a basis
+indicator. The converse follows directly from the inequalities.
+\end{proof}
+
+\begin{lemma}\label{lem:round}
+In the setting of Lemma~\ref{lem:lam}, a set of labels $S$ partitions
+into $m$ bases if and only if
+\[
+ m l_A\leq |S_A|\leq m u_A\qquad(A\in\mathcal L).
+\]
+\end{lemma}
+\begin{proof}
+Necessity follows by summation. For the other direction, order the
+labels so that every $S_A$ is an interval. Such an ordering is obtained
+by visiting the leaves of the inclusion tree of $\mathcal L$ in order,
+keeping all copies of each element together. Deal the labels cyclically
+into $m$ parts. Each part receives either $\lfloor |S_A|/m\rfloor$
+or $\lceil |S_A|/m\rceil$ labels of $S_A$. Both numbers lie within
+the required bounds.
+\end{proof}
+
+Consequently $B$ is removable exactly when it meets the bounds
+\begin{equation}\label{eq:tighten}
+\begin{aligned}
+ l'_A&=\max\{l_A,\,|S_A|-(m-1)u_A\},\\
+ u'_A&=\min\{u_A,\,|S_A|-(m-1)l_A\}.
+\end{aligned}
+\end{equation}
+For $m=1$ these require $B=S$. The sets remain laminar after passage
+to the labels.
+
+\begin{lemma}\label{lem:exchange}
+Any nonempty family of subsets specified by lower and upper integer
+bounds on a laminar family, with a fixed total size, satisfies basis
+exchange.
+\end{lemma}
+\begin{proof}
+Include the ground set with its required total. Take feasible sets
+$P,Q$ and $e\in P\setminus Q$. Let $A$ be the smallest set containing
+$e$ on which $P$ attains the lower bound. Among sets contained in $A$
+that avoid $e$ and on which $P$ attains the upper bound, take the
+maximal ones. They are disjoint. Each contains at most as many elements
+of $Q$ as of $P$, while $A$ contains at least as many elements of $Q$
+as of $P$. Outside these maximal sets but in $A$ there is therefore
+an $f\in Q\setminus P$, since $e$ is there.
+
+Replacing $e$ by $f$ respects every tight lower bound containing $e$.
+Any upper-tight set containing $f$ and avoiding $e$ would lie in $A$
+by laminarity, contrary to the choice of $f$. All other bounds survive
+because they have at least one unit of slack or do not change in the
+adverse direction.
+\end{proof}
+
+Applying Lemma~\ref{lem:exchange} to \eqref{eq:tighten} proves
+(3)$\Rightarrow$(1) in Theorem~\ref{th:criterion}.
+The implication (1)$\Rightarrow$(2) is immediate.
+
+\section{An exchange failure from crossing facets}
+
+We use two elementary facts. In a connected matroid any two distinct
+elements $a,b$ lie on a common circuit. Extending the circuit with $a$
+removed to a basis, then deleting $b$, gives a set $I$ for which
+$I+a$ and $I+b$ are bases. Here $I+a$ means $I\cup\{a\}$.
+Also, the union of a basis of $M|F$ and a basis of $M/F$ is a basis
+of $M$. The first fact will choose alternatives in each of two minors,
+and the second will combine them.
+
+\begin{proof}[Proof of (2)$\Rightarrow$(3)]
+Suppose the flacets $F,G$ cross. Choose one element of each of the
+four sets in \eqref{eq:four}, respectively
+\[
+ u\in F\cap G,\quad v\in G\setminus F,\quad
+ w\in F\setminus G,\quad q\in E\setminus(F\cup G).
+\]
+Both the restriction to a flacet and the contraction by it are
+connected~\cite[Proposition~2.6]{FS}. In $M|G$ choose a common
+completion for $u,v$, and in $M/G$ one for $w,q$.
+Their union $C$ has size $r-2$, avoids all four elements, and satisfies
+\[
+ |C\cap G|=r_M(G)-1,\qquad
+ C+i+j\text{ is a basis for all }i\in\{u,v\},\ j\in\{w,q\}.
+\]
+Interchange the roles of the flacets. Using $M|F$ and $M/F$ gives a
+set $X$ of size $r-2$, also avoiding the four elements, with
+\[
+ |X\cap F|=r_M(F)-1,\qquad
+ X+i+j\text{ is a basis for all }i\in\{u,w\},\ j\in\{v,q\}.
+\]
+
+Form $S$ from one copy each of $u,v,w,q$ and labelled copies of $C$
+and $X$. An element common to $C$ and $X$ has two separate labels.
+Each row of the following table partitions $S$ into two bases.
+\[
+\begin{array}{c|c}
+ \text{first basis}&\text{complement}\\ \hline
+ A=C+u+q & X+v+w\\
+ B=C+v+w & X+u+q
+\end{array}
+\]
+Both $A$ and $B$ are removable. Now remove $w$ from $B$. Inserting
+$u$ puts $r_M(G)+1$ elements of $G$ in the first set. Inserting $q$
+puts $r_M(F)+1$ elements of $F$ in its complement. These are all the
+choices in $A\setminus B$, contradicting basis exchange. In the
+opening example the two flats are the triangles on $\{1,2,3\}$ and
+$\{1,2,4\}$, with $C=\{24\}$ and $X=\{23\}$.
+\end{proof}
+
+\section{Balancing every colour}\label{sec:balance}
+
+Akrami, Liu, Raj and V\'egh~\cite{ALRV} proved that in an arbitrary
+matroid a prescribed subset can be split as evenly as possible across
+a partition into bases. In the class characterized here one can do
+this simultaneously for all classes of a colouring. The same argument
+works for a second laminar family.
+
+\begin{corollary}\label{cor:balance}
+Suppose $M$ satisfies Theorem~\ref{th:criterion}(3) and $S$ partitions
+into $m$ bases. For every laminar family $\mathcal H$ of subsets of
+the labels, there is a partition into bases $B_1,\ldots,B_m$ with
+\[
+ |B_i\cap H|\in\{\lfloor |H|/m\rfloor,\lceil |H|/m\rceil\}
+ \qquad (H\in\mathcal H,\ 1\leq i\leq m).
+\]
+\end{corollary}
+\begin{proof}
+Use the family in Lemma~\ref{lem:lam} on each component, with component
+totals fixed, and add $S$ itself. Discard empty sets and combine bounds
+on equal sets. For the first basis impose the bounds
+\eqref{eq:tighten} on this family, and the displayed bounds on
+$\mathcal H$. The vector giving weight $1/m$ to every label satisfies
+both sets of constraints.
+
+Here is the integral rounding argument. Complete both laminar families
+to inclusion trees with root $S$ and singleton leaves, with trivial
+bounds where needed. Direct the first tree downwards and the second
+upwards. Join the two copies of each singleton by a unit-capacity arc
+from the first tree to the second. Give each tree edge the bounds for
+the set below it in the rooted tree. Send $r$ units between the two
+roots. The fractional weights just described give a feasible flow.
+Integral flow with integer bounds selects a set of labels satisfying
+both families. The case $|S|\leq1$ is immediate.
+
+The selected set is removable. If $|H|=am+b$ with $0\leq b<m$, removing
+$a$ or $a+1$ labels leaves an average between $a$ and $a+1$ whenever
+$m>1$ and the chosen number is allowed. Induction on $m$ finishes
+the proof.
+\end{proof}
+
+In particular, colour the labels so that each colour occurs at most
+$m$ times. Every basis in the resulting partition is rainbow. Thus
+any fixed list of disjoint rainbow bases extends to a full rainbow
+partition precisely when the remaining labels admit an ordinary
+partition into the required number of bases and no remaining colour
+occurs more often than that number. This criterion can be tested
+without enumerating the flacets, by the matroid partition theorem
+of Edmonds~\cite{Edm}.
+
+\begin{example}
+Let the elements be the leaves of a rooted tree and bound, at each
+vertex, the number of leaves of a basis in its subtree. Suppose
+a partition into $m$ bases is available. A second tree may describe
+an entirely different way of grouping the leaves, for instance by
+their colours and then by groups of colours. The flow in the proof
+balances all subtrees of the second tree at once while respecting
+the bounds of the first. If both trees are supplied explicitly,
+the construction needs at most $m-1$ integral flows.
+\end{example}
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{ALRV}
+H. Akrami, S. Liu, R. Raj and L. A. V\'egh,
+\emph{Matroids are equitable}, \href{https://arxiv.org/abs/2507.12100}{arXiv:2507.12100}.
+\bibitem{Edm}
+J. Edmonds, \emph{Minimum partition of a matroid into independent
+subsets}, J. Res. Nat. Bur. Standards Sect. B \textbf{69B} (1965), 67--72.
+\bibitem{FS}
+E. M. Feichtner and B. Sturmfels,
+\emph{Matroid polytopes, nested sets and Bergman fans},
+Portugal. Math. (N.S.) \textbf{62} (2005), 437--468.
+\bibitem{FO}
+T. Fife and J. Oxley, \emph{Laminar matroids},
+\href{https://arxiv.org/abs/1606.08354}{arXiv:1606.08354}.
+\bibitem{JS}
+M. Joswig and B. Schr\"oter, \emph{Matroids from hypersimplex splits},
+\href{https://doi.org/10.1016/j.jcta.2017.05.001}{doi:10.1016/j.jcta.2017.05.001}.
+\end{thebibliography}
+\end{document}

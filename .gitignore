@@ -1,0 +1,14 @@
+# Local fragments assembled into the self-contained manuscripts
+papers/*/body.tex
+papers/*/metadata.json
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+__pycache__/
+.lake/
+*.olean
+*.ilean

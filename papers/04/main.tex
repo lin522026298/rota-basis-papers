@@ -1,0 +1,907 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Rainbow decompositions in split and paving matroids]{Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 05B35; Secondary 05C15}
+\keywords{Rota's basis conjecture, split matroid, paving matroid, rainbow basis, basis exchange}
+\begin{document}
+\begin{abstract}
+Given \(m\) bases of a rank-\(r\) matroid, \(m\ge r\), give each
+basis its own colour. We prove that the elements can be repartitioned
+into \(m\) rainbow bases if the input bases are disjoint and the
+matroid is split. For an elementary split matroid the total rank
+deficit can be reduced to zero by exchanges of two elements, with
+at most three exchanges beyond the initial deficit. We also prove
+the rainbow decomposition for overlapping and repeated bases when
+the simplification on the elements used is paving or has paving
+dual. Here a change to one column may require a whole alternating
+path of exchanges. We use the parity of such changes to analyse the
+last dependent column.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let \(M\) be a finite matroid of rank \(r\), with \(m\ge r\) given
+bases \(B_1,\ldots,B_m\). Give the elements of \(B_i\) colour \(i\),
+distinguishing different occurrences of an element in different bases.
+A \emph{rainbow decomposition} partitions the \(mr\) occurrences into
+\(m\) bases, called columns, each with \(r\) different colours. When
+\(m=r\) this is the arrangement asked for in Rota's basis conjecture.
+When \(m>r\) a colour is absent from \(m-r\) columns, and we may choose
+which ones.
+
+Geelen and Humphries~\cite{GH} proved the square case for disjoint
+bases of a paving matroid, in a form that also allows the target
+matroids to vary by column. We consider two extensions. The first
+enlarges the class of matroids under the disjointness assumption.
+
+\begin{theorem}\label{th:split}
+Any \(m\ge r\) pairwise disjoint bases of a rank-\(r\) split matroid
+admit a rainbow decomposition.
+\end{theorem}
+
+The second allows repetitions. Two nonloops have the same
+\emph{direction} if they belong to the same parallel class.
+
+\begin{theorem}\label{th:pave}
+Let \(N\) be the simplification of the restriction of \(M\) to
+\(\bigcup_i B_i\). If \(N\) or its dual is paving, the given
+\(m\ge r\) bases admit a rainbow decomposition, with arbitrary
+overlaps and repetitions.
+\end{theorem}
+
+It is important where the matroid hypothesis is imposed. For example,
+two copies of the same point give a two-element circuit in the
+matroid on occurrences. In rank at least three this already destroys
+the paving property. Thus replacing overlapping bases by disjoint
+labelled copies can change the problem substantially.
+
+For Theorem~\ref{th:split} we keep the colours distinct in every
+column and measure the excess over a violated rank constraint.
+Only the last unit of excess needs more than a direct exchange or
+a pair of exchanges. For Theorem~\ref{th:pave} we also keep the
+directions distinct in each column. The permissible exchanges
+are now determined by paths in a bipartite graph. We first treat
+sparse paving matroids, where one change to a dependent set always
+makes it a basis. The final step passes from sparse paving to paving
+by studying hyperplanes containing more than \(r\) directions.
+The two proofs are independent.
+
+\section{Rank constraints in split matroids}\label{sec:split}
+
+We use the description of elementary split matroids by
+B\'erczi, Kir\'aly, Schwarcz, Yamaguchi and
+Yokoi~\cite[Theorems 6, 8 and 11]{BKSYY}. On the union of the
+disjoint bases, independence is described by the size bound \(r\)
+and inequalities
+\begin{equation}\label{eq:quotas}
+ |S\cap H|\le s_H,\qquad
+ |H\cap K|\le s_H+s_K-r\quad(H\ne K).
+\end{equation}
+Here \(H,K\) range over a family of subsets of the ground set,
+\(0\le s_H<r\), and the second inequality is a property of the
+family. Each input basis satisfies the first inequalities. In
+particular, \(|H|\le m s_H\). We work throughout this section and
+the next with these constraints.
+
+A \emph{layout} partitions the elements into \(m\) rainbow columns
+of size \(r\), with no rank requirement. To obtain a layout, index
+colours and columns modulo \(m\) and put the \(r\) elements of
+colour \(i\) in columns \(i,i+1,\ldots,i+r-1\). A \emph{move}
+exchanges two elements of different columns while preserving the
+rainbow condition. Its elements have the same colour, or each has
+a colour missing from the opposite column.
+
+Write \(\Phi=\sum_S(r-r_M(S))\), summing over the columns.
+Call a column \emph{good} if it is a basis and \emph{bad} otherwise.
+It is \emph{tight} for \(H\) if \(|S\cap H|=s_H\), and \emph{slack}
+for \(H\) if the inequality is strict.
+
+\begin{proposition}\label{prop:steps}
+From any layout with \(\Phi>0\) in an elementary split matroid one
+can obtain a rainbow decomposition in at most \(\Phi+3\) moves.
+The value of \(\Phi\) never increases.
+\end{proposition}
+
+Here are three facts about the constraints. For \(H\ne K\),
+\begin{equation}\label{eq:overlap}
+ |S\cap H|+|S\cap K|\le r+|H\cap K|\le s_H+s_K.
+\end{equation}
+Consequently a bad column violates just one constraint \(H\), and
+has strict slack for all the others. If the excess is \(\ell\), its
+deficit in rank is exactly \(\ell\), since deleting any \(\ell\)
+elements of \(H\) suffices. When \(S\) is tight for both \(H,K\),
+equality in~\eqref{eq:overlap} gives
+\[
+   H\cap K\subseteq S\subseteq H\cup K .
+\]
+Thus an element outside \(S\) belongs to at most one constraint
+tight at \(S\), and an element in \(S\) is missing from at most one.
+If three or more constraints are tight at \(S\), their pairwise
+intersections are nonempty: each pair contains all the elements
+of \(S\) outside a third constraint. A different column can then
+be tight for at most one of them.
+
+\begin{lemma}\label{lem:block}
+Suppose \(X\) violates \(H\) by \(\ell\) and \(|Y\cap H|=s_H-d\)
+with \(d\ge0\).
+There is a matching of at least \(\ell+d\) permissible exchanges
+of \(a\in X\cap H\) with \(b\in Y\setminus H\), including every
+such same-colour exchange. Disjoint exchanges in this matching
+can be made in any order. Each exchange reduces the deficit of
+\(X\) by one. If it increases the deficit of \(Y\), call the
+responsible constraint \(K\) a blocker. For \(d>0\), each blocker accounts for
+at most \(\lfloor d/2\rfloor\) exchanges of the matching.
+
+When \(d>0\), if no exchange of the indicated kind decreases
+\(\Phi\), the column \(Y\) is good, at least three distinct blockers
+occur, and some permissible exchange has the same colour at both ends.
+\end{lemma}
+
+\begin{proof}
+Match elements of common colours between the two columns and pair
+the remaining elements arbitrarily across the columns. All \(r\)
+pairs are permissible and use disjoint sets of colours.
+For any \(S\subseteq X,T\subseteq Y\) at least
+\(|S|+|T|-r\) pairs join \(S\) to \(T\). This gives the stated
+matching. The change at \(X\) follows from its strict slack elsewhere.
+
+Now let \(d>0\). A blocker \(K\) contains \(a\), excludes \(b\), and satisfies
+\(|Y\cap K|\ge s_K\) before the exchange. In particular \(K\ne H\).
+If \(u\) pairs have the same blocker, \(u\) elements of \(Y\)
+are outside \(H\cup K\), and \(u\) elements of \(H\cap K\) are
+outside \(Y\). Hence
+\[
+ s_H-d+s_K-r+u\le |Y\cap H\cap K|
+       \le s_H+s_K-r-u .
+\]
+If all pairs are blocked, \(\ell+d>d\) requires at least three
+blockers, forcing \(Y\) to be good.
+
+Finally suppose there is no same-colour candidate. Then among
+the colours present in just one column there are at least
+\(\ell+d\) candidates on each side, by the matching just constructed.
+Fix one \(a\) and pair it in turn with each of these \(v\ge\ell+d\)
+choices of \(b\). If all are blocked they have the same blocker,
+since \(a\) is outside \(Y\). The preceding inequalities now have
+\(v\) in place of \(u\) on the left and \(1\) in place of \(u\)
+on the right. This would give \(d\ge v+1\).
+\end{proof}
+
+\begin{lemma}\label{lem:reduce}
+While \(\Phi\ge2\), one or two moves decrease \(\Phi\) by at
+least the number of moves, without an intermediate increase.
+\end{lemma}
+\begin{proof}
+If two bad columns violate different constraints \(H,K\), exchange
+an element of \(H\setminus K\) in the first with an element of
+\(K\setminus H\) in the second. The two candidate sets have
+combined size at least \(s_H+s_K+2-|H\cap K|\ge r+2\), since
+the columns are disjoint. The matching argument above gives a move,
+and both deficits decrease.
+
+Otherwise all bad columns violate the same \(H\). Choose one of
+them, \(X\), and a column \(Y\) slack for \(H\), available since
+\(|H|\le ms_H\). If there is no immediate decrease, a move of
+Lemma~\ref{lem:block} transfers one unit to a different constraint
+at \(Y\). If another \(H\)-bad column remains, apply the preceding
+paragraph.
+
+In the remaining case \(X\) has excess at least two.
+Choose two matching pairs \((a_1,b_1),(a_2,b_2)\) with distinct
+blockers \(K_1,K_2\), and perform both exchanges. At \(Y\) the
+loads of \(K_1,K_2\) are unchanged: each \(a_i\) belongs to
+\(K_i\) alone among the tight constraints and \(b_i\) belongs
+to all tight constraints except \(K_i\). No other tight constraint
+gains. A constraint \(J\) with slack one could be violated only if
+it contained both arrivals and neither departure. But
+\(a_1\in J\cap K_1\) outside \(Y\) gives
+\[
+ |Y\cap J\cap K_1|\le s_J+s_{K_1}-r-1 .
+\]
+As \(|Y\cap J|=s_J-1\), this forces \(Y\setminus K_1\subseteq J\),
+including \(b_1\). Thus \(Y\) is good after the two moves.
+At \(X\) the \(H\)-excess drops by two, and its \(H\)-load
+is still at least \(s_H\), excluding a new violation.
+\end{proof}
+
+
+\section{The last unit of deficit}\label{sec:last}
+
+Suppose \(X\) is the only bad column and violates \(H\) by one.
+Take a column \(Y\) slack for \(H\). By Lemma~\ref{lem:block} we
+can finish at once or make a same-colour exchange
+\(a\in X\cap H\) for \(c\in Y\setminus H\). In the latter case
+we need consider only the situation where the new columns
+\[
+      X'=X-a+c,\qquad Y'=Y-c+a
+\]
+are respectively good and bad. Write \(K\) for the blocker at
+\(Y\), so \(a\in K,\ c\notin K\). The column \(X'\) is tight for
+\(H\), and every other constraint tight there contains \(c\):
+it had slack at \(X\) and became tight on receiving \(c\). We can
+therefore replace \(c\) by \emph{any} element outside \(H\) of
+the same colour without damaging \(X'\).
+
+\begin{lemma}\label{lem:last}
+If the colour of \(a,c\) has a second element \(d\) outside \(H\),
+at most three further moves suffice from the layout containing
+\(X',Y'\).
+\end{lemma}
+\begin{proof}
+The element \(d\) lies in a third column \(W\). We distinguish
+three possibilities.
+
+\smallskip
+\noindent\emph{\(W\) is slack for \(K\).}
+Apply Lemma~\ref{lem:block} from \(Y'\) to \(W\). A strict decrease
+finishes the proof. Otherwise at least three different blockers are
+tight at \(W\). At most one misses \(d\) and at most one contains
+\(c\), so choose one \(J\) containing \(d\) but missing \(c\).
+Make the corresponding exchange. The element leaving \(W\) is
+outside \(J\), so \(d\) stays in \(W\). Exchanging \(d,c\) now
+repairs \(W\) and preserves \(X'\).
+
+\smallskip
+\noindent\emph{\(W\) is tight for \(K\) and \(d\in K\).}
+Use the matching in Lemma~\ref{lem:block} with zero slack.
+A \(K\)-element from \(Y'\) replaces an element of \(W\setminus K\),
+so \(d\) stays in \(W\). The deficit moves to \(W\) at \(K\).
+Again exchange \(d,c\).
+
+\smallskip
+\noindent\emph{\(W\) is tight for \(K\) and \(d\notin K\).}
+First exchange \(a,d\) between \(Y'\) and \(W\). The new column
+\(Y''\) is good, tight for \(K\), with \(d\) in all its other
+tight constraints. The new column \(W'\) violates \(K\) by one.
+The slack \(s\) of \(X'\) for \(K\) is at least two: \(X\) was
+slack and lost \(a\) in return for \(c\).
+
+Apply the matching from \(W'\) to \(X'\). It includes the pair
+\((a,c)\), blocked by \(H\) at \(X'\). Avoid this pair, leaving
+at least \(s\) others. If all are blocked, at most
+\(\lfloor s/2\rfloor-1\) of them are blocked by \(H\).
+At most one tight constraint at \(X'\) contains \(d\), so at most
+\(\lfloor s/2\rfloor\) further pairs are blocked by such a constraint.
+This leaves a pair with blocker \(J\ne H\) missing \(d\).
+The blocker contains \(c\), and the matching keeps \(c\) in place.
+Make that exchange, then exchange \(c,d\) between the newly bad
+column and \(Y''\). This repairs the violation of \(J\), and
+\(Y''\) stays good since \(c,d\) both lie outside \(K\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:steps}]
+Use Lemma~\ref{lem:reduce} up to the last unit. In the notation
+above, if a second element outside \(H\) is available in the
+chosen colour, Lemma~\ref{lem:last} finishes in at most four moves.
+
+If \(c\) is the only such element, the basis of that colour has
+\(r-1\) elements in \(H\). It must have a second element outside
+\(K\), since otherwise the same \(r-1\) elements would lie in
+\(H\cap K\), contradicting~\eqref{eq:quotas}. Apply
+Lemma~\ref{lem:last} to the \emph{reverse} exchange from
+\(Y',X'\) to \(Y,X\). Indeed \(X'\) is slack for \(K\), \(Y'\)
+has excess one for \(K\), and the reverse exchange has blocker
+\(H\). The lemma now gives at most three moves from the original
+layout \(Y,X\). Throughout the last stage the deficit stays one
+until it vanishes. The claimed bound follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:split}]
+By Joswig and Schr\"oter~\cite[Proposition 15]{JS}, a split
+matroid has at most one nonuniform connected component. Such
+a component is elementary split~\cite[Theorem 11]{BKSYY}.
+Apply Proposition~\ref{prop:steps} to the restrictions of the
+input bases to that component, of rank \(u\), taking \(u=0\)
+if all components are uniform.
+
+Join a colour to each column missing it. This bipartite graph is
+\((m-u)\)-regular. Choose \(r-u\) disjoint perfect matchings and
+assign to each uniform component as many matchings as its rank.
+In each assigned matching, place one unused element of that
+component from every colour in its matched column. The input bases
+are disjoint, so every column obtains a basis of the component.
+The union over the components gives the result.
+\end{proof}
+
+\section{Repeated elements and alternating paths}\label{sec:paths}
+
+We turn to Theorem~\ref{th:pave}. Each occurrence is an edge of
+a simple bipartite graph between the colours and the directions.
+The degree of every colour is \(r\) and that of every direction
+is at most \(m\). We will work with partitions of these edges
+into \(m\) matchings of size \(r\), still called columns. Such
+a partition exists by K\H{o}nig's edge-colouring theorem: whenever
+two matching sizes differ by at least two, interchanging their
+edges on an alternating path can reduce the larger size by one
+and increase the smaller by one. This decreases the sum of the
+squared sizes until all are equal.
+
+We denote columns by their sets of directions when discussing
+rank. Different columns may have the same set of directions.
+For two columns \(A,B\), write \(d(A,B)=|A\setminus B|\).
+Their union as a graph on colours and directions has maximum
+degree two. We obtain a bijection between \(A\setminus B\) and
+\(B\setminus A\) with the following property:
+\begin{quote}
+For any subset of matched pairs we can exchange the directions
+of just those pairs, carrying each exchanged occurrence with its
+original colour.
+\end{quote}
+Indeed, an even path ending at two directions pairs its endpoints.
+An odd path has one direction endpoint. Pair the odd paths with
+one more edge of \(A\) with those having one more edge of \(B\),
+in any bijection. In either case switching the edges along the
+path or pair of paths makes the exchange. Even paths ending at two
+colours and cycles may be left alone. We call each resulting
+operation a \emph{switch}. Switches in one such pairing commute,
+and any exclusive direction that changes columns carries its
+actual edge with it. We may choose a new pairing after changing
+the columns.
+
+A matroid of rank \(r\) is paving if every set of fewer than \(r\)
+elements is independent. A dependent \(r\)-set in a paving matroid
+spans a unique hyperplane. Distinct hyperplanes intersect in at
+most \(r-2\) elements. Thus adjacent dependent \(r\)-sets, meaning
+sets at distance one, lie in the same hyperplane.
+For a sparse paving matroid, in which the dual is also paving,
+distinct dependent \(r\)-sets are never adjacent. Equivalently,
+the dependent \(r\)-sets form a stable set in the Johnson graph.
+For the converse, if the excluded \(r\)-sets are pairwise
+nonadjacent and there is an allowed \(r\)-set, basis exchange
+holds: when exchanging out a specified element, at most one of
+the possible replacements gives an excluded set, and if there is
+only one possible replacement it produces the other basis itself.
+Every \((r-1)\)-set extends unless the ground set has size \(r\),
+when the claim is immediate. Complements give the same argument
+for the dual.
+
+\begin{lemma}\label{lem:near}
+In a paving matroid on the directions there exists a layout with
+at most one bad column.
+\end{lemma}
+\begin{proof}
+If \(A\subseteq F\) and \(B\subseteq G\) are bad columns with
+distinct hyperplanes, some switch repairs both. Of the
+\(r-|A\cap B|\) matched pairs, at most
+\(|(A\cup B)\cap F\cap G|-|A\cap B|\) have an exclusive endpoint
+in the opposite hyperplane. Each remaining pair brings both
+columns an element outside their hyperplane, completing their
+remaining \(r-1\) independent elements to a basis.
+
+If all bad columns lie in \(F\) and there are at least two,
+each input basis contributes an occurrence outside \(F\).
+Some good column therefore has at least two such occurrences.
+Switch one of them into a bad column. If the donor becomes bad,
+it still contains an element outside \(F\), so the preceding
+argument repairs it together with a second bad column in \(F\).
+Repeating reduces the number of bad columns to at most one.
+\end{proof}
+
+\section{Sparse paving and the parity of switches}\label{sec:sparse}
+
+We first prove Theorem~\ref{th:pave} when the direction matroid
+is sparse paving. The proof in fact works on any simple
+colour--element graph of the above form whose colour classes
+are bases of a sparse paving matroid on the element vertices.
+This permits rank-two matroids with parallel elements at the
+start of a reduction. In rank at most two we can group parallel
+vertices into directions before edge-colouring, and the resulting
+matchings already give bases.
+
+Contract all elements present in every input basis and remove
+their occurrences. The matroid left on the other elements is
+sparse paving: dependence of a set of the new rank is tested by
+adjoining all the contracted elements, which preserves adjacency.
+A solution lifts by assigning one perfect matching of vacant
+colour--column positions to each contracted element, as in
+Theorem~\ref{th:split}. Hence we may assume \(r\ge3\) and that
+no direction is universal.
+
+Assume for a contradiction that there is no solution. By
+Lemma~\ref{lem:near} we have a layout with a unique bad column
+\(A\). In any such layout and for any good column \(B\), one
+switch on \(A,B\) makes \(A\) good, by nonadjacency, and hence
+\(B\) bad. Thus in a fixed pairing the bad column alternates
+sides at every switch. Switching every pair interchanges the
+supports, so \(k=d(A,B)\) is odd. Write the exclusive pairs as
+\((a_i,b_i)\), \(1\le i\le k\), with \(a_i\in A\), \(b_i\in B\).
+
+\begin{lemma}\label{lem:splitall}
+If \(k\ge3\), every third column \(C\) contains exactly one
+element of each pair \(\{a_i,b_i\}\).
+\end{lemma}
+
+\begin{proof}
+After the \(i\)th switch alone the bad support is \(B-b_i+a_i\).
+Its distance to \(C\) is odd for every \(i\). As the change from
+\(d(B,C)\) is \(\mathbf{1}_{b_i\in C}-\mathbf{1}_{a_i\in C}\),
+either \(C\) takes one of each pair or it takes both or neither
+from every pair. Suppose the latter. We show that commuting
+switches on \(B,C\) would then impose incompatible permutations
+on the pairing of \(A,B\).
+
+Let \(t\) pairs be entirely in \(C\). We may suppose \(2t<k\).
+Indeed, for this lemma only we can complement all supports in the
+ground set and use the dual matroid. Distances, dependence and
+the available switches are preserved, with the directions of each
+exchange reversed. This interchanges \(t\) and \(k-t\).
+Set
+\[
+ p=|A\cap B|,\quad u=|A\cap B\cap C|,\quad
+ q=d(A,C)=d(B,C)=r-u-t .
+\]
+Here \(r\) is the rank in the chosen geometry. Both \(q\) and
+\(k\) are odd. Applying the same parity test to \(A,C\), we see
+that \(B\) also takes both or neither from each of their pairs:
+indeed \(|B\cap(A\triangle C)|=p-u+t\) is even, whereas \(q\)
+is odd.
+
+Fix a pairing for \(B,C\). No pair can have one endpoint in
+\(A\) and one outside. To see this, suppose first that
+\(x\in B\setminus A\) is exchanged for \(y\in C\cap A\).
+The partner \(h(x)\) of \(x\) in the \(A,B\) pairing lies
+outside \(C\) since \(x\notin C\). The set \(B-x+h(x)\) is bad,
+so its neighbour \(B-x+y\) is good. The changed \(C\) has lost
+an element of \(A\). If it is bad it is different from \(A\),
+and a switch between the two repairs both. If it is good, the
+new \(B\) has even distance from the sole bad \(A\). Both are
+impossible. The case with \(B,C\) interchanged follows using
+the parity test for \(A,C\).
+
+The numbers of exclusive elements in \(A\) on the two sides
+are consequently equal: \(p-u=t\). Thus \(q=k\), and there are
+\(k-t\ge2\) switches with both endpoints outside \(A\).
+Each such switch keeps both columns good, since on either side
+the incoming element differs from the partner in \(A\) that would
+give a bad neighbour. The same reasoning applies to a second
+disjoint switch of this kind after the first, using fresh pairings
+with \(A\).
+
+Index the \(k\) positions of \(B\setminus A\) by their original
+elements. When a switch with \(C\) replaces position \(i\), keep
+that index for the new element. Let \(h,h'\) map the positions
+to their partners in \(A\) before and after this switch.
+The set of available partners is unchanged. Write \(h'=h\pi\).
+We claim that \(\pi\) fixes \(i\) and is a fixed-point-free
+involution on the other positions.
+
+Indeed, the old and new bad sets obtained by switching position
+\(i\) with \(A\) would be adjacent if the partner changed. A fixed
+position \(j\ne i\) would likewise give adjacent bad sets upon
+switching \(j\) alone. Finally, in a cycle of length at least three
+choose two consecutive indices \(j,\pi(j)\), and put
+\(I=\{i,j,\pi(j)\}\). In the new column switch \(I\) with \(A\),
+and in the old one switch \(\pi(I)\) with \(A\), in separate
+layouts. The two resulting supports on the \(B\)-side are bad
+since the sets of switches are odd. The incoming partners are
+identical, and the supports differ in one remaining position
+because \(I,\pi(I)\) differ by one replacement. This proves the claim.
+
+Now perform two disjoint switches at \(i,j\) in both orders,
+choosing the same pairing with \(A\) in the common final layout.
+We obtain
+\[
+                  \alpha\beta=\gamma\delta ,
+\]
+where \(\alpha,\delta\) are involutions fixing only \(i\), and
+\(\beta,\gamma\) are involutions fixing only \(j\).
+In the union of the matchings for \(\alpha,\beta\), the path
+from \(i\) to \(j\) starts with a \(\beta\)-edge and ends with an
+\(\alpha\)-edge. If its length is \(2s\), then \(\alpha\beta\)
+forms a cycle of length \(2s+1\) on these vertices and takes
+\(s\) iterations to go from \(i\) to \(j\): it visits the even
+positions forwards and the odd positions backwards. For
+\(\gamma\delta\) the order is reversed. Equality of cycle lengths
+forces the same \(s\), but the forward distance is now \(s+1\).
+This is impossible.
+\end{proof}
+
+
+\section{The largest distance}\label{sec:large}
+
+Choose a layout with a sole bad column \(A\), and a column \(B\)
+maximising \(k=d(A,B)\) over all such layouts and choices.
+Every input basis contains a direction outside \(A\), so there
+are at least \(m\) such occurrences in the other \(m-1\) columns.
+Hence \(k\ge2\), and by parity \(k\ge3\).
+
+Write \(T=A\cap B\), \(b=|T|=r-k\). The pairs \(\{a_i,b_i\}\)
+from an \(A,B\) pairing will be called the active pairs. A column
+chooses one member of each active pair by Lemma~\ref{lem:splitall}.
+Call these choices its word, and count a choice of \(b_i\) as a
+one. We can change the word of \(A\) to any even word by switches
+with \(B\), keeping \(A\) bad and the two words complementary.
+Every even word together with \(T\) is therefore bad, and every
+odd word together with \(T\) is good by adjacency.
+
+For a third column \(C\), let \(g=|T\setminus C|\). Its support
+contains \(g\) directions outside \(A\cup B\). An even word can be
+chosen to disagree with the word of \(C\) in at least \(k-1\)
+places. This would put \(A\) at distance at least \(k-1+g\)
+from \(C\), so \(g\le1\). If \(g=1\), the word of \(C\) is even
+because its distance from \(A\) is odd.
+
+\begin{lemma}\label{lem:extra}
+Each \(t\in T\) has a unique partner \(w\) outside \(A\cup B\)
+such that every column contains exactly one of \(t,w\).
+If \(b\ge2\), all the columns missing a member of \(T\) have
+the same word.
+\end{lemma}
+\begin{proof}
+Take \(C\) missing \(t\) and using \(w\) instead. Choose an
+arbitrary index \(i\). Make the word of \(A\) agree with \(C\)
+only at \(i\). This takes an even number of switches because
+\(k-1\) and the word of \(C\) are even. Denote the changed column
+by \(R\). The pair \(R,C\) has distance \(k\), with symmetric
+difference consisting of all the old active pairs except
+\(\{a_i,b_i\}\), together with \(t,w\). Lemma~\ref{lem:splitall}
+applies to any pairing on this difference. Each column thus
+contains \(k\) members of the difference, and already contains
+exactly \(k-1\) from the retained old pairs. Hence every column
+contains exactly one of \(t,w\). No exchange used to form \(R\)
+changed membership of \(t,w\), so this also holds in the initial
+layout. No direction is universal, and \(g\le1\), proving the first
+assertion.
+
+For columns \(C,D\) missing different members of \(T\), if their
+words differ at \(i\), make the same change using \(C,i\).
+Then \(D\) misses two members of the new intersection \(R\cap C\):
+its own missing member of \(T\) and the agreed direction at \(i\).
+This contradicts the bound \(g\le1\) for the new maximising pair.
+When \(b\ge2\) we can also compare two columns missing the same
+member by using one missing a different member.
+\end{proof}
+
+We now eliminate the three possibilities for \(b\).
+
+\subsection{No common direction}
+
+If \(b=0\), choose a third column \(C\). Its word is odd. Change
+\(A\) to the complementary word so that \(B,C\) have the same
+support. An exchange of two different active indices between
+\(A\) and either of these columns would give two good columns.
+Indeed, each would have both elements of one pair and neither
+element of another. Such a set is adjacent to an even word, by
+replacing one of the two elements with one from the missing pair.
+
+When two columns have disjoint supports, each common colour gives
+a path of length two between directions, and unmatched colours
+give single edges which may be paired arbitrarily. Since all
+pairings must respect the indices, there is at most one unmatched
+colour on each side. Thus on at least \(r-1\) indices the two
+directions in \(A,B\) carry the same colour, and likewise for
+\(A,C\). At a shared index the occurrences in \(B,C\) would have
+both the same colour and the same direction, which is impossible.
+
+\subsection{At least two common directions}
+
+Suppose \(b\ge2\). By Lemma~\ref{lem:extra} we can change the
+word of \(A\) to agree with every column missing a member of \(T\).
+Call its new support \(H\) and count ones relative to this word.
+We claim that every column other than \(A,B\) differs from \(H\)
+in just one direction. For a column \(C\) missing a member \(t\)
+of \(T\) this is already true. Let \(E\) contain all of \(T\)
+and differ in at least two active positions. Choose one such
+position \(i\). Form \(R\) as in Lemma~\ref{lem:extra} using
+\(C,i\). In the maximising pair \(R,C\), the column \(E\) misses
+the shared direction at \(i\), while a column \(D\) originally
+missing a different member of \(T\) still misses that member.
+They disagree on another old active position in \(R\triangle C\),
+contrary to the second assertion of Lemma~\ref{lem:extra}.
+This proves the claim.
+
+There are now \(m+k-2>m\) occurrences outside \(H\). Some input
+colour owns two of them, necessarily in different directions.
+We show that we can put both occurrences into \(B\), contradicting
+the matching condition. For this argument \(B\) denotes whichever
+column currently contains \(k\) directions outside \(H\).
+
+Choose an outside direction \(x\) in \(B\) and a specified
+occurrence of a direction \(y\notin H\cup B\), in a column \(C\).
+In any current pairing of \(A,B\), column \(C\) takes the
+\(H\)-member of every active pair. It replaces a common direction
+\(t\) by \(y\). Switch every pair except the one containing \(x\).
+This gives a bad column \(R\) and a good column \(D\) with only
+\(x\) outside \(H\). Now \(d(R,C)=k\).
+In the pairing of \(R,C\), the directions \(t,y\) must be paired:
+on the other \(k-1\) pairs of original directions \(D\) contains
+all \(C\)-endpoints and none of the \(R\)-endpoints, and it contains
+\(t\). Apply Lemma~\ref{lem:splitall} to \(D\).
+
+Switch the other \(k-1\) pairs of \(R,C\). This restores the bad
+support \(H\), and makes \(C\) the new far column. It contains
+the specified occurrence of \(y\) and the same \(k-1\) outside
+occurrences retained from the old far column, since each crossed
+as an exclusive endpoint in both rounds. All other good columns
+again have one outside direction.
+
+There are \(b\) outside directions missing from the far column by
+Lemma~\ref{lem:extra}. To install a specified occurrence of a
+direction already present there, first replace that direction
+by a missing one, then replace the temporary one by the desired
+occurrence. Thus we can install either of our two chosen occurrences
+and then the other, preserving the first since \(k\ge3\).
+This is the desired contradiction.
+
+\subsection{One common direction}
+
+Let \(T=\{t\}\) and let \(w\) be its partner. Choose a column \(C\)
+containing \(w\) and change the word of \(A\) to agree with \(C\).
+Using the new word as zero, the three supports are
+\[
+ A=\{t,a_1,\ldots,a_k\},\qquad
+ B=\{t,b_1,\ldots,b_k\},\qquad C=\{w,a_1,\ldots,a_k\}.
+\]
+Regard \(\{t,w\}\) as one additional pair.
+
+\begin{claim}\label{cl:double}
+A set taking both members of one pair, neither member of another,
+and one member of every remaining pair is good.
+\end{claim}
+\begin{proof}
+For each \(i\) form \(R\) by switching \(A,B\) at all indices
+except \(i\), leaving their other column with \(t,b_i\) and
+the \(a_j\) for \(j\ne i\). This other column forces \(t,w\)
+to be paired in \(R,C\) by Lemma~\ref{lem:splitall}.
+A switch sending \(b_j\) from \(R\) to \(C\), \(j\ne i\), therefore
+replaces some \(a_h\), \(h\ne i\), and makes \(C-a_h+b_j\) bad.
+For fixed \(j\) the index \(h\) must be the same for every
+\(i\ne j\), since two different choices would give adjacent bad
+sets from the same unchanged \(C\). Thus \(h=j\).
+
+It follows by odd subsets of these switches that every odd word
+with \(w\) is bad, except possibly the word of all ones:
+choose an index \(i\) where the word has a zero. Every even word
+with \(t\) is already known to be bad. A set as in the claim is
+adjacent to four words, counting the choice of \(t,w\) as a further
+coordinate. Exactly two of these have even total parity, assigning
+zero to \(t\) and one to \(w\). At most one is the exception.
+\end{proof}
+
+In the pairing of \(A,B\) all switches must respect the indices,
+since a crossed switch would repair both columns by
+Claim~\ref{cl:double}. At least \(k-2\) indices align directly
+by colour. In fact the component through \(t\) can account for
+at most one paired exchange, and at most one pair of odd paths
+is possible, since odd paths can be paired arbitrarily. Every
+remaining pair is a path of length two through a common colour.
+
+For the disjoint supports \(B,C\), any switch exchanging
+\(b_i,a_j\) for \(i\ne j\) would keep both supports good by the
+claim and give \(B\) even distance \(k-1\) from \(A\).
+Thus the permutations of all \(k+1\) pairs obtainable by pairing
+the endpoints are the identity or a transposition involving
+\(\{t,w\}\). Here again at least \(k-2\) ordinary indices align
+directly by colour. Indeed, three unmatched endpoints on each
+side allow a crossed ordinary pair. With two on each side they
+must consist of the special index and the same ordinary index
+on both sides. With at most one on each side, at most one ordinary
+index is lost to an unmatched endpoint and at most one more to a
+transposition. For \(k\ge5\) some index aligns directly in both
+comparisons. Its \(a_i\) in \(A,C\) then has the same colour as
+\(b_i\) in \(B\), which repeats a colour--direction incidence.
+
+\subsection{The remaining triple of columns in rank four}
+
+Here \(k=3\). Relabel the special pair as \(\{a_1,b_1\}\), so
+the three supports, in a convenient order, are
+\[
+   A=\{a_1,a_2,a_3,a_4\},\quad
+   C=\{b_1,a_2,a_3,a_4\},\quad B=\{a_1,b_2,b_3,b_4\}.
+\]
+Call the \(a\)'s the default directions. Let \(W\) consist of the
+colours occurring three times in the three columns.
+We will select a new column of four distinct colours including
+\(W\). It will use \(b_1,b_j\) for some \(j>1\), one occurrence
+from \(L=\{a_1,a_j\}\), and one from the two remaining default
+directions \(D\). Such a column is good by Claim~\ref{cl:double}.
+
+Let \(p\) be the colour of \(b_1\) and \(q_j\) that of \(b_j\).
+Choose \(q_j\ne p\) leaving at most two required colours in
+\(W\setminus\{p,q_j\}\). If \(|W|=4\) all occurrences have
+colours in \(W\). If \(|W|=3\) and \(p\notin W\), at least two of
+\(q_2,q_3,q_4\) belong to \(W\). This proves the choice in all
+cases. Every remaining required colour has two distinct default
+directions from \(A,C\). Call a colour flexible if it has defaults
+from both \(L,D\).
+
+If two colours are required, they cannot both have only \(L\),
+since each would need the one occurrence of \(a_j\) in \(C\).
+If both have only \(D=\{a_\ell,a_v\}\), they must have both those
+directions and the two remaining outsider colours \(q_\ell,q_v\)
+in \(B\). Use \(q_\ell\) instead of \(q_j\). Now \(q_v\) is
+flexible in the new groups, so can supply whichever group is
+needed after accommodating \(q_j\) if required. In all other cases
+we may take one default from each required colour directly.
+
+Suppose at most one colour is required. The colours \(p,q_j\)
+have at most two default occurrences each, and \(p\) has at most
+one from \(D\). Thus a \(D\)-occurrence is available outside these
+colours. A required colour offering only \(L\) can use this choice.
+If it is flexible, some further colour has a default occurrence,
+since \(p,q_j\) and any third colour account for at most seven of
+the eight defaults. With no required colour the same count allows
+distinct choices as soon as both groups are available. A required
+colour offering only \(D\) needs just an available \(L\)-occurrence.
+
+The only difficulty left is that all four \(L\)-occurrences might
+belong to \(p,q_j\). Then \(p\) uses \(a_1\) in \(B\) and \(a_j\)
+in \(A\), so \(q_j\) uses \(a_j\) in \(C\) and \(a_1\) in \(A\).
+Replace \(q_j\) by any other \(q_\ell\). The newly required colour
+\(q_j\) is flexible, as is any still required colour previously
+confined to \(D\). This completes the selection.
+
+Remove the selected column. Every remaining colour occurs at most
+twice. Identify the two remaining outsider occurrences temporarily
+at a single direction vertex. The bipartite multigraph has maximum
+degree two, so splits into two matchings of size four by the
+balancing argument of Section~\ref{sec:paths}. Each contains one
+outsider and three distinct defaults. These are neighbours of
+the bad set \(A\), hence good. This contradiction finishes the
+sparse paving case.
+
+\section{From sparse paving to paving}\label{sec:wide}
+
+Suppose that the matroid on the used directions is paving. Call
+a hyperplane \emph{large} if it contains more than \(r\) directions.
+Exclude only those \(r\)-sets that are hyperplanes of size \(r\),
+declaring all other \(r\)-sets to be bases. The excluded sets are
+pairwise nonadjacent, so this gives a sparse paving matroid in which
+the input bases are still bases. By the preceding sections, we have
+a layout whose only bad columns in the original matroid lie in
+large hyperplanes. Apply Lemma~\ref{lem:near}. Its proof either
+repairs both columns or uses a second bad column to repair any new
+violation at the donor. Thus all remaining bad columns still lie
+in large hyperplanes.
+
+Assume no solution exists. We use two properties of any layout
+with one bad column \(A\subseteq F\) and a good column \(B\).
+
+\begin{lemma}\label{lem:wide}
+The number \(k=|B\setminus F|\) is odd. If \(k\ge2\), then
+\(B\cap F\subseteq A\).
+\end{lemma}
+\begin{proof}
+Fix a pairing of the exclusive directions of \(A,B\). At each
+subset of switches precisely one of the columns is bad. Indeed, if
+both were bad their hyperplanes would be distinct since their union
+contains the old basis \(B\). They could then be repaired together
+by Lemma~\ref{lem:near}.
+
+Index the vertices of a Boolean cube by these subsets and set
+\(f=1\) when the \(A\)-side is bad and \(f=0\) otherwise.
+If three vertices in a two-dimensional face give bad supports on
+the \(A\)-side, they lie in one hyperplane by adjacency, and their
+union contains the fourth support. The same holds on the \(B\)-side.
+Thus the mod-two sum of \(f\) around every face is zero. Its
+change along any edge depends only on the coordinate of the edge,
+since opposite edges of each face have equal change. At the empty
+subset the switches changing \(f\) are exactly those bringing an
+element outside \(F\) into \(A\). Switching all pairs interchanges
+the supports, proving that \(k\) is odd.
+
+For each outside element \(b_i\) paired with \(a_i\in A\), a
+single switch makes \(B-b_i+a_i\) bad in
+\(K_i=\operatorname{cl}(B-b_i)\). The hyperplanes \(K_i\)
+are distinct and \(K_i\cap K_j=B\setminus\{b_i,b_j\}\)
+for distinct indices, by the paving property. If there is a
+switch between two elements of \(F\), perform it after the
+\(i\)th switch. The \(A\)-side is still good, with exactly one
+outsider, so the \(B\)-side is still bad in \(K_i\) by adjacency.
+The same incoming element outside the original \(B\) would then
+belong to every \(K_i\), impossible for \(k\ge2\).
+\end{proof}
+
+Take the sole bad column \(A\subseteq F\) in the layout just
+constructed, with \(F\) large. Since the input has at least \(m\)
+occurrences outside \(F\), some good \(B\) has \(k\ge2\) such
+directions. By the lemma, \(k\ge3\) is odd and \(B\cap F\subseteq A\).
+Fix \(A,B\) switches \((a_i,b_i)\) as in the proof, and retain the
+notation \(K_i\). Some used direction \(h\in F\setminus A\)
+occurs in a third column \(C\). The lemma gives
+\(|C\setminus F|=1\).
+
+Fix a pairing for \(B,C\). At least \(k-1\) switches send an
+outside element \(b_i\) to \(C\) and return an inside element
+\(y_i\in F\) to \(B\), by counting outsiders. Each of these
+switches gives two bad columns. If both were good they would have
+positive even outside counts \(k-1,2\), contradicting
+Lemma~\ref{lem:wide}. If only one were bad it could be repaired
+with \(A\) since it still has an outsider. In particular
+\(y_i\in K_i\setminus B\).
+
+No switch in this pairing can join two elements of \(F\) or
+two outsiders. Otherwise perform it after either of two different
+switches of the preceding kind. The positive even counts remain,
+so both columns are again bad. By adjacency the element entering
+\(B\) in this additional switch belongs to both corresponding
+\(K_i\)'s, which is impossible outside \(B\).
+
+Thus \(h=y_i\) for some \(i\). If there are at least three switches
+sending an outsider from \(B\) to \(C\), the other two returning
+elements \(y_j\) are outside \(K_i\) since
+\(K_i\cap K_j\subset B\). Return to the original layout and
+make just the \(A,B\) switch indexed by \(i\). The sole bad column
+is now \(B-b_i+a_i\) in \(K_i\), while the unchanged \(C\) has
+at least two elements outside \(K_i\) and contains \(h\) inside
+\(K_i\) but missing from that bad column. This contradicts
+Lemma~\ref{lem:wide}. Otherwise \(k=3\). Now \(K_i\cap F\)
+contains \(B\cap F\) of size \(r-3\), and also \(a_i\) and \(h\),
+two distinct elements outside \(B\). This exceeds \(r-2\).
+We have proved the paving case.
+
+\subsection{Paving dual}
+
+Suppose instead that the dual of the direction matroid is paving.
+Let \(U\) be the directions present in every input basis.
+Contract \(U\), planning to restore it by perfect matchings as
+before. Its deletion in the dual leaves a paving matroid of
+unchanged rank, since the complement of each input basis is a
+dual basis disjoint from \(U\). Work on the remaining ground set
+\(E\). Every element occurs in at least one complementary input
+basis. If the dual rank is zero or one, all complementary supports
+of the requisite size are bases, since every remaining element is
+used in a dual basis.
+
+For higher dual rank, relax the dual as at the start of this
+section and dualise the resulting sparse paving matroid.
+The input bases survive in this sparse paving matroid of the
+current primal rank. Hence the sparse paving result gives a
+rainbow layout, in which all faults in the original complementary
+supports lie in large dual hyperplanes. This use of the sparse
+paving result requires \(m\) at least the primal rank.
+
+The rest of the argument applies on complementary supports.
+Indeed, a pairing for two primal columns pairs exactly the
+exclusive elements of their complements in reverse order, and
+every subset of switches is available in the original graph.
+Each direction occurs in the complements of just as many columns
+as input bases, because its count on the primal side is preserved.
+Thus every dual hyperplane has at least \(m\) outside occurrences,
+and every direction needed in the choice of \(h\) occurs in some
+complementary column. These are all the supply conditions used
+in Lemma~\ref{lem:near}, Lemma~\ref{lem:wide} and the argument
+following them. They give a layout in which all complementary
+supports are dual bases, hence all columns are primal bases.
+Restoring \(U\) proves Theorem~\ref{th:pave}.
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{BKSYY}
+K.~B\'erczi, T.~Kir\'aly, T.~Schwarcz, Y.~Yamaguchi and Y.~Yokoi,
+Hypergraph characterization of split matroids,
+\href{https://doi.org/10.1016/j.jcta.2022.105697}
+{\emph{J. Combin. Theory Ser. A} \textbf{194} (2023), 105697}.
+\bibitem{GH}
+J.~Geelen and P.~J.~Humphries,
+Rota's basis conjecture for paving matroids,
+\emph{SIAM J. Discrete Math.} \textbf{20} (2006), 1042--1045.
+\bibitem{JS}
+M.~Joswig and B.~Schr\"oter, Matroids from hypersimplex splits,
+\href{https://doi.org/10.1016/j.jcta.2017.05.001}
+{\emph{J. Combin. Theory Ser. A} \textbf{151} (2017), 254--284}.
+\end{thebibliography}
+\end{document}

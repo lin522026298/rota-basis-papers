@@ -1,0 +1,491 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Prescribing the Columns in Rainbow Decompositions of Volume-Sampled Bases}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Rainbow decompositions of volume-sampled bases]{Prescribing the Columns in Rainbow Decompositions of Volume-Sampled Bases}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 05B35, 05C70; Secondary 05C05, 60C05}
+\keywords{Rainbow bases, Rota basis conjecture, determinantal measure, spanning tree, triangle decomposition}
+\begin{document}
+\begin{abstract}
+Let \(A\) be a real matrix of rank \(n\) with \(n\) rows.
+Sample \(n\) column bases independently, with probabilities proportional
+to their squared determinants. If each column has inclusion probability
+at least a fixed positive constant, then with high probability the bases
+can be ordered as the rows of a square whose \(j\)th column consists
+of exactly the elements of the \(j\)th input basis. In particular, this
+holds for uniform spanning trees of any sequence of connected graphs
+of bounded maximum degree. On complete graphs the prescribed columns
+are almost surely impossible in the limit. The proof separates the
+ground set into classes in which every small set has positive inclusion
+probability, balances their row and column counts by switches, and
+applies a triangle decomposition theorem to each class.
+\end{abstract}
+\maketitle
+
+\section{Prescribing the output bases}
+
+Suppose \(B_1,\ldots,B_n\) are bases of a matroid of rank \(n\).
+Rota's basis conjecture asks for an arrangement with these bases as rows
+and a basis in each column. We ask when the list of columns can itself
+be prescribed to be \(B_1,\ldots,B_n\), in that order. This is a problem
+about the incidences of the sets alone. For example, if some \(B_i\)
+contains two elements occurring in no other row, both would have to
+occupy the cell \((i,i)\). Even one such row rules out the prescription.
+
+Let \(E\) index the columns of a real \(n\times |E|\) matrix \(A\)
+of row rank \(n\). A basis sampled by volume has law
+\[
+ \Pr(B=T)=\frac{\det(A_T)^2}{\det(AA^{\mathsf T})}
+ \qquad (T\subseteq E,\ |T|=n).
+\]
+Here \(A_T\) is the submatrix with column set \(T\).
+We keep the indices of the columns, even when some vectors coincide.
+
+\begin{theorem}\label{th:volume}
+Fix \(\alpha>0\). Suppose \(p_e=\Pr(e\in B)\ge\alpha\) for every
+\(e\in E\). For \(n\) independent samples \(B_1,\ldots,B_n\) from the
+volume law, with probability \(1-o(1)\) there is an array
+\((b_{ij})_{i,j=1}^n\) such that
+\[
+ \{b_{ij}:1\le j\le n\}=B_i,\qquad
+ \{b_{ij}:1\le i\le n\}=B_j .
+\]
+The error tends to zero uniformly over matrices satisfying the hypothesis.
+\end{theorem}
+
+Each row and each column has \(n\) different elements. The row index
+records the origin of each occurrence. Thus the columns use all the
+original occurrences exactly once, including when two input bases agree.
+
+\begin{corollary}\label{cor:trees}
+Let \(G\) be a connected loopless graph on \(n+1\) vertices. Suppose
+each edge has at least one endpoint of degree at most a fixed \(D\).
+With probability \(1-o(1)\), \(n\) independent uniform spanning trees
+\(T_1,\ldots,T_n\) of \(G\) can be arranged with row \(i\) and column
+\(i\) both having edge set \(T_i\).
+\end{corollary}
+
+\begin{proof}
+Take an oriented incidence matrix and delete one row. The maximal minors
+are zero except on spanning trees, where leaf elimination gives absolute
+determinant one. For an edge \(e\) at a vertex \(v\) of degree at most
+\(D\), map each tree omitting \(e\) to a tree containing it. Add \(e\)
+and remove the other edge of the resulting cycle at \(v\). Each image
+has at most \(D-1\) preimages, since the removed edge determines the
+original tree. Thus \(p_e\ge 1/D\), and Theorem~\ref{th:volume} applies.
+\end{proof}
+
+This includes graphs of bounded maximum degree, as well as the graph
+obtained by subdividing every edge of an arbitrary connected simple
+graph once. In the latter example the old vertices may have unbounded
+degree.
+
+Sauermann~\cite{Sauermann} studied uniform random vector-space bases
+over a fixed finite field and asked about random trees in Problem~7.1.
+K\"uhn~\cite[Theorems~1.3 and 3.3]{Kuhn} resolved the complete-graph
+problem and gave a deterministic criterion for pseudorandom rooted tree
+systems. The freedom to change the output trees matters on that host.
+
+\begin{proposition}\label{prop:single}
+For \(n\) independent uniform spanning trees of \(K_{n+1}\), with
+probability \(1-o(1)\) at least \((e^{-2}-o(1))n^2\) cells of any
+arrangement of the given rows have entries outside their prescribed
+column sets. This holds simultaneously for every permutation of the
+list of prescribed columns.
+\end{proposition}
+
+\begin{proof}
+By symmetry the inclusion probability of an edge is \(2/(n+1)\).
+The number \(Z\) of edges occurring exactly once therefore satisfies
+\[
+ \mathbb E Z=n^2(1-2/(n+1))^{n-1}.
+\]
+Resampling one tree changes \(Z\) by at most \(2n\). In the martingale
+of conditional expectations on revealing the trees successively, each
+increment has absolute value at most \(2n\), so
+\(\operatorname{Var} Z\le 4n^3\).
+With high probability \(Z=(e^{-2}+o(1))n^2\).
+Each singleton can meet its prescription only in the cell of its
+unique row and the column assigned to that row's tree. At most \(n\)
+such cells are available, in any permutation.
+\end{proof}
+
+\subsection*{The incidence graph}
+Make two copies \(I,J\) of \([n]=\{1,\ldots,n\}\), for the rows and
+columns. Join all pairs in \(I\times J\). Join \(e\in E\) to \(i\in I\)
+if \(e\in B_i\), and to \(j\in J\) if \(e\in B_j\).
+A triangle \((i,j,e)\) places \(e\) in cell \((i,j)\).
+A triangle decomposition, meaning a partition of the edges into
+triangles, gives precisely the desired array.
+
+There are two obstacles to applying a design theorem immediately.
+Corresponding row and column vertices have \emph{identical} neighbours
+in \(E\). Also, if the ground set contains a short circuit, no row
+contains all its elements. For trees on a square grid the four edges
+of any square already give this obstruction to a common neighbourhood.
+We treat the diagonal cells separately in the fractional weights and
+split \(E\) into classes that separate all small circuits. This leaves
+a balancing problem, since the number of elements of a class can vary
+from row to row.
+
+\section{A triangle decomposition criterion}
+
+We give the precise version of the design theorem needed below.
+In a tripartite graph a vertex is \emph{balanced} if its degrees into
+the other two parts are equal.
+
+\begin{lemma}\label{lem:design}
+There is an absolute integer \(K\) with the following property.
+Suppose a sequence of simple tripartite graphs has parts of size
+\(\Theta(n)\), and all vertices are balanced. Suppose further that
+\begin{enumerate}
+\item in any part, any set of at most \(K\) vertices outside that
+part has at least \(\gamma n\) common neighbours in the part,
+for a fixed \(\gamma>0\),
+\item the triangles can be given weights in \([c/n,C/n]\) for fixed
+\(0<c<C\), so the sum at each edge is \(1+o(1)\), uniformly.
+\end{enumerate}
+For all sufficiently large \(n\) the graph has a triangle decomposition.
+\end{lemma}
+
+\begin{proof}
+Apply Keevash~\cite[Theorem~5.13]{Keevash} to the triangle with one
+edge colour, \(q=3,r=2,D=1\). Take \(K=3h\), where \(h\) is the
+constant there. Write \(N\) for the total number of vertices.
+The ambient labelled complex consists of all injections from subsets
+of \([3]\) respecting the three parts. It is exactly adapted to the
+identity group in the sense of \cite[Definition~5.12]{Keevash}.
+Every supported triangle has just one part-respecting labelling.
+
+For extendability, an extension of rank \(h\) uses at most \(h\)
+vertices of each part. Given the fixed vertices of the extension, place
+the new vertices one by one. For each one, the required edges to
+previously placed vertices restrict the choices to a common neighbourhood
+as in (1). Edges with both ends fixed are excluded from the new
+requirements by \cite[Definition~4.5]{Keevash}. Avoiding the vertices
+already used leaves at least \(\gamma n-3h\) choices. With \(v\le 3h\)
+new vertices this gives at least \(\omega N^v\) extensions for a
+sufficiently small fixed \(\omega>0\), both for the graph and for
+the ambient complex. Decrease \(\omega\) further to meet the upper
+bound in the theorem and to put all weights in
+\([\omega/N,\omega^{-1}/N]\). The error in (2) is eventually smaller
+than the fixed regularity tolerance of that theorem.
+
+It remains to give an integral decomposition in the ambient complex,
+where coefficients may have either sign. Denote the three edge
+matrices by \(U_{ij},V_{ie},W_{je}\), indexed in the order of the
+three parts. Fix \(e_0\) in the third part. For each \(e\ne e_0\)
+choose an integer matrix \(L_e\) with row sums \(V_{ie}\) and column
+sums \(W_{je}\). Balance at \(e\) gives equal totals, so one may
+pair the two lists of neighbours. Put \(L_{e_0}=U-\sum_{e\ne e_0}L_e\).
+Balance in the first two parts gives the required margins for \(L_{e_0}\).
+The coefficient of \((i,j,e)\) is \((L_e)_{ij}\). This verifies the
+lattice condition of \cite[Definition~5.1]{Keevash}, including zero
+total multiplicity on every absent edge. The theorem now gives a
+decomposition using only edges of the graph.
+\end{proof}
+
+\section{Dividing the cells among the classes}
+
+Here and below all error estimates in an indexed family are uniform.
+We use Hoeffding's inequality, including the comparison with sampling
+without replacement~\cite[Section~6]{Hoeffding}. In particular,
+a sum of at most \(n\) independent indicator variables, or a
+hypergeometric count with sample size at most \(n\), differs from
+its mean by at most \(n^{3/4}\) except with probability
+\(2\exp(-2\sqrt n)\) or less.
+
+\begin{lemma}\label{lem:classes}
+Let \(B_1,\ldots,B_n\) be \(n\)-sets in \(E\), with \(|E|=O(n)\).
+Partition \(E\) into a fixed number \(d\) of classes \(E_a\).
+Give each \(e\) a number \(p_e\in[\alpha,1]\), for fixed \(\alpha>0\),
+and write
+\[
+ I_e=\{i:e\in B_i\},\qquad
+ \rho_a=\frac1n\sum_{e\in E_a}p_e .
+\]
+Assume \(\sum_a\rho_a=1\) and \(\rho_a\ge\lambda>0\). Suppose
+\begin{align}
+ |I_e|&=np_e+o(n),&
+ |B_i\cap E_a|&=n\rho_a+o(n),\label{eq:margins}\\
+ \sum_{e\in B_i\cap B_j\cap E_a}p_e^{-1}
+ &=n\rho_a+o(n)\qquad(i\ne j).\label{eq:pairs}
+\end{align}
+For some fixed \(\tau>0\), assume that any at most \(K\) of the
+\(B_i\) have at least \(\tau n\) elements in common in each \(E_a\),
+and any at most \(K\) elements of one \(E_a\) occur together in at least
+\(\tau n\) of the \(B_i\). Here \(K\) is from Lemma~\ref{lem:design}.
+Then, for all sufficiently large \(n\), the \(B_i\) can be arranged with
+column \(j\) equal as a set to \(B_j\).
+\end{lemma}
+
+\begin{proof}
+Set \(m_{ia}=|B_i\cap E_a|\). We assign a class to each cell so
+that row \(i\) and column \(i\) both contain exactly \(m_{ia}\) cells
+of class \(a\). We also require the assigned cells to be well spread
+over the incidence graph.
+
+\medskip
+\noindent\textit{Initial assignment.}
+Independently in each row \(i\), permute a list containing \(m_{ia}\)
+copies of each symbol \(a\) uniformly at random.
+The following properties hold simultaneously with probability \(1-o(1)\).
+\begin{enumerate}
+\item Each column \(j\) contains \(m_{ja}+o(n)\) copies of symbol
+\(a\). For any distinct columns \(j,j'\) and distinct \(a,b\), at
+least \(\beta n\) rows have the ordered pair \(a,b\) in those columns,
+for a constant \(\beta>0\).
+\item For every \(a\), every \(e\in E_a\) and every row or column,
+the number of cells of class \(a\) on that line whose opposite index
+belongs to \(I_e\) is \(n\rho_a p_e+o(n)\).
+\item For each \(a\), retain only the row--column edges assigned
+\(a\) and the edges representing membership in \(E_a\).
+In this tripartite graph, any set of at most \(K\) vertices outside
+one part has at least \(\gamma n\) common neighbours in that part,
+for a constant \(\gamma>0\).
+\end{enumerate}
+For (1) use independence between rows. The probability of the ordered
+pair in row \(i\) is \(m_{ia}m_{ib}/(n(n-1))\), bounded below
+uniformly. For (2) we have a hypergeometric count in a row and a sum
+of independent indicators in a column. Equation~\eqref{eq:margins}
+gives the required means up to \(o(n)\).
+
+For (3), common neighbours in \(E_a\) are supplied by hypothesis,
+identifying repeated indices from \(I,J\). To count common neighbours
+in \(I\), first take the at least \(\tau n\) rows containing the
+specified elements of \(E_a\). If \(u\le K\) columns are specified,
+each such row \(i\) qualifies independently with probability
+\((m_{ia})_u/(n)_u\), where \((x)_u=x(x-1)\cdots(x-u+1)\).
+This is at least \((\lambda/2)^u\) for large \(n\). For common
+neighbours in \(J\), start with the indices containing the
+specified elements, then intersect successively with the positions
+of \(a\) in each specified row. Given the earlier rows, each step
+is hypergeometric and retains at least a fraction \(\lambda/2\)
+of the current set with failure probability \(\exp(-\Omega(n))\).
+The number of choices in all three assertions is polynomial in \(n\)
+since \(K\) is fixed. The concentration bounds therefore suffice.
+
+\medskip
+\noindent\textit{Correcting column counts.}
+Fix a table with these properties. In each column pair its surplus
+symbols with its missing symbols, counting units. For each pair put
+an arc \(a\to b\) from the surplus symbol to the missing one, labelled
+by the column. Row counts are exact, so indegree equals outdegree at
+each symbol. Decompose the arcs into simple directed cycles.
+
+For one cycle choose an auxiliary column distinct from all its labels.
+For each arc \(a\to b\) labelled \(j\), choose a different row with
+\(a\) in column \(j\) and \(b\) in the auxiliary column. Exchange the
+two symbols in that row. The auxiliary column has no net change and
+the discrepancies indicated by the cycle are removed, even when a
+column labels several arcs.
+
+To justify the choices, take \(\xi=o(1)\), with \(\xi\ge n^{-1/2}\),
+so each column labels at most \(\xi n\) arcs. Count each change
+of a cell as one touch. Never select a row or auxiliary column with
+at least \(\sqrt{\xi}\,n\) prior touches. There are at most
+\(2\xi n^2\) touches in total, so only \(o(n)\) rows or columns
+can be excluded this way. Each row receives at most
+\(\sqrt{\xi}\,n+2\) touches. Each column receives at most
+\(\sqrt{\xi}\,n+d+\xi n\), allowing its last auxiliary use and
+all its own arcs. Thus in (1) at most \(o(n)\) candidates are lost
+to changes in the two columns. The required distinct rows exist.
+The resulting table has the exact counts, and (2) and (3) persist
+with errors \(o(n)\) and a possibly smaller \(\gamma\).
+
+\medskip
+\noindent\textit{Decomposing each class.}
+The graph in (3) is now balanced at every vertex. For a triangle
+\((i,j,e)\) in the graph of class \(a\) put
+\[
+ w(i,j,e)=
+ \begin{cases}
+  (n\rho_a p_e)^{-1}& i\ne j,\\
+  m_{ia}^{-1}& i=j .
+ \end{cases}
+\]
+These weights are uniformly of order \(1/n\).
+The diagonal row--column edges have load exactly one, and the others
+have load \(1+o(1)\) by \eqref{eq:pairs}. For an edge between a
+row or column and an element \(e\), property (2) gives
+\(n\rho_a p_e+o(n)\) triangles, at most one of which is diagonal.
+Its load is also \(1+o(1)\).
+Lemma~\ref{lem:design} gives a triangle decomposition in each class.
+The classes partition the cells and the two sets of membership edges.
+Their decompositions together give the required array.
+\end{proof}
+
+\section{The classes for volume sampling}
+
+We now verify the hypotheses of Lemma~\ref{lem:classes}.
+Write \(U=(AA^{\mathsf T})^{-1/2}A\) and \(P=U^{\mathsf T}U\).
+Then \(UU^{\mathsf T}=I_n\), and \(P\) is an orthogonal projection.
+By Cauchy--Binet,
+\[
+ \mathbb E\prod_{e\in B}z_e
+   =\det(U\operatorname{diag}(z_e)U^{\mathsf T}).
+\]
+Setting \(z_e=1+t_e\), using \(\det(I+XY)=\det(I+YX)\),
+and comparing coefficients of \(\prod_{e\in F}t_e\), we obtain
+\begin{equation}\label{eq:det}
+ \Pr(F\subseteq B)=\det P[F].
+\end{equation}
+In particular \(p_e=P_{ee}\), and \(\sum_e p_e=n\). Hence
+\(n\le |E|\le n/\alpha\).
+
+\begin{lemma}\label{lem:concentration}
+For fixed \(C>0\) and weights \(0\le w_e\le C\), let
+\(Z=\sum_{e\in B}w_e\). For some \(c_C>0\) and all large \(n\),
+\[
+ \Pr\left(\left|Z-\sum_e p_e w_e\right|>n^{3/4}\right)
+ \le 2\exp(-c_C\sqrt n).
+\]
+\end{lemma}
+
+\begin{proof}
+Use \(z_e=\exp(t w_e)\) in the generating function. The matrix
+inside the determinant is positive definite, so the logarithm of
+its determinant is at most the trace of its difference from \(I_n\).
+For \(|t|\le 1\) this gives
+\[
+ \log\mathbb E\exp(t(Z-\mathbb E Z))
+ \le \sum_e p_e\big(\exp(tw_e)-1-tw_e\big)
+ \le C'nt^2
+\]
+for a constant \(C'\) depending only on \(C\). Apply the exponential
+Markov inequality with \(t=\pm n^{-1/4}/(2C')\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:volume}]
+We choose the classes before taking any samples. Join \(e\ne f\)
+when \(|P_{ef}|>\alpha/(2K)\). Since
+\(\sum_f |P_{ef}|^2=P_{ee}\le1\), the maximum degree is at most
+\(D=\lceil 4K^2/\alpha^2\rceil\).
+Colour this graph properly with \(d=D+1\) colours. We can ensure
+that every class has at least \(\delta n\) vertices, where
+\(\delta=1/(10d^2)\). Indeed, take a largest class of size
+at least \(n/d\). Bring each undersized class up to
+\(\lceil\delta n\rceil\) by moving vertices from this largest class.
+The existing members of a small class exclude at most
+\(D\lceil\delta n\rceil\) candidates, earlier moves consume at most
+\(d\lceil\delta n\rceil\), and vertices moved from the largest class
+are mutually nonadjacent. These bounds leave enough vertices for
+every move and for the donor class.
+
+Let \(E_a\) be the resulting classes. We have \(\rho_a\ge\alpha\delta\).
+For \(F\subseteq E_a\), \(|F|\le K\), diagonal dominance gives
+\(\lambda_{\min}(P[F])\ge\alpha/2\) if \(F\) is nonempty.
+By \eqref{eq:det},
+\[
+ \Pr(F\subseteq B)\ge(\alpha/2)^K.
+\]
+Thus with high probability each such \(F\) is contained in a positive
+fraction of the \(n\) independent samples, simultaneously for all \(F\).
+In the other direction, start from any \(E_a\) and intersect successively
+with at most \(K\) distinct samples. Conditional on the previous
+samples, the expected size at each step is at least \(\alpha\)
+times the previous size. Lemma~\ref{lem:concentration} applied to
+the indicator of the current set shows that each step retains at
+least the fraction \(\alpha/2\) with high probability. At every step
+the set still has linear size. All these statements hold simultaneously
+by a union bound over at most \(O(n^K)\) choices.
+
+Finally, \(|I_e|\) is binomial and the counts
+\(|B_i\cap E_a|\) satisfy Lemma~\ref{lem:concentration}, giving
+\eqref{eq:margins} with errors \(O(n^{3/4})\).
+For \(i\ne j\), condition on \(B_i\). The weighted sum
+in \eqref{eq:pairs} is then a linear statistic of \(B_j\)
+with weights bounded by \(1/\alpha\) and conditional expectation
+\(|B_i\cap E_a|\). Another application of the lemma gives
+\eqref{eq:pairs} uniformly. All failure probabilities tend to zero
+with bounds depending only on \(\alpha\) and absolute constants.
+Lemma~\ref{lem:classes} completes the proof.
+\end{proof}
+
+\section{Choosing a sampling law}
+
+The inclusion hypothesis has a useful formulation in terms of the
+underlying vector matroid if one can choose the lengths of the vectors.
+
+\begin{corollary}
+Suppose the columns of a real matrix of rank \(n\) can be covered by
+\(k\) independent sets, for fixed \(k\). There is a positive rescaling
+of the columns such that \(n\) independent volume samples from the
+rescaled matrix admit the prescribed arrangement with probability
+\(1-o(1)\).
+\end{corollary}
+
+\begin{proof}
+Extend each independent set to a basis and let \(x\) be the average
+of their incidence vectors. Every coordinate of \(x\) is at least
+\(1/k\). Let \(y\) be the midpoint of \(x\) and the mean of the
+uniform distribution on all bases. Thus \(y\) is in the relative
+interior of the basis polytope and \(y_e\ge1/(2k)\).
+
+Write \(u_B\) for a basis indicator and \(c_B=\det(A_B)^2>0\).
+On the span of the vectors \(u_B-y\), minimize
+\[
+ f(z)=\log\sum_B c_B\exp\langle z,u_B-y\rangle .
+\]
+If the span is nonzero, \(\max_B\langle z,u_B-y\rangle\) is positive
+on its unit sphere by relative interior and has a positive minimum
+there. Thus \(f\) tends to infinity with \(\|z\|\) in the span.
+In either case a minimizer exists. The gradient lies in that span,
+so at the minimizer it vanishes. Consequently the distribution with
+weights \(c_B\exp\langle z,u_B\rangle\) has mean \(y\).
+This is the volume law obtained by scaling column \(e\) by
+\(\exp(z_e/2)\). Apply Theorem~\ref{th:volume}.
+\end{proof}
+
+The proof uses a uniform lower bound on the marginals to obtain
+a bounded number of classes. The complete graph shows that one
+cannot drop the hypothesis altogether. It would be interesting
+to determine how rapidly the marginals can tend to zero in simple
+regular graphs while a prescribed arrangement remains likely.
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+
+\bibitem{Hoeffding}
+W. Hoeffding,
+Probability inequalities for sums of bounded random variables,
+\emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{Keevash}
+P. Keevash,
+Coloured and directed designs,
+\href{https://arxiv.org/abs/1807.05770v2}{arXiv:1807.05770v2} (2020).
+
+\bibitem{Kuhn}
+M. K\"uhn,
+Rota's basis conjecture for random trees,
+\href{https://arxiv.org/abs/2612.13854}{arXiv:2612.13854} (2026).
+
+\bibitem{Sauermann}
+L. Sauermann,
+Rota's basis conjecture holds for random bases of vector spaces,
+\href{https://arxiv.org/abs/2203.17121}{arXiv:2203.17121} (2022).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,452 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Completing Two Rows or Two Columns of a Rainbow Tree Array}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Completing Rainbow Tree Arrays]{Completing Two Rows or Two Columns of a Rainbow Tree Array}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 05C85, 68Q17; Secondary 05B35, 05C05}
+\keywords{Rainbow spanning tree, graphic matroid, Rota basis conjecture, partial completion, NP-completeness}
+\begin{document}
+\begin{abstract}
+Arrange $n$ spanning trees on $n+1$ vertices as the rows of a square
+array. We prove that deciding whether the columns can all be made
+spanning trees is NP-complete when only two rows may be permuted.
+This holds after a single edge replacement in a previously valid
+array, with just one column deficient by one in rank. We also prove
+NP-completeness when $n-2$ completed columns must be retained. In the
+latter construction the fixed columns are copies of one star, the
+input trees have diameter at most four, and a complete solution with
+the columns unfixed is supplied.
+\end{abstract}
+\maketitle
+
+\section{Two completion problems}
+
+Take $n$ spanning trees on a common set of $n+1$ vertices. Colour the
+edges of the $i$th tree with colour $i$, keeping separate labels on
+all edge occurrences. Write the trees as rows of an $n\times n$ array.
+A \emph{solution} orders each row so that every column is a spanning
+tree. Its columns are automatically rainbow, meaning that they use
+each colour once. The graphic case of Rota's basis conjecture asks
+for such an array with all rows free to move.
+
+Two natural ways to preserve part of a solution lead to different
+problems. In the first, only two colours may move, but their edges
+may move to any column. In the second, every colour may move, but
+only in the last two columns. Both problems already capture Boolean
+satisfiability. All graphs in this paper are undirected. Parallel
+edges of different labels are allowed. The rank of an edge set is
+the size of a largest forest in it.
+
+\begin{theorem}[Two rows]\label{th:rows}
+Given an array of input trees and two distinguished rows, deciding
+whether permutations of those two rows alone can produce a solution
+is NP-complete. The following additional data can all be required.
+\begin{enumerate}
+\item The array was a solution before one specified edge of a
+distinguished row was replaced. The replacement leaves that row a
+tree. In the updated array exactly one column has rank $n-1$ and
+the others have rank $n$.
+\item In each column, either distinguished edge by itself increases
+the rank of the $n-2$ fixed edges.
+\item A partition into trees respecting all fixed cells is given
+when the two distinguished colours may be pooled.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Two columns]\label{th:columns}
+Given $n-2$ disjoint rainbow spanning trees as prescribed columns,
+deciding whether the remaining labels can form two more rainbow
+spanning trees is NP-complete. This holds with all of the following
+restrictions.
+\begin{enumerate}
+\item The prescribed columns are copies of one star. Every input
+tree has diameter at most four.
+\item A partition of the remaining edges into two spanning trees
+is given. Exactly two colours are exceptional. One occurs twice
+in the first tree and the other twice in the second. Every other
+colour occurs once in each.
+\item A solution using the same input trees, with no columns
+prescribed, is given.
+\end{enumerate}
+\end{theorem}
+
+The last condition of Theorem~\ref{th:columns} isolates the cost of
+keeping the prescribed trees. If they may be changed, the supplied
+solution already suffices. In both theorems the specified conditions
+and witnesses can be checked in polynomial time. We reject malformed
+instances. A completed array certifies a positive answer.
+
+The two-column problem is closely related to earlier hardness results.
+B\'erczi, Cs\'aji and Kir\'aly~\cite[Theorem~1]{BCK} proved that
+deciding whether a graph decomposes into two rainbow spanning trees
+is NP-complete even if it decomposes into two ordinary spanning trees
+and each colour occurs twice. H\"orsch, Kaiser and Kriesell~\cite{HKK}
+proved hardness of rainbow factorization for every fixed number of
+trees at least two. In Section~\ref{sec:cols} we adapt the construction
+of \cite{BCK} to obtain the extra witnesses in
+Theorem~\ref{th:columns}. The two-row problem uses a different
+mechanism. Each column reduces to a choice of two links between three
+components. A variable determines which of two matchings supplies the
+first link, and a clause determines the second.
+
+Both reductions start from 3-SAT with three distinct variables in
+each clause~\cite{Tovey}. We may assume that the input has at least one
+clause and no unused variables. Occurrences in the auxiliary formulas
+are always indexed separately, including repetitions in a single clause.
+
+\section{Two rows after one edge replacement}
+
+\subsection{An assignment with one defective clause}
+
+Write $E(a,b,c)$ for the constraint that exactly one of its three
+literal positions is true. From a 3-SAT formula we construct an
+equivalent satisfiability instance of $E$ with a known assignment
+violating only one clause.
+
+Introduce a variable $y$ and adjoin $\neg y$ to each original clause.
+For each resulting four-term disjunction with literals $L_0=\neg y$,
+$L_1,L_2,L_3$, introduce private variables $p_0,p_1,p_2,p_3,u$ and
+$w_0,\ldots,w_3$. Use
+\[
+ E(p_0,p_1,u),\qquad E(\neg u,p_2,p_3),\qquad
+ E(p_j,\neg L_j,w_j)\quad(0\le j\le3).
+\]
+The first two constraints select exactly one $p_j$. The remaining
+ones can be satisfied precisely when the selected literal is true.
+Add the clause $E(y,f,f)$ with $f$ new. It forces $f=0$ and $y=1$,
+so a solution exists exactly when the original formula is satisfiable.
+For each variable $x$, including $y$ and $f$, add $E(x,\neg x,f)$.
+This ensures at least three occurrences per variable and preserves
+satisfiability. With $y=f=0$ we can select $p_0$ in each group.
+This gives a known assignment in which the three positions of
+$E(y,f,f)$ are false and every other clause has exactly one true
+position.
+
+\subsection{Encoding the variables and clauses}
+
+Let $s$ be the number of occurrence positions in this formula.
+Fix a cyclic order on the occurrences of each variable, placing
+the two $f$ positions of the defective clause consecutively in their
+written order. Write $i^+$ for the next position of the same variable.
+Set $d=4s$ and $n=d+2$. The vertex set consists of three vertices
+$z,\alpha,\beta$ and $d$ further vertices
+\[
+ a_1,\ldots,a_s,\quad b_1,\ldots,b_s,\quad u_1,\ldots,u_{2s}.
+\]
+The two movable rows $A,B$ are the following trees, with one edge
+for each allowed index in the first three groups.
+\[
+\begin{array}{c|c|c|c|c}
+ &\text{occurrence edges}&\multicolumn{2}{c|}{\text{other leaf edges}}
+ &\text{central edges}\\ \hline
+ A & za_i &\beta b_i&\beta u_j&z\alpha,\ z\beta\\
+ B & zb_i &\alpha a_i&\alpha u_j&z\alpha,\ z\beta
+\end{array}
+\]
+The central edges connect the three central vertices, and each
+remaining vertex attaches once in each row.
+
+We first describe the fixed edges within a column. We will partition
+them into the $d$ fixed rows below. There are $s$ occurrence columns,
+$3s$ auxiliary columns and two final columns. In each occurrence
+column every leaf has one edge to $z,\alpha$ or $\beta$. Thus there
+are three components. A movable edge $zx$ with $x$ a leaf is a loop
+after contraction if $x$ is attached to $z$. Otherwise it joins $z$
+to $\alpha$ or $\beta$ in the contraction. Call these two types
+$\alpha$ and $\beta$. Two such edges complete the column to a tree
+exactly when both are nonloops and their types differ.
+
+In column $i$, attach the leaves as follows.
+\begin{itemize}
+\item Only $a_i$ and $a_{i^+}$ among the $a$-leaves attach away from
+$z$. The first corresponds to setting the variable of position $i$
+to zero and the second to setting it to one. Attach each to $\alpha$
+if its assignment makes the literal at $i$ false, and to $\beta$
+if it makes the literal true.
+\item For the clause containing $i$, designate one of its three
+$b$-leaves. In each of the three columns of the clause, attach that
+leaf to $\alpha$ and the other two to $\beta$. All other $b$-leaves
+attach to $z$.
+\item Every $u$-leaf attaches to $z$.
+\end{itemize}
+
+Suppose for the moment that all occurrence edges of $A$ and $B$
+must be used in these columns. In $A$, each variable has just two
+possible matchings. If a column takes its successor's edge, the
+next column must do the same, and this propagates around the cycle.
+Otherwise every column takes its own edge. These matchings give the
+truth assignment. In $B$ the three edges of each clause may be
+permuted among its three columns. The unique type-$\alpha$ edge must
+go to a true position and the other two edges to false positions.
+The resulting condition is exactly $E$.
+
+\subsection{Realizing the fixed rows as trees}
+
+We now ensure that no occurrence edge can leave the occurrence
+columns, while making the fixed rows themselves spanning trees.
+Index the first $d$ columns by $t=0,\ldots,d-1$, with the occurrence
+columns first, and index the leaves by $j=0,\ldots,d-1$ in the order
+displayed above. Give the edge at leaf $j$ in column $t$ to fixed
+row $j-t\bmod d$. Each fixed row then sees each leaf once.
+
+In all auxiliary columns attach every $a$- and $b$-leaf to $z$.
+The $u$-leaves also attach to $z$ except in the four columns given by
+\[
+ \begin{array}{c|c}
+ t &\text{attachment of every }u\text{-leaf}\\ \hline
+ s,\ 3s &\alpha\\
+ s+1,\ 3s+1 &\beta
+ \end{array}
+\]
+For a fixed row the leaves at $t$ and $t+2s$ are opposite in the
+cyclic list of length $4s$. Exactly one of these two leaves is a
+$u$-leaf. Consequently in each fixed row the components containing
+$\alpha$ and $\beta$ each contain a leaf. All three components meet
+\[
+ V_0=\{z\}\cup\{\text{all leaves}\}.
+\]
+
+In each of the final two columns, choose the fixed edges inside $V_0$
+to give a tree on $V_0$ and to complete every fixed row to a tree
+on the full vertex set. Here is a greedy construction. Fill the two
+columns one after the other. Before the next insertion, the current
+row has at least two components, all meeting $V_0$. The current column
+is a forest on $V_0$ with fewer than $d$ edges. For any two partitions
+of a set, each into at least two nonempty parts, there is a pair
+separated in both. Indeed, take a pair separated in the first.
+If it lies in one part of the second, take a third point outside that
+part and pair it with a member of the first pair in a different
+first part. Insert an edge joining a pair separated in both component
+partitions. This preserves acyclicity twice and proves the assertion.
+
+In every auxiliary or final column all occurrence edges contract to
+loops. There are exactly $s$ occurrence edges in each movable row and
+exactly $s$ occurrence columns. Thus the restriction used in the
+previous subsection is forced, although every entry of both rows is
+free to move.
+
+Conversely, after satisfying the occurrence columns, place the
+central edges crosswise in the two final columns, each receiving
+one copy of $z\alpha$ and one of $z\beta$. On the four exceptional
+auxiliary columns place four of the edges $\beta b_i$ of $A$ and
+four of the edges $\alpha a_i$ of $B$, one from each row per column.
+There are enough since $s\ge4$. Distribute the remaining leaf edges
+of each row arbitrarily over the other auxiliary columns. Every pair
+of inserted edges joins $z$ to the two different remaining components
+after contraction. This proves equivalence with satisfiability.
+
+\subsection{The supplied array and the previous solution}
+
+Use the known assignment with $y=f=0$. In the defective clause let
+$j,i$ be the first and second $f$ positions, so $j^+=i$. Place
+the designated type-$\alpha$ edge of $B$ at $i$. All columns are
+trees except $i$, where $za_i$ and the edge of $B$ both have type
+$\alpha$. The column has rank $n-1$, and either inserted edge alone
+increases the rank of the fixed forest. If colours may be pooled,
+exchange $za_i$ with the type-$\beta$ edge of $B$ at $j$. In column
+$j$ the imported edge $za_i$ has type $\beta$, because $i=j^+$ and
+the literal at $j$ is positive. In column $i$ the imported $B$-edge
+also has type $\beta$. Thus both columns are now trees.
+
+Finally, in the original defective array replace $za_i$ at $i$
+by $\beta a_i$. The leaf $a_i$ now attaches to $\beta$ in row $A$,
+so the row remains a tree. In column $i$ this edge joins the
+$\beta$-component to the $\alpha$-component, completing a tree.
+This gives the previous solution required in Theorem~\ref{th:rows}.
+The update from that solution is the single change $\beta a_i\to za_i$.
+All choices above take polynomial time, proving Theorem~\ref{th:rows}.
+
+\section{Prescribing all but two columns}\label{sec:cols}
+
+\subsection{A two-colouring instance}
+
+A triple of Boolean values satisfies $\operatorname{NAE}$ if they are
+not all equal. We first construct a list of triples of variables,
+with no signs, and a known colouring satisfying every triple but one.
+A colouring satisfying all triples will encode a solution to the
+original 3-SAT instance.
+
+Introduce a selector $s$. Replace each original clause $a\vee b\vee c$
+by the two clauses
+\[
+ (s\vee a\vee y),\qquad(\neg y\vee b\vee c)
+\]
+with a private $y$. For $s=0$ these are equivalent to the original
+clause after existentially quantifying $y$. For $s=1$ take $y=0$.
+Use a common reference variable $f$. Replace each resulting disjunction
+$u\vee v\vee w$ by
+\[
+ \operatorname{NAE}(u,v,z),\qquad
+ \operatorname{NAE}(\neg z,w,f)
+\]
+with fresh $z$. When $f=0$, the first constraint forces $z=1$ if
+$u=v=0$, in which case $w$ must be true. In every other satisfying
+case $z=0$ works.
+
+For each variable $x$ introduce a separate name $\widehat x$ for its
+negation, enforced by $\operatorname{NAE}(x,x,\widehat x)$. Replace
+all negations with these names. Duplicate all triples constructed so
+far as separately indexed triples to ensure that every variable occurs
+at least twice. Add the single marked triple
+$\operatorname{NAE}(\widehat s,f,f)$. Complementing all values allows
+us to assume $f=0$. The marked triple then forces $s=0$, proving the
+desired equivalence. Taking $s=1$ and $f=0$ gives the required known
+colouring. Repeated variables present no difficulty in the graph below,
+where each position has its own vertices.
+
+\subsection{From triples to two trees}
+
+We describe the variant of the construction of B\'erczi, Cs\'aji
+and Kir\'aly~\cite[Section~3]{BCK} needed here. We use a common root,
+allow variable occurrence lists of varying lengths, and keep track
+of both the exceptional triple and the edge directions needed later.
+Let $k$ be the number of triples. For each of the $3k$ positions
+$i$, make a copy of $K_4$ on vertices $r,v_i,w_i,z_i$, sharing only
+$r$ with the other copies. For each triple make a triangle on three
+new vertices $c_i$, one for each position, and add the attachments
+$z_ic_i$. Write $i^+$ for the cyclic successor among occurrences
+of the same variable, and $i'$ for the cyclic successor within the
+triple. The four colour classes introduced at $i$ are
+\begin{equation}\label{eq:classes}
+ \{w_iz_i,z_ic_i\},\quad \{v_iz_i,rv_{i^+}\},\quad
+ \{rz_i,v_iw_i\},\quad \{rw_i,c_ic_{i'}\}.
+\end{equation}
+These classes partition the edges. There are $12k$ nonroot vertices,
+$12k$ colours and $24k$ edges.
+
+\begin{lemma}
+The graph partitions into two rainbow spanning trees if and only if
+the triples admit a colouring satisfying every $\operatorname{NAE}$
+constraint. Moreover we can always supply a partition into two trees
+with just the colour defects in Theorem~\ref{th:columns}(2).
+\end{lemma}
+\begin{proof}
+In a partition into two spanning trees each side takes three edges of
+each $K_4$, since a forest on four vertices has at most three edges.
+Each local tree is a path, since a star would leave a triangle.
+Suppress the index $i$ and examine one side. Splitting the pair
+$\{rz,vw\}$ leaves precisely the four choices
+\[
+ \{rv,rz,wz\},\quad \{rv,vw,wz\},\quad
+ \{rw,rz,vz\},\quad \{rw,vw,vz\}.
+\]
+Thus $rv$ and $wz$ lie on the same side and $vz$ on the other.
+The second pair of \eqref{eq:classes} propagates the side of $rv$
+around the occurrence list of each variable. The first pair puts
+all attachments of that variable on the opposite side. Both trees
+must reach every triple, so the attachment sides give an
+$\operatorname{NAE}$ colouring.
+
+Conversely, given a colouring, put each attachment on the side
+of its variable, together with $rw,rz,vz$ in that occurrence.
+Put $rv,vw,wz$ and the edge $c_ic_{i'}$ on the other side.
+This splits every colour pair. In a nonmonochromatic triple, each
+side is a forest on the three triangle vertices with one attachment
+per component. Indeed, from a vertex without an attachment follow
+the cyclic edges until reaching one with an attachment. This gives
+two spanning trees if all constraints hold.
+
+For the known colouring, at the marked triple one side receives all
+three attachments and the other receives the triangle. Exchange
+one attachment with the triangle edge leaving its endpoint $c_i$.
+The first side reconnects $c_i$ through its successor, and the
+second has a path with one attachment. The two exchanged edges have
+different colours, producing precisely the stated defects.
+\end{proof}
+
+\subsection{Completing the input rows and exhibiting an unrestricted solution}
+
+Orient the edges incident with $r$ away from $r$, the local
+triangles as $v_i\to w_i\to z_i\to v_i$, the attachments toward
+$c_i$, and the clause triangles cyclically. Every nonroot vertex has
+indegree two. The two edges of each colour have different heads.
+For the second pair in \eqref{eq:classes} this uses $i^+\ne i$.
+
+Adjoin vertices $h,p$ and two new colours. Give each new colour
+one copy of $h\to r$ and one copy of $r\to p$. Put $n=12k+2$.
+There are $n$ colours, and each of the $n$ vertices other than $h$
+is the head of two edges. For each colour add a new edge $h\to x$
+at every head $x$ missing in that colour. The colour now has one
+edge entering each vertex other than $h$. At most two of its edges
+start away from $h$, and these cannot form a directed two-cycle.
+Following incoming edges backwards therefore leads to $h$ from
+every vertex. The two edges away from $h$ can extend two branches by one
+edge each or one branch by two edges. Either way the tree has diameter
+at most four.
+
+The added edges form an $(n-2)$-regular bipartite graph between colours
+and heads. Its decomposition into perfect matchings gives the prescribed
+$n-2$ rainbow stars. Each of the two remaining trees must use one
+copy of $hr$ and one of $rp$, since otherwise $h$ or $p$ is isolated.
+Taking these crosswise between the two new colours preserves the
+colour counts. Deleting the pendant vertices recovers precisely the
+two-tree decision problem of the lemma. Its supplied near-rainbow
+partition extends in the same way.
+
+It remains to give a complete solution when all columns may move.
+Identify the heads and the column indices with $\mathbb Z/n\mathbb Z$.
+Choose a bijection assigning a shift $s_a$ to each colour $a$.
+Send the edge of colour $a$ entering $x$ to column $x+s_a$.
+Each column receives one edge of every colour and one edge entering
+every head. It is a tree if it has no directed cycle. The only
+possible directed cycles are the $3k$ local triangles and the $k$
+clause triangles, since edges between these groups only go towards
+the clauses.
+
+A triangle with a repeated colour cannot lie in one column.
+For any of the other triangles, exactly $n$ of the $n(n-1)(n-2)$
+ordered triples of distinct shifts put it in a single column, one
+choice for each column. Under a uniformly random bijection the
+expected number of such triangles is at most
+\[
+ \frac{4k}{(n-1)(n-2)}=\frac{1}{3(n-1)}<1.
+\]
+We can choose the shifts deterministically in polynomial time. For
+each triangle and each candidate column, test the already assigned
+shifts. If the required shifts agree with those choices and the
+remaining required shifts are available, the conditional probability
+is $1/(u(u-1)\cdots(u-j+1))$, where $u$ shifts are unused and $j$
+of the triangle's distinct colours remain unassigned. Otherwise it is
+zero. Skip triangles with a repeated colour. Summing these probabilities
+gives the conditional expectation. At each step choose an unused shift
+minimizing it. The expectation cannot increase and ends at an integer
+below one. The resulting solution completes the reduction and the
+proof of Theorem~\ref{th:columns}.
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{BCK}
+K. B\'erczi, G. Cs\'aji and T. Kir\'aly,
+\emph{On the complexity of packing rainbow spanning trees},
+Discrete Math. \textbf{346} (2023), 113297.
+\href{https://doi.org/10.1016/j.disc.2022.113297}{doi:10.1016/j.disc.2022.113297}.
+\bibitem{HKK}
+F. H\"orsch, T. Kaiser and M. Kriesell,
+\emph{Rainbow bases in matroids}, SIAM J. Discrete Math.
+\textbf{38} (2024), 1472--1491.
+\href{https://doi.org/10.1137/22M1516750}{doi:10.1137/22M1516750}.
+\bibitem{Tovey}
+C. A. Tovey, \emph{A simplified NP-complete satisfiability problem},
+Discrete Appl. Math. \textbf{8} (1984), 85--89.
+\end{thebibliography}
+\end{document}

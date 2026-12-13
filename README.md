@@ -1,0 +1,27 @@
+# Rainbow bases and related problems
+
+Yan-cheng Lin · [ORCID](https://orcid.org/0009-0000-8474-1268) · Drafts of 13 December 2026
+
+This collection studies exact rainbow decompositions, their obstructions, and related questions about matroid intersection. The last paper concerns invariant spaces on paths. The general form of Rota's basis conjecture remains open in this work.
+
+These are private working manuscripts. The written proofs are under review. The companion Lean project is in progress, and this snapshot makes no claim of machine verification.
+
+| Paper | Manuscript | Source | Pages |
+|---|---|---|---:|
+| 01 | [The lattice of rainbow bases in a matroid and a polynomial bound for repeated decompositions](papers/01/main.pdf) | [TeX](papers/01/main.tex) | 4 |
+| 02 | [Rota's basis conjecture with a linear bound on the excess of parallel classes](papers/02/main.pdf) | [TeX](papers/02/main.tex) | 4 |
+| 03 | [Common colourings of two matroids when one is paving](papers/03/main.pdf) | [TeX](papers/03/main.tex) | 4 |
+| 04 | [Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids](papers/04/main.pdf) | [TeX](papers/04/main.tex) | 11 |
+| 05 | [Rainbow Spanning Trees from Hamilton Paths of Bounded Edge Multiplicity](papers/05/main.pdf) | [TeX](papers/05/main.tex) | 14 |
+| 06 | [Rota's basis conjecture for three repeated bases](papers/06/main.pdf) | [TeX](papers/06/main.tex) | 5 |
+| 07 | [Prescribing the Columns in Rainbow Decompositions of Volume-Sampled Bases](papers/07/main.pdf) | [TeX](papers/07/main.tex) | 6 |
+| 08 | [Completing Two Rows or Two Columns of a Rainbow Tree Array](papers/08/main.pdf) | [TeX](papers/08/main.tex) | 6 |
+| 09 | [Graphic counterexamples to Chow's rectangular basis conjecture up to width n−2](papers/09/main.pdf) | [TeX](papers/09/main.tex) | 3 |
+| 10 | [When Removable Bases Form a Matroid](papers/10/main.pdf) | [TeX](papers/10/main.tex) | 5 |
+| 11 | [Synchrony and Antisynchrony on a Path](papers/11/main.pdf) | [TeX](papers/11/main.tex) | 4 |
+
+## Reading and reproducing the examples
+
+Each paper is self-contained. Run \`tectonic main.tex\` in its directory, or compile twice with a recent LaTeX distribution. The bibliography is included in the source. The [finite checks](checks/) use Python and illustrate selected steps. They are independent of the PDF build.
+
+The version and author information for this collection are in [CITATION.cff](CITATION.cff). For a specific paper, cite its own title and the corresponding version.

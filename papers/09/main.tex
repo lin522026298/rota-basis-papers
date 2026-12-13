@@ -1,0 +1,183 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Graphic counterexamples to Chow's rectangular basis conjecture up to width \(n-2\)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Graphic counterexamples to Chow's conjecture]{Graphic counterexamples to Chow's rectangular basis conjecture up to width \(n-2\)}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{05B35, 05C05, 05C15}
+\keywords{Rota's basis conjecture, rainbow spanning tree, graphic matroid, common bases}
+\begin{document}
+\begin{abstract}
+For every \(n\ge4\) and \(2\le b\le n-2\), we construct a multigraph
+whose edges can be partitioned both into \(b\) spanning trees and into
+\(n\) colour classes, each a forest of size \(b\). No partition into
+\(b\) rainbow spanning trees exists. The obstruction lives on four
+vertices. A tight induced subgraph forces its contraction in every
+tree, and a count of the colours determines which edges can be used
+together after contraction. At width \(n-2\) all but two of the trees
+in an ordinary decomposition can already be rainbow.
+\end{abstract}
+\maketitle
+
+\section{The rectangular question}
+
+Colour the edges of a graph so that each colour class is a forest.
+Suppose that the edges split into \(b\) spanning trees, that there are
+\(n\) colours on \(n+1\) vertices, and that each colour occurs \(b\)
+times. Can one choose the trees so that each contains every colour?
+
+When \(b=n\), the colour classes are themselves spanning trees. This is
+the graphic case of Rota's basis conjecture. Chow~\cite{Chow} reduced
+the basis conjecture to a question about three bases.
+Harvey, Kir\'aly and Lau~\cite[Conjecture 1.3 and Theorem 1.5]{HKL}
+formulated the rectangular problem for matroids and gave counterexamples
+for \(2\le b\le n/3\). The usual two-tree obstruction is the complete
+graph on four vertices with opposite edges paired. We show how to keep
+this obstruction as the width approaches the rank.
+
+\begin{theorem}\label{thm:chow}
+For every \(n\ge4\) and \(2\le b\le n-2\), there is a connected
+loopless multigraph on \(n+1\) vertices whose edges admit both of the
+following partitions.
+\begin{enumerate}
+\item a partition into \(b\) spanning trees,
+\item a partition into \(n\) forests of size \(b\), called colours.
+\end{enumerate}
+No partition into \(b\) spanning trees is rainbow with respect to the
+second partition.
+\end{theorem}
+
+The examples use parallel edges. Edge copies remain distinct throughout.
+The construction leaves open the adjacent width \(b=n-1\).
+
+\section{The four-vertex obstruction}
+
+Write \(ij\) for an edge with ends \(i,j\). On vertices \(0,1,2,3\)
+take the following three groups, where the integer before a dot
+indicates multiplicity:
+\[
+\begin{array}{c|cc}
+ A &(b-1)\cdot 01 &23\\
+ B &(b-1)\cdot 02 &13\\
+ C &(b-1)\cdot 03 &12 .
+\end{array}
+\]
+Each spanning tree taking one edge from each group is a star.
+Indeed, the only other shape is a path of length three, whose end
+edges are opposite and hence in the same group. A star uses either
+zero or two edges of the triangle on \(1,2,3\). Its three edges can
+therefore never be exhausted by trees of this kind.
+
+Without the group constraint there is a decomposition. Use \(b-2\)
+stars centred at \(0\), then the paths
+\[
+ \{23,01,02\},\qquad \{13,12,03\}.
+\]
+The difficulty in using these groups as colours is that a forest
+cannot contain two parallel spokes. We separate the ends at \(0\)
+and distribute group \(B\) over several colours. The sizes of the
+other colours will force one edge of \(B\) into each tree.
+
+\section{Lifting the obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chow}]
+Replace \(0\) by a set \(W\) of \(n-2\) vertices. Choose a tree on
+\(W\), put \(r=n-3\), and take \(b\) copies of each of its \(r\)
+edges. Call these the internal edges. For each \(i=1,2,3\), attach
+the \(b-1\) spokes of type \(0i\) to distinct vertices of \(W\).
+Retain the triangle on \(1,2,3\). The resulting graph admits an
+ordinary decomposition by giving each of the \(b\) quotient trees
+above one copy of the tree on \(W\).
+
+Keep \(A\) and \(C\) as two colours. Each is a star together with a
+disjoint edge. Give each of the \(b\) edges in \(B\) its own colour
+and complete that colour with \(b-1\) internal edges. Give each of
+the remaining \(n-b-2\) colours \(b\) internal edges. This uses
+\[
+ b(b-1)+(n-b-2)b=br
+\]
+internal edges. To carry out the assignment, list the \(r\) edges
+of the tree on \(W\) in a fixed order, repeat the list \(b\) times
+with fresh copies, and cut the resulting list into successive pieces
+of the required lengths. Every piece has length at most \(r\):
+\(b-1\le r\), and pieces of length \(b\) occur only if \(b\le n-3\).
+Thus no piece repeats an edge of the underlying tree. Adding a single
+edge of \(B\) to such a piece cannot create a cycle. All colour
+classes are forests.
+
+Suppose a rainbow decomposition existed. Each tree contains at most
+\(r\) internal edges, and their total is \(br\). Hence every tree
+spans \(W\) internally. Of its \(r\) internal edges, \(n-b-2\) come
+from purely internal colours. The remaining \(b-1\) come from the
+\(b\) colours associated with \(B\). The one remaining colour of this
+type must supply an exterior edge. Contracting \(W\) in each tree
+therefore gives a spanning tree taking one edge each from \(A,B,C\).
+The parity obstruction proves the theorem.
+\end{proof}
+
+\section{An obstruction with two exceptional trees}
+
+\begin{proposition}
+At \(b=n-2\) the examples admit a decomposition in which precisely
+two trees fail to be rainbow. Moreover, there are \(n\) spanning
+trees on \(n+1\) vertices, regarded as colour classes, for which
+two prescribed edge-disjoint rainbow spanning trees cannot be
+extended to a full rainbow decomposition.
+\end{proposition}
+
+\begin{proof}
+Now \(r=b-1\). Each colour associated with \(B\) contains one copy
+of every internal edge type. In the displayed ordinary decomposition
+each quotient tree contains exactly one edge of \(B\). Index the trees
+and the colours of type \(B\) by \(\mathbb Z/b\mathbb Z\) so that the
+exterior edge of colour \(i\) goes to tree \(i\). Index the internal
+edge types by the nonzero residues. Give tree \(j\) the internal edge
+of type \(j-i\) from colour \(i\) for each \(i\ne j\). This uses every
+copy exactly once. The stars are rainbow. The two paths respectively
+take two edges of \(A\) and two of \(C\).
+
+To obtain the second assertion, adjoin two more trees, building each
+in turn. Visit each colour once, adding one fresh edge to that colour
+and to the current new tree. At each visit both forests have fewer
+than \(n\) edges. There is an edge joining different components in
+both forests. Indeed, the edges crossing the component partition of the
+first forest form a connected complete multipartite graph, so they
+cannot all lie within components of the second. Parallel copies are
+allowed. Each colour ends as a spanning tree, and the two new trees
+are rainbow. Once these two are prescribed, the remaining edges are
+exactly those of Theorem~\ref{thm:chow}.
+\end{proof}
+
+The last assertion concerns extension of a specified pair. Allowing
+those two trees to change restores the freedom present in Rota's
+original question.
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{Chow} T. Y. Chow, Reduction of Rota's basis conjecture to a problem on three bases,
+\emph{SIAM J. Discrete Math.} \textbf{23} (2009), 369--371.
+\href{https://doi.org/10.1137/080723727}{doi:10.1137/080723727}.
+\bibitem{HKL} N. J. A. Harvey, T. Kir\'aly and L. C. Lau, On disjoint common bases in two matroids,
+\emph{SIAM J. Discrete Math.} \textbf{25} (2011), 1792--1803.
+\href{https://doi.org/10.1137/100815232}{doi:10.1137/100815232}.
+\end{thebibliography}
+\end{document}

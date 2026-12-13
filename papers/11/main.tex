@@ -1,0 +1,263 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Synchrony and Antisynchrony on a Path}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Synchrony and Antisynchrony on a Path]{Synchrony and Antisynchrony on a Path}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 37C15, 05C50; Secondary 34C15}
+\keywords{Coupled cell networks, graph Laplacian, synchrony, antisynchrony, invariant subspaces}
+\begin{document}
+\begin{abstract}
+Neuberger, Sieben and Swift proposed a list of all synchrony and
+antisynchrony spaces of a path with odd internal dynamics and linear
+difference coupling. We prove their Conjecture 6.4. A pattern of signed
+coordinate identifications satisfies a second-order recurrence along
+the path. Symmetry of the Laplacian leaves just four possibilities at
+the first repetition or zero. Each determines a block whose length
+divides the number of vertices. We also describe the spaces in the
+cosine eigenbasis and give their number.
+\end{abstract}
+\maketitle
+
+\section{The four blocks}
+
+Consider a chain of six cells. Three possible patterns for their states are
+\[
+ (a,b,c,c,b,a),\qquad (a,b,a,a,b,a),\qquad (a,0,-a,-a,0,a).
+\]
+In each pattern the letters can vary independently. Why does the middle
+zero in the last pattern persist? Its neighbours have opposite states,
+so their contributions to the coupling cancel. This cancellation makes
+it useful to study signed patterns directly.
+
+Write $P_N$ for the path with vertices $0,\ldots,N-1$, where $N\geq 1$.
+Let $V$ be a nonzero finite-dimensional real vector space. We seek all
+linear subspaces of $V^N$ invariant under every vector field of the form
+\begin{equation}\label{eq:chain}
+ f_i(x)=g(x_i)+\sum_{j\sim i}h(x_j-x_i),
+\end{equation}
+where $g\colon V\to V$ is smooth and odd, and $h\colon V\to V$ is
+linear. For a subspace $U$, invariance means $f(U)\subseteq U$.
+Neuberger, Sieben and Swift~\cite[Definition~2.2]{NSS} denote this
+family by $\mathcal D_{P_N,\ell}$. They gave the following construction
+in Example~6.3 and conjectured its completeness.
+
+For a block $S$ of length $q$ dividing $N$, form a word of length $N$
+by writing $S$, its reversal, $S$, its reversal, and so on. All blocks
+use the same variables. The word describes the subspace obtained by
+letting those variables range independently over $V$.
+
+\begin{theorem}\label{th:classification}
+The common invariant subspaces of \eqref{eq:chain} are precisely the
+spaces obtained by this construction from the blocks in the table.
+\[
+\begin{array}{lll}
+ G_s     &(x_1,\ldots,x_s) &s\geq1,\\
+ E_{2s-1}&(x_1,\ldots,x_{s-1},x_s,x_{s-1},\ldots,x_1)&s\geq2,\\
+ O_{2s}  &(x_1,\ldots,x_s,-x_s,\ldots,-x_1)&s\geq1,\\
+ O_{2s+1}&(x_1,\ldots,x_s,0,-x_s,\ldots,-x_1)&s\geq0 .
+\end{array}
+\]
+The subscript is the length $q$. In particular $O_1=(0)$.
+Each subspace occurs once.
+\end{theorem}
+
+The unsigned part of the list is also implicit in the classification of
+balanced colourings of the integer line by Antoneli, Dias, Golubitsky
+and Wang~\cite[Theorem~2.5]{ADGW}. Reflect an unsigned pattern across
+each end of the path, placing the reflection axis halfway between
+consecutive sites. Equality of Laplacian rows at sites of the same colour
+then means that their two neighbour colours agree as multisets. The
+two types in that classification admitting an edge reflection give $G$
+and $E$. For signed patterns, equality of neighbour sums can also come
+from cancellation. Nijholt, Sieben and Swift~\cite[Theorem~6.17]{NiSS}
+showed that for connected graphs each nonzero variable in an invariant
+antisynchrony pattern occurs equally often with either sign. On the path
+we determine the positions of all these occurrences.
+
+\section{Following a pattern from an endpoint}
+
+A \emph{signed polydiagonal} is specified by a word in the symbols
+$0,\pm x_1,\ldots,\pm x_s$. Each $x_j$ ranges freely over $V$.
+After dropping unused variables, encode the pattern by an $N\times s$
+real matrix $Z$ with rows
+$z_i\in\{0,\pm e_1,\ldots,\pm e_s\}$, where $e_j$ denotes the $j$th
+coordinate row. Write $L$ for the Laplacian of $P_N$, with the degree
+on the diagonal and $-1$ at adjacent vertices.
+
+\begin{lemma}\label{lem:linear}
+A common invariant subspace is a signed polydiagonal. A signed
+polydiagonal is invariant if and only if $L$ preserves the real column
+space of $Z$.
+\end{lemma}
+
+\begin{proof}
+This is the reduction in \cite[Theorem~5.2(1), Remarks 3.14 and
+4.22]{NSS}. Here is a direct argument. For a common invariant subspace
+$U$, record the coordinate identities $x_i=0$ and $x_i=\pm x_j$
+holding identically on $U$. Choose $x\in U$ satisfying no additional
+identities of these forms. This is possible since a finite union of
+proper linear subspaces cannot cover a real vector space.
+
+Choose one representative from each pair of nonzero values up to sign
+among the coordinates of $x$. We may prescribe $g$ arbitrarily on
+these representatives. Indeed, interpolate at the representatives
+and their negatives with opposite values, then take the odd part of
+the interpolant. Polynomial interpolation on this finite set follows
+by first choosing a linear functional separating its points. With $h=0$
+the vectors $f(x)$ thus exhaust the signed polydiagonal defined by the
+recorded identities. They all belong to $U$, which proves equality.
+
+Odd maps preserve the signed identities. The coupling in
+\eqref{eq:chain} acts by $-L$ on the cell index and by $h$ on the
+value space. Taking $h$ to be the identity proves necessity of the
+column-space condition, and applying the two operators successively
+proves sufficiency.
+\end{proof}
+
+Suppose now that $s>0$. By the lemma there is a real matrix $B$ with
+$(2I-L)Z=ZB$. The endpoint degrees are accounted for by setting
+$z_{-1}=z_0$ and $z_N=z_{N-1}$. We obtain
+\begin{equation}\label{eq:walk}
+ z_{i+1}=z_iB-z_{i-1}\qquad(0\leq i<N).
+\end{equation}
+The extra endpoint rows make this formula valid also for $N=1$.
+The matrix $W=Z^{\mathsf T}Z$ is diagonal, with positive diagonal
+entries counting occurrences up to sign. Symmetry of $2I-L$ implies
+\begin{equation}\label{eq:sym}
+ WB=B^{\mathsf T}W .
+\end{equation}
+In particular, $B_{ij}=0$ if and only if $B_{ji}=0$.
+
+\begin{lemma}\label{lem:turn}
+After renaming variables and choosing their signs, the word starts with
+$e_1,\ldots,e_s$. The next row, possibly the extra right endpoint row,
+is $e_s$, $-e_s$, $0$, or, for $s\geq2$, $e_{s-1}$.
+\end{lemma}
+
+\begin{proof}
+A zero first row forces every row to vanish by \eqref{eq:walk}.
+Write the longest initial sequence of distinct variables up to sign,
+with no zero, as $e_1,\ldots,e_t$. The next row $f$ lies in their span,
+even when $t=N$. Equation~\eqref{eq:walk} shows that each $e_jB$ for
+$j\leq t$ lies in this span. Thus all subsequent rows stay in the span,
+and $t=s$.
+
+For $s=1$ we have $e_1 B=e_1+f$ and the list is immediate.
+For $s\geq2$,
+\[
+ e_1 B=e_1+e_2,\qquad
+ e_j B=e_{j-1}+e_{j+1}\quad(1<j<s),\qquad
+ e_s B=e_{s-1}+f .
+\]
+If $f=\pm e_j$ for $j\leq s-2$, then $B_{sj}\ne0$ and $B_{js}=0$.
+If $f=-e_{s-1}$, then $B_{s,s-1}=0$ and $B_{s-1,s}=1$.
+Both contradict \eqref{eq:sym}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:classification}]
+The zero space is given by $O_1$. Otherwise continue
+\eqref{eq:walk} indefinitely, temporarily ignoring the right endpoint.
+The two initial rows determine this extension uniquely. The recurrence
+is unchanged under reversal and under simultaneous negation of all rows.
+
+For $f=e_s$ the two adjacent copies of $e_s$ give a reflection across
+the gap between them. For $f=e_{s-1}$ the two neighbours of $e_s$ are
+equal, giving a reflection about the site $e_s$. For $f=-e_s$ there
+is a reflection with sign change across the gap. For $f=0$ the next
+row is $-e_s$, giving a reflection with sign change about the zero site.
+In each case the indicated reflection is forced by uniqueness, since
+the reflected sequence agrees with the original at two consecutive
+sites. Reflecting back as far as the initial pair $z_{-1}=z_0$ gives,
+respectively, the four blocks of the theorem followed by a repeat of
+their last row. A repeated row forces another ordinary reflection.
+Consequently the entire extension alternates the block and its reversal.
+
+For $q>1$ there are no equal consecutive rows inside the block. Thus
+the right endpoint condition holds exactly when $q$ divides $N$.
+For $q=1$ it always holds. Conversely, for each proposed block choose
+$B$ by the formulas in Lemma~\ref{lem:turn} with the corresponding $f$.
+The same reflections construct exactly the proposed pattern and give
+both endpoint conditions. Lemma~\ref{lem:linear} proves invariance.
+Finally, the signed coordinate identities of the subspace recover the
+first appearances and the first turn, so the normalized pattern is unique.
+\end{proof}
+
+\section{Counting and comparing the spaces}
+
+Let $\tau(N)$ denote the number of positive divisors of $N$, and let
+$N_{\rm odd}$ denote its odd part. Each divisor gives a $G$ and an $O$
+block. Each odd divisor greater than one also gives an $E$ block.
+The number of spaces is therefore
+\[
+ 2\tau(N)+\tau(N_{\rm odd})-1 .
+\]
+For example, $P_6$ has nine spaces, as in \cite[Figure~14]{NSS}.
+
+There is also a simple way to compare any two spaces without expanding
+the blocks. For $V=\mathbb R$ put
+\[
+ v_k(i)=\cos\!\left(\frac{\pi k(i+1/2)}{N}\right),\qquad 0\leq k<N .
+\]
+\begin{proposition}
+For $q\mid N$ put $d=N/q$. The scalar space for $G_q$ has basis
+$\{v_{dj}:0\leq j<q\}$. For $E_q$ keep just the even $j$, and for $O_q$
+keep just the odd $j$. Inclusion of spaces is equivalent to inclusion
+of the corresponding index sets, also for general $V$.
+\end{proposition}
+\begin{proof}
+The cosine addition formula, with the same repeated endpoints as in
+\eqref{eq:walk}, gives $Lv_k=(2-2\cos(\pi k/N))v_k$. These eigenvalues
+are distinct. For $k=dj$, reversing the first block multiplies it by
+$(-1)^j$, as does translation by $q$. The successive blocks thus have
+the required form. The parity restriction gives the reflection
+symmetry or antisymmetry within a block, and the number of selected
+modes equals the number of free variables in each case. This proves
+the basis descriptions. Taking the same scalar spaces in each
+coordinate of $V$ gives the inclusion criterion.
+\end{proof}
+
+For example, in $P_6$ the mode sets of $G_2$ and $E_3$ are
+$\{0,3\}$ and $\{0,4\}$. Their intersection is the constant space.
+Their vector sum has dimension three, yet the smallest common
+invariant space containing them is $G_6$. Indeed, among the nine
+patterns only $G_6$ contains all three modes $0,3,4$. Thus even
+for a path, addition of subspaces can leave the list.
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{ADGW}
+F. Antoneli, A. P. S. Dias, M. Golubitsky and Y. Wang,
+\emph{Flow invariant subspaces for lattice dynamical systems},
+Fields Inst. Commun. (2006), 1--8.
+\bibitem{NSS}
+J. M. Neuberger, N. Sieben and J. W. Swift,
+\emph{Synchrony and antisynchrony for difference-coupled vector fields
+on graph network systems}, SIAM J. Appl. Dyn. Syst. \textbf{18}
+(2019), 904--938. \href{https://doi.org/10.1137/18M1186769}{doi:10.1137/18M1186769}.
+\bibitem{NiSS}
+E. Nijholt, N. Sieben and J. W. Swift,
+\emph{Invariant synchrony and anti-synchrony subspaces of weighted networks},
+J. Nonlinear Sci. \textbf{33} (2023), article 63.
+\href{https://doi.org/10.1007/s00332-023-09924-y}{doi:10.1007/s00332-023-09924-y}.
+\end{thebibliography}
+\end{document}

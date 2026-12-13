@@ -1,0 +1,1127 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Rainbow Spanning Trees from Hamilton Paths of Bounded Edge Multiplicity}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Rainbow spanning trees from Hamilton paths]{Rainbow Spanning Trees from Hamilton Paths of Bounded Edge Multiplicity}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 05C70, 05B35; Secondary 05C05, 05C80}
+\keywords{Rota basis conjecture, Hamilton path, rainbow spanning tree, matroid intersection, absorption}
+\begin{document}
+\begin{abstract}
+Let \(n\) Hamilton paths be given on a common set of \(n+1\) vertices.
+If no pair of vertices is consecutive in more than a fixed number of paths,
+then for all sufficiently large \(n\) their edge occurrences can be
+partitioned into \(n\) spanning trees, each taking one edge from each path.
+The same conclusion holds for trees of bounded degree under an upper
+bound on the maximum degree of their union with multiplicities.
+The proof separates nearly tight vertex sets, then reserves short paths
+that allow individual edge choices to be changed after most of the
+trees have been built.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write each of \(n\) Hamilton paths on the same vertex set of size \(n+1\)
+as a row of \(n\) edges. Can we permute the entries of each row so that
+each column is a spanning tree? Asthana and Goyal~\cite[Section~5]{AG}
+asked this question in their study of the graphic case of Rota's basis
+conjecture. Requiring each output to be a path as well fails already
+on four vertices~\cite[Section~4]{AG}.
+
+\begin{theorem}\label{th:path}
+For every fixed \(K\), the answer is affirmative for all sufficiently
+large \(n\) if each unordered pair of vertices occurs as an edge in
+at most \(K\) input paths.
+\end{theorem}
+
+We prove the following more general result. Give the edges of the
+\(i\)th tree colour \(i\). An edge common to several trees contributes
+one separate edge of each corresponding colour. Let \(E\) be this
+multiset of edges, with degrees and edge counts always taken with
+multiplicity. A set of edges is \emph{rainbow} if the colours are distinct.
+
+\begin{theorem}\label{th:trees}
+Fix integers \(K,D\ge 2\). There are \(P,n_0\) such that the following
+holds for \(n\ge n_0\). Let \(B_1,\ldots,B_n\) be spanning trees on
+the same set \(V\) of \(n+1\) vertices. Suppose every tree has maximum
+degree at most \(D\), every pair of vertices has edge multiplicity at most
+\(K\), and
+\[
+ \Delta(E)\le 2n+n/(\log(n+1))^P.
+\]
+Then \(E\) is the disjoint union of \(n\) rainbow spanning trees.
+\end{theorem}
+
+A path has maximum degree two, so Theorem~\ref{th:path} follows
+immediately. One difficulty is that a large proper vertex set can
+induce a connected subpath in every input path. Counting edges then
+forces every output tree to be connected on that set as well.
+
+Maezawa and Yazawa~\cite{MY} proved the graphic conjecture for
+spanning stars. Montgomery and Sauermann~\cite{MS} obtained
+asymptotically tight packing and covering results for all matroids.
+K\"uhn~\cite{Kuhn} proved the exact decomposition for uniform random
+trees on the complete graph with high probability, and gave a
+criterion for pseudorandom rooted inputs. Here the input paths may
+be chosen adversarially. We use randomness to arrange their edges.
+
+\subsection{Outline}
+Two difficulties arise in trying to build the output trees one at a
+time. First, a vertex set \(S\) might already contain nearly
+\(n(|S|-1)\) edges. There is then little choice about the number of
+edges a column must use inside \(S\). We separate such sets and
+arrange the edges between them first. This leaves a family of
+problems on large vertex sets with slack in all intermediate ranks.
+
+Second, near the end there may be plenty of unused edges in total
+and too little freedom within each colour. Here is the switch we use.
+Suppose \(xy\) and \(uv\) have the same colour. In an early column,
+put in disjoint paths from \(x\) to \(u\) and from \(y\) to \(v\),
+then use \(uv\). In any tree completing these paths, \(uv\) can
+be exchanged for \(xy\) if \(xy\) is still available. By chaining
+switches in different columns, we can give one cell of a late column
+a choice from a random list of edges. Only one edge per list is kept
+out of the early columns.
+
+The middle columns are chosen by matroid intersection. We control
+their effect on the unused edges by comparing one colour at a time
+with a uniform matching. The last columns take a few ordinary
+unused edges and one choice from each assigned list. At that point
+the independent transversal theorem suffices.
+
+\subsection{Tools and conventions}
+An output column is indexed by \(c\in[n]\). The cell \((i,c)\) must
+contain an edge of colour \(i\). All asymptotics are for fixed \(K,D\).
+We say that an event holds with overwhelming probability if its
+failure probability is \(O(n^{-A})\) for every fixed \(A>0\).
+Rounding a positive power of \(n\) up to an integer will be implicit.
+For an edge \(e=uv\) write
+\(L_e=(\mathbf e_u-\mathbf e_v)(\mathbf e_u-\mathbf e_v)^{\mathsf T}\).
+For weights \(x_e\) write \(L(x)=\sum_e x_eL_e\), and use the same
+notation for an unweighted multiset. For nonnegative weights,
+\(\|L(x)\|\le 2\Delta(x)\), in operator norm.
+
+We use two standard forms of matroid intersection~\cite{Schrijver}.
+In a graphic matroid of rank \(b_0\) with \(b_0\) lists of candidate
+edges, one per colour, a rainbow basis exists if every flat of rank
+\(b\) contains at most \(b\) entire lists (Rado's theorem). Indeed,
+a failure on any subset of the colours gives such a flat by taking
+the closure of their union. Also, a nonnegative vector of total mass
+\(b_0\) with mass one per colour and mass at most \(b\) on every
+rank-\(b\) flat is a convex combination of rainbow bases. These
+statements apply after deletion and contraction, retaining parallel
+edge labels.
+
+We use the usual Chernoff and hypergeometric tail bounds and the
+matrix Bernstein and Azuma inequalities~\cite[Theorems~6.1
+and~7.1]{Tropp}. When we bound a sum of adapted nonnegative
+variables \(Z_i\le C\) by its predictable means, we use
+\[
+ \mathbb E_{i-1}\exp(Z_i/C)
+ \le \exp\big((\exp(1)-1)\mathbb E_{i-1} Z_i/C\big).
+\]
+Consequently if the sum of the conditional means is at most \(M\)
+on every trajectory, the probability of exceeding \(3M+t\) is at
+most \(\exp(-t/C)\). The same estimate applies to a process stopped
+by setting all later increments to zero.
+
+\section{Separating nearly tight vertex sets}\label{sec:split}
+
+Put \(\lambda=\log(n+1)\), \(\Lambda=1000\),
+\(P=20\Lambda^{10K+20}\), and \(\beta=\lambda^{-P}\).
+For a nonempty set \(A\) let \(E[A]\) be the edges inside \(A\) and put
+\[
+ \sigma(A)=n(|A|-1)-|E[A]|.
+\]
+This is nonnegative since each input tree induces a forest on \(A\).
+
+\begin{lemma}\label{lem:parts}
+There is a number \(\eta\) between \(\lambda^{-P}\) and
+\(\lambda^{-20}\) and a partition of \(V\) into a bounded number
+of sets \(S_f\) of size \(\Omega(n)\) and a set \(R\) of
+\(O(\eta^{\Lambda-12}n)\) other vertices. Write
+\(\gamma=\eta^{12}\), \(\kappa=\eta/10\). Each \(S=S_f\) satisfies
+\(\sigma(S)=O(\eta^{\Lambda-12}n^2)\), each of its vertices has
+at most \(\gamma n\) incident edges leaving \(S\), and
+\begin{align}
+ |E[X]|&\le (1-\kappa)n(|X|-1)
+       &&(2\le |X|\le 3|S|/4,\ X\subset S),\label{eq:in}\\
+ |E[S]\setminus E[X]|&\ge (1+\kappa)n(|S|-|X|)
+       &&(3|S|/4<|X|<|S|,\ X\subset S).\label{eq:out}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Start with \(V\). Put \(t_0=\beta\), \(t_{j+1}=t_j^{1/\Lambda}\).
+After \(j\) splits, if a current part \(A\) contains a set \(B\)
+with \(2\le |B|\le 3|A|/4\) and
+\(\sigma(B)\le t_{j+1}n(|B|-1)\), split off \(B\).
+While \(t_{j+1}<1/10\), the multiplicity bound gives
+\(|B|\ge 1.8n/K\), and \(|A\setminus B|\ge |B|/3\).
+Thus fewer than \(10K+10\) splits are possible, throughout which
+\(t_{j+1}\le\lambda^{-20}\).
+For \(C=A\setminus B\), summing the degree upper bound over \(B\)
+gives
+\[
+ \sigma(C)=\sigma(A)-n|B|+|E[B]|+|E(B,C)|
+ \le\sigma(A)+\sigma(B)+n+\beta n|B|.
+\]
+At termination, with \(\eta=t_{j+1}\), each remaining part has
+slack \(O(\eta^\Lambda n^2)\) and satisfies \eqref{eq:in}
+with \(\eta\) in place of \(\kappa\).
+
+Fix a part \(A\). Its outgoing cut has size at most
+\(\beta n|A|+2n+2\sigma(A)\). For \(W\subseteq A\) of size
+\(w\le |A|/4\), the degrees on \(W\) sum to at least
+\(2nw-O(\beta n^2+n)\), by subtracting the degrees off \(W\)
+from \(2n^2\). Subtracting the outgoing cut and \(|E[W]|\) gives
+\[
+ |E[A]\setminus E[A\setminus W]|
+ \ge (1+\eta)nw-O(\eta^\Lambda n^2).
+\]
+Minimize \((1+\eta/4)n(|X|-1)-|E[X]|\) over \(X\subseteq A\)
+of size at least \(3|A|/4\), obtaining \(S\).
+Comparison with \(A\) gives \(|A\setminus S|=O(\eta^{\Lambda-1}n)\)
+and \(\sigma(S)=O(\eta^\Lambda n^2)\).
+Comparison with any subset of \(S\) of size at least \(3|A|/4\)
+gives \eqref{eq:out} with \(\eta/4\). For sets \(X\) of size between
+\(3|S|/4\) and \(3|A|/4\), subtract the bound on \(|E[X]|\)
+from \(n(|S|-1)-\sigma(S)\). The surplus
+\(\eta n(|X|-1)-\sigma(S)\) is at least
+\((\eta/5)n(|S|-|X|)\).
+
+Finally remove the set \(H\) of vertices in \(S\) with more than
+\(\gamma n/2\) outgoing edges. The cut estimate gives
+\(|H|=O(\eta^{\Lambda-12}n)\). Each remaining vertex loses at most
+\(K|H|\) extra neighbours counted with multiplicity. To check
+\eqref{eq:out} on the smaller set, apply the preceding bound to
+\(X\cup H\), and subtract at most \(K|H|\) per vertex outside
+\(X\cup H\) in \(S\). The upper bound \eqref{eq:in} is inherited.
+All removed vertices go into \(R\).
+\end{proof}
+
+\section{Placing the edges between parts}\label{sec:between}
+
+Treat each vertex of \(R\) as a separate part, alongside the large
+parts \(S_f\). Write \(q+1\) for the number of parts,
+\(E_f=E[S_f]\), \(r_f=|S_f|-1\). Thus \(q+\sum_f r_f=n\).
+For each input tree, contract the components of its forest in each
+part. Root the resulting tree and visit its vertices in parent-first
+order. For each part other than the root part, retain the incoming
+edge of its first visited component. Call the \(q\) edges so obtained
+the \emph{connecting edges} of that colour. Projecting their endpoints
+to their parts gives a tree on the parts, since each new part attaches
+to an earlier one.
+
+Assign each remaining interpart edge to the part of its child
+endpoint. The number assigned to \(S_f\) in colour \(i\) is
+\[
+ s_i^f=r_f-|B_i[S_f]| .
+\]
+Indeed, every component after the first has one such edge. None is
+assigned to a singleton. We call these the \emph{extra edges} of \(S_f\).
+They lead to a separate obligation for each colour, to be paid from
+the same \(r_f\) cells as the internal edges.
+
+\subsection{Allocating cells}
+For \(q>0\), \(q=o(n)\), the least prime above \(q\) is at most
+\(2q\). By Ercan's incidence theorem~\cite[Theorem~B]{Ercan},
+there is a simple \(q\)-regular bipartite graph on \(n\) rows and
+\(n\) columns on which any such sequence of rational rank-\(q\)
+bases can be placed to give a basis in each column. Apply this to
+the reduced incidence vectors of the projected trees. Thus the cells
+of this graph receive the connecting edges so that on contracting
+the parts each column is a tree. When \(q=0\) use the empty graph.
+
+Split the complementary bipartite graph into regular graphs of
+degrees \(r_f\) by grouping its perfect matchings. Assign one graph
+to each \(S_f\). Before filling the connecting edges, randomly permute
+the row labels of all these graphs together. For part \(S_f\) the set
+\(C_c^f\) of colours assigned to column \(c\) is now a uniform
+\(r_f\)-subset. We may fix the permutation so that for all \(f,c\)
+\begin{equation}\label{eq:cal}
+ \left\|\frac1{r_f}\sum_{i\in C_c^f} L(B_i[S_f])
+                 -\frac1n L(E_f)\right\|=o(\eta^{20}).
+\end{equation}
+Indeed the summands before normalization have norm at most \(2D\).
+Matrix concentration for sampling without replacement~\cite{GN}
+gives error \(O(n^{-1/4})\) simultaneously with overwhelming probability.
+The incidence theorem applies after the permutation by its universal
+choice of graph. All connecting edges are now fixed.
+
+\subsection{Exceptional colours}
+Call a colour exceptional if any \(s_i^f>\gamma n\).
+Their number \(e_*\) is \(O(\eta^{\Lambda-24}n)\) since
+\(\sum_i s_i^f=\sigma(S_f)\). For an exceptional colour place, in
+each part, its internal and extra edges in its assigned cells by a
+uniform random perfect matching subject to the following restrictions.
+Proceed one colour and part at a time, imposing restrictions separately
+in each column.
+\begin{itemize}
+\item The child of an extra edge avoids all connecting endpoints
+and all earlier exceptional endpoints.
+Its parent avoids all earlier exceptional children.
+\item Both ends of an internal edge avoid the connecting endpoints,
+the earlier exceptional children and the earlier exceptional internal
+endpoints.
+\end{itemize}
+Here earlier endpoints refer to previously placed edges other than
+the connecting edges. In particular, exceptional internal edges form
+a matching \(J_c^f\) in each part, and the exceptional extra edges
+have distinct children \(Z_c^f\subseteq S_f\) disjoint from that
+matching. All their parents are outside all the child sets.
+
+For each edge, at most \(O(De_*+\gamma n)\) columns are lost.
+Only the endpoint in a large part has to avoid connecting edges for
+an extra edge. Every vertex in a large part has at most \(\gamma n\)
+interpart occurrences. A cell forbids \(O(D(e_*+q))\) candidate edges,
+since only \(O(e_*+q)\) endpoints have been used there in total.
+Hall's theorem applies. In a bipartite graph of width \(t\) missing
+at most \(u=o(t)\) neighbours at each vertex, the probability of a
+given edge in a uniform perfect matching is at most \(1/(t-2u)\).
+Indeed one can switch that edge with at least \(t-1-2u\) others,
+and the resulting matching determines the inverse switch.
+
+For \(v\in S_f\) and \(Y\subseteq S_f\), write \(d_f(v,Y)\) for the
+number of edges of \(E_f\) from \(v\) to \(Y\).
+We can ensure simultaneously
+\begin{equation}\label{eq:Z}
+ d_f(v,Z_c^f\cup V(J_c^f))\le \eta^{10}n .
+\end{equation}
+At a given column each matching contributes at most \(2K\) to
+this count. The sum of conditional expectations is \(O(De_*)\)
+by the probability bound \(O(1/n)\) per edge, the bound \(De_*\)
+on exceptional occurrences at any vertex and
+\(d_f(v,S_f)=O(n)\). The exponential estimate in Section~1 applies.
+Each vertex belongs to such exceptional supports in \(O(De_*)\)
+columns.
+
+\subsection{The other extra edges}
+Set \(\alpha=1/100\), and select \(T=\lceil n^{1-\alpha}\rceil\)
+columns uniformly for later switches. We call these the early columns.
+They receive no further extra edges. Divide the rest of the columns
+uniformly into groups of roughly equal sizes, one active part \(S_f\)
+per group. In its group reserve a disjoint batch of
+\(b_0=\lceil\eta^{-14}\lambda^2\rceil\) columns for each \(z\in R\).
+The remaining main group for \(S_f\) still has size \(\Omega(n)\),
+since \(|R|b_0=o(n)\).
+
+For each extra edge assigned to \(S_f\) in a nonexceptional colour,
+require the child to avoid the connecting endpoints, and both ends
+to avoid exceptional children and internal matching endpoints.
+Before the random division there are \(\Omega(n)\) eligible cells
+in its row for \(S_f\), by the same incidence bounds as above.
+Hypergeometric tails therefore give \(\Omega(n)\) eligible cells
+in the main group and \(\Omega(b_0)\) in any specified batch.
+Each row has \(\Theta(T)\) early cells for each part, and each
+vertex lies in exceptional supports in \(o(T)\) early columns,
+simultaneously.
+
+At a main column for \(S_f\), delete \(S_f\) from the tree on parts
+formed by the connecting edges. Choose uniformly a component containing
+another large part if one exists. There are only \(O_K(1)\) such
+components. Use independent choices over columns. An extra edge whose
+parent is in another large part is eligible there only when the
+chosen component contains that parent. There remain \(\Omega(n)\)
+eligible columns for each such edge by concentration. For an edge
+with parent \(z\in R\) use its batch and always choose the component
+containing \(z\).
+
+Place these edges sequentially, uniformly among eligible vacant
+cells subject also to distinct children in the column and a bound
+\(a_0 n\), \(a_0=\eta^4\), on their number there. In a main group,
+the three exclusions cost at most \(\gamma n,\gamma n,
+O(\gamma n/a_0)\) columns respectively. In a batch they cost at most
+\(D,K,O(D/a_0)\), since all the edges in question use \(z\).
+Thus the conditional probabilities for an individual column are
+\(O(1/n)\) and \(O(1/b_0)\) respectively. For the set \(Y_c^f\)
+of children just placed we may require
+\begin{equation}\label{eq:Y}
+ d_f(v,Y_c^f)\le\eta^{10}n
+\end{equation}
+for every \(v,c,f\). Indeed the predictable sum in a main column is
+\(O(\gamma n)\), and in a batch \(O(Kn/b_0)\), since at each child
+there are at most \(\gamma n\) possible edges in the former case and
+\(K\) in the latter. Again each increment is bounded by \(K\).
+
+\subsection{The local task}
+Suppress \(f\) and write \(S,r,E_S\) for \(S_f,r_f,E_f\).
+At column \(c\) delete \(Z_c\). The component chosen above attaches
+to \(S\) by one connecting edge, at a vertex \(u\). Represent the
+extra edges just placed by a star \(P_c\) from \(u\) to \(Y_c\).
+This star is empty in other parts and when \(Y_c\) is empty.
+It is disjoint from \(J_c\), and \(u\) is distinct from its leaves.
+Contract \(J_c\) and \(P_c\) on the retained vertices. The number
+of unfilled cells of \(S\) at \(c\) is exactly
+\[
+ r_c'=r-|Z_c|-|J_c|-|Y_c|.
+\]
+This is the rank of the resulting complete graphic matroid. An
+internal edge is allowed if it avoids \(Z_c\) and is a nonloop after
+contraction. We must complete a basis in every column with these
+edges. Section~\ref{sec:end} shows how to undo the contractions.
+
+The vertex classes in the contraction consist of singletons, pairs,
+and one distinguished class \(G_c\) containing the star. When the
+star is empty choose a singleton for \(G_c\). Each remaining colour
+has a forest of \(r-s_i^f\ge r-\gamma n\) internal edges to place
+and exactly that many cells. Each edge is forbidden in
+\(O(De_*+\gamma n)\) columns. Indeed a loop must use an endpoint
+of \(J_c\) or a leaf of \(P_c\). Conversely, in one cell at most
+\(D|Z_c|+|J_c|+|Y_c|\) edges of its colour are forbidden, by the
+forest property. We will use both bounds.
+
+\section{Rank estimates within a part}\label{sec:rank}
+
+Work in a fixed \(S\). We can treat the parts independently, since
+each cell has already been assigned to one part or to a connecting
+edge. Let \(C_c\) be its original set of \(r\) colours from
+\eqref{eq:cal}. Write
+\[
+ M_c=\frac1r\sum_{i\in C_c}L(B_i[S]).
+\]
+In comparing weights we use two consequences of the operator norm.
+If two Laplacians differ by at most \(\varepsilon\) in norm,
+the total weights crossing a partition differ by at most
+\(\varepsilon w\), where \(w\) is the number of vertices outside
+a largest block. Indeed the crossing weight is half the sum of the
+quadratic forms on the block indicators. For the largest block one
+can use its complement, since Laplacians annihilate constants.
+The total weight internal to disjoint sets of total size \(v\)
+changes by at most \(\varepsilon v\), by writing twice the internal
+weight as the degree sum minus the cut.
+
+\begin{lemma}\label{lem:cut}
+Partition \(S\setminus Z_c\) into \(k+1\) blocks, respecting the
+contractions of \(J_c,P_c\). Let \(w\) count the vertices off a
+largest block. For \(1\le k\le r/2\) the edges of the colours in
+\(C_c\) crossing this partition, divided in weight by \(r\), have
+total weight at least
+\[
+ k+c_0\eta w
+\]
+for a fixed \(c_0>0\). This holds also after deleting \(o(\eta n)\)
+colours or a set of edges of maximum degree \(o(\eta n)\), on
+decreasing \(c_0\).
+\end{lemma}
+
+\begin{proof}
+First add \(Z_c\) to a largest block and use \(E_S\) with weights
+\(1/n\). If the enlarged block has size greater than \(3|S|/4\),
+\eqref{eq:out} counts weight at least \((1+\kappa)w\) outside its
+internal edges. Edges internal to the other blocks have weight at
+most \(w-k\), by the forest condition. Otherwise \eqref{eq:in}
+summed over the blocks gives crossing weight at least
+\(k+\kappa(r-k)-\sigma(S)/n\). Here \(r-k\ge r/2\) and
+\(\sigma(S)=o(\eta n^2)\). Both bounds give the claimed margin.
+Use \eqref{eq:cal} to pass to \(M_c\). Deleting \(Z_c\) loses
+only \(O(\eta^{10}w)\) by \eqref{eq:Z}, charged at the vertices
+outside the enlarged block. Each further colour deletion costs at
+most \(Dw/r\), and a deletion of maximum degree \(o(\eta n)\)
+costs \(o(\eta w)\).
+\end{proof}
+
+For an early column the same two-block estimate applies to
+\emph{every} cut on \(S\) before deletion and contraction, by the
+proof. In particular the unweighted graph of the original colours
+of \(C_c\) has at least \(c\eta n w\) crossing edges when the
+smaller side has \(w\) vertices. This will let us find the paths
+used for switches.
+
+\begin{lemma}\label{lem:rank}
+At a fixed column, start with the internal edges in \(C_c\), delete
+\(O(a_0n+e_*)\) colours and a set of maximum degree \(o(\eta n)\),
+and keep just the allowed edges. Give them weights
+\((1+o(\eta))/r\), uniformly, obtaining \(x\).
+Let \(U_c\) be the set of vertices in \(V(J_c)\cup G_c\).
+Suppose a nonnegative vector \(y\) on the same allowed edges
+has mass \(r_c'\) and satisfies
+\[
+ \|L(y)-L(x)\|\le c_1\eta,\qquad
+ |d_y(v,U_c)-d_x(v,U_c)|\le c_1\eta\quad(v\notin G_c).
+\]
+Here Laplacians and weighted incidences are on \(S\setminus Z_c\)
+before contraction. For a sufficiently small constant \(c_1>0\)
+the vector \(y\) is in the base polytope after contraction.
+\end{lemma}
+
+\begin{proof}
+Test a flat of rank \(b<r_c'\) by its partition of the contracted
+classes into connected blocks, including isolated classes.
+For \(b>r_c'/2\), let \(k=r_c'-b\).
+Its lifted partition has \(k+1\) blocks. Lemma~\ref{lem:cut}
+applies to \(x\), with a smaller constant, since loops cannot
+cross and the crossing mass is \(O(w)\). The perturbation leaves
+crossing weight at least \(k\), as required.
+
+For \(b\le r_c'/2\), discard blocks with only one class, which
+contain no allowed edge. The other blocks use at most \(2b\) classes.
+Pick one representative per class, taking the centre of the star
+for \(G_c\) when present. On representatives alone, the internal
+weight under \(M_c\) is at most \((1-\kappa)b+o(\eta b)\)
+by \eqref{eq:in} and \eqref{eq:cal}, since each block has size
+at most \(b+1\). Deletion and the specified reweighting give the
+same upper bound for \(x\). The change to \(y\) costs at most
+\(2c_1\eta b\).
+Any further internal edge has one endpoint in \(U_c\) and the other
+in a class different from \(G_c\). There are at most \(4b\) vertices
+in the latter classes under consideration. At each such vertex,
+\(d_x(v,U_c)=O(\eta^{10}+K/n)\) by \eqref{eq:Z}, \eqref{eq:Y}
+and the multiplicity bound at the centre. These edges contribute
+at most \(4b(c_1\eta+o(\eta))\). For small enough \(c_1\) the total
+is at most \(b\), including \(b=0\).
+\end{proof}
+
+\section{Reserving choices in early columns}\label{sec:reserve}
+
+Use the parameters
+\[
+ m=\lceil n^\alpha\rceil,\quad
+ L=\lceil n^{\alpha/3}\rceil,\quad Q=m+L,\quad
+ R_0=\lceil n^{\alpha/10}\rceil,\quad
+ s=\lceil n^{\alpha/20}\rceil,\quad U=\lceil n^{2\alpha}\rceil .
+\]
+Choose \(Q\) final columns uniformly outside the early columns.
+All other columns are called middle columns.
+Each remaining colour \(i\) has \(h_i=\Theta(Q)\) unfilled cells
+in the final columns, by hypergeometric concentration.
+Also, for each of its edges, only \(O(\gamma Q)\) of those cells
+are forbidden, since the original bound is \(O(\gamma n)\).
+We fix such a choice. Put \(q_i=h_i-L\).
+
+In each colour take a uniform random permutation of the internal
+edges, independently between colours. Its first \(q_iR_0\) entries
+give \(q_i\) disjoint ordered lists of length \(R_0\).
+Each vertex belongs to \(O(mR_0)\) listed edges with overwhelming
+probability, by independence between colours, the degree bound \(D\)
+and the fact that each colour has \(\Theta(n)\) edges.
+The following construction leaves the choice of one edge from each
+list open until the end.
+
+\begin{lemma}\label{lem:reserve}
+For lists satisfying the incidence bound above we can fill all
+early columns so that each list has its first edge unused and all
+other edges placed. Later, independently for each list, we may
+release any one of its edges in place of its first edge, keeping
+all early columns complete. The union of the early edges and the
+lists has maximum degree \(o(\eta^{20}n)\).
+\end{lemma}
+
+\begin{proof}
+For a list \(x_0,\ldots,x_{R_0-1}\), we install one switch for
+each pair \(x_{j-1},x_j\), using different early columns of its
+colour. At a switch the edge initially placed is \(x_j\).
+We install switches in decreasing order of \(j\) within each list.
+All other edges used at this stage are outside all lists.
+
+\medskip
+\noindent\textit{Constructing switches.}
+Choose a uniformly random eligible early column, with a free cell
+of the prescribed colour. Require all displayed endpoints to avoid
+\(Z_c,V(J_c)\) and all vertices of previously installed switches
+in that column. Allow at most \(\lceil n^{3\alpha}\rceil\) switches
+per column. With four distinct endpoints, connect corresponding
+ends of the two edges by two vertex-disjoint rainbow paths, using
+distinct colours across both paths. With one shared endpoint,
+connect the other two, avoiding the shared one. These paths are
+required to avoid all previously used vertices in this column,
+the other displayed endpoints, and \(Z_c,V(J_c)\). Use only unused
+edges of colours with cells free there, excluding the displayed
+colour. Together with \(x_j\) the paths form a tree on their
+vertices, and replacing \(x_j\) by \(x_{j-1}\) leaves a tree on
+the same vertices. In particular no later completion can spoil
+this exchange.
+
+We justify the choices while stopping if the total path use at
+one vertex or in one colour reaches \(U\). Before a stop, the
+displayed colour has \(\Theta(T)\) eligible columns. Indeed its own
+prior uses and the columns occupied at the displayed endpoints cost
+\(O(U+mR_0)\) in addition to \(o(T)\) exceptional exclusions.
+The number of full switch columns is
+\(O(nmR_0/n^{3\alpha})=o(T)\).
+
+\medskip
+\noindent\textit{Short paths with bounded use.}
+Set \(\ell=\lceil C\eta^{-2}\lambda\rceil\) for a sufficiently
+large constant \(C\). For each early column \(c\), consider the
+symmetric transition matrix \(K_c\) on \(S\) giving each edge
+of the original colours \(C_c\) probability \(\theta/n\) in
+each direction and allocating the remaining probability to holding.
+Choose the fixed \(\theta>0\) small enough to ensure holding
+probability at least \(1/2\).
+
+For each path request remove forbidden vertices, colours and
+edges, redirecting lost probabilities to holding at retained
+vertices. The resulting symmetric stochastic matrix \(P_c^*\)
+has lost at most
+\[
+ \delta=O\big(\eta^{10}+
+      (n^{3\alpha}\ell+U+mR_0)/n\big)
+\]
+in transition probability at each retained vertex. Indeed
+\eqref{eq:Z} bounds losses to exceptional vertices, and there
+are \(O(e_*+n^{3\alpha}\ell)\) excluded colours and
+\(O(n^{3\alpha}\ell)\) other excluded vertices, with losses
+bounded by \(D\) and \(K\) edges apiece. The term \(U+mR_0\)
+covers previous path edges and all lists. These estimates include
+the extra exclusions for a second path. In particular
+\(\delta\ell=o(1)\).
+
+The cut estimate after Lemma~\ref{lem:cut}, charged at the smaller
+retained side, gives conductance \(\Omega(\eta)\). The lazy
+reversible chain has uniform stationary distribution on
+\(\Theta(n)\) vertices. Cheeger's inequality~\cite{LP} and the
+spectral theorem give
+\((P_c^*)^t(u,v)=\Theta(1/n)\) uniformly for \(t\ge\ell/4\).
+Extend \(P_c^*\) by zero outside its support. Entrywise
+\(P_c^*\le K_c+\delta I\).
+
+Sample an \(\ell\)-step walk starting at \(u\), conditioned to end
+at \(v\), the prescribed path endpoints. Given the step from
+one vertex to another, use the corresponding edge probabilities,
+so that parallel edges are distinguished. The probability of
+visiting \(x\) at time \(t\) equals
+\[
+ \frac{(P_c^*)^t(u,x)(P_c^*)^{\ell-t}(x,v)}
+      {(P_c^*)^\ell(u,v)} .
+\]
+One factor in the numerator is \(O(1/n)\). Thus this probability
+is bounded by a constant times the shorter transition probability,
+which can in turn be bounded using the corresponding power of
+\(K_c+\delta I\).
+
+A particular colour occurs at a given step with probability
+\(O(D/n)\). To see this, insert its transition matrix at that step
+in the numerator. Its row and column sums are at most \(\theta D/n\),
+and one adjacent stretch has length at least \(\ell/4\).
+The probability that two given steps repeat a colour is also
+\(O(D/n)\). Of the three stretches around those steps one has
+length at least \(\ell/4\). Replace its entries by \(O(1/n)\).
+If it is the middle stretch, the two remaining factors for each
+colour are bounded by \(\theta D/n\) and their sums over colours
+by one. If it is an end stretch, sum out the adjacent occurrence
+of the colour using the row or column bound, then sum the
+other occurrence over colours. Dividing by the endpoint probability
+gives the assertion. Reject walks that repeat a colour among
+nonholding steps. This costs \(O(D\ell^2/n)=o(1)\) in probability.
+Erase loops and holds to obtain a simple path. For a second path
+repeat this conditional procedure with the first path excluded.
+
+For a fixed vertex the sum of predictable probabilities of use over
+all requests before stopping is \(O(mR_0\ell)\). Indeed each column
+has conditional probability \(O(1/T)\) of being selected. For each
+fixed column and time, sum the preceding visit bound over all
+prescribed endpoints, each used \(O(mR_0)\) times. The row and
+column sums of the comparison powers are at most
+\((1+\delta)^\ell=1+o(1)\). Summing over \(T\) columns cancels
+the factor \(1/T\). For a fixed colour the same estimate follows
+from \(O(nmR_0)\) requests and the per-step bound.
+Both predictable sums are \(o(U)\). Each switch contributes at
+most a constant at one vertex or colour, so the stopped exponential
+bound and a union bound show that no stop occurs with overwhelming
+probability.
+
+\medskip
+\noindent\textit{Completing early columns.}
+For each early column, contract its installed forest in addition to
+\(J_c\) after deleting \(Z_c\). Let \(r_*\) be the remaining rank,
+also the number of unfilled cells. We have \(r_*=r-o(\eta n)\).
+For each unfilled cell draw \(s\) independent edges with replacement
+from its colour, avoiding used and listed edges, deleted vertices
+and contraction loops. Each colour has at least \(r-o(\eta n)\)
+choices, since previous columns cost at most \(T\) edges, the
+installed forest has \(O(n^{3\alpha}\ell)\) edges in that column,
+and a forest loses at most the contracted rank in loops.
+The sampled edges have maximum degree \(O(s)\) with overwhelming
+probability, by scalar concentration at every vertex.
+
+Consider a flat of rank \(b\le r_*/2\). Its lifted rank is at most
+\(b+o(n)\), so each draw lies in it with probability at most \(0.6\)
+for large \(n\). There are at most \(n^{O(b)}\) flats, as a rank-\(b\)
+flat is generated by \(b\) pairs of quotient vertices. The chance
+of confining \(b+1\) specified colours is at most
+\(0.6^{s(b+1)}\), paying for the flats and colour choices.
+At rank zero no allowed edge is present.
+
+For \(b>r_*/2\) put \(k=r_*-b\ge1\). A failure leaves at most
+\(k-1\) colours with a sampled crossing edge. Write \(w\) for
+the number of vertices outside a largest lifted block, so \(k\le w\).
+For \(k\le c_2\eta n\) with \(c_2\) sufficiently small,
+Lemma~\ref{lem:cut} leaves \(\Omega(\eta n w)\) crossing edges
+after excluding those \(k-1\) colours, since their cost is
+at most \(Dkw\). This application also deletes the occupied
+colours, all lists, paths and earlier completions. Inductively
+their edge loss has maximum degree \(O(mR_0+U+Ts)=o(\eta^{20}n)\).
+Edges that become loops cannot cross the lifted partition.
+The miss probability \(\exp(-\Omega(\eta sw))\) pays for the
+\(n^{O(w)}\) choices of off-largest vertices, partition and
+excluded colours. If \(k>c_2\eta n\), each of the \(b+1\)
+tested colours has at least \(k-o(\eta n)\ge k/2\) crossing
+edges by its original forest rank and the bound on losses.
+The miss probability \(\exp(-\Omega(sk))\) pays for
+\(n^{O(n)}\) tests.
+
+Rado's theorem now completes the column. All these estimates
+are conditional on the previous successful choices, so we can
+complete all \(T\) columns with the stated degree bound.
+To release \(x_j\), exchange \(x_0\) for \(x_1\), then \(x_1\)
+for \(x_2\), and so on, placing the currently free edge and
+freeing the next one. The paths of different switches in a
+column are vertex-disjoint, so all these exchanges remain valid.
+\end{proof}
+
+\section{The middle columns}\label{sec:middle}
+
+For each colour keep aside its \(q_i\) unplaced list edges.
+The remaining supply equals its number of middle cells plus \(L\).
+We will fill all the middle columns, leaving \(L\) edges per colour
+for the final columns. Two properties of these leftovers matter.
+They must have maximum degree \(O(L)\) in total, and each colour
+must have few edges forbidden at any one final column.
+
+\subsection{A matching estimate}
+
+\begin{lemma}\label{lem:matching}
+Let a bipartite graph have \(t\) vertices on each side and at most
+\(\delta t\) missing neighbours at each vertex, where \(\delta<1/50\)
+and \(t\) is large. In a uniform perfect matching each allowed
+edge has marginal probability \((1+O(\delta+1/t))/t\).
+On revealing the partner of a specified vertex, the marginal of
+each edge surviving deletion of that matched pair changes by
+\(O(t^{-2})\).
+\end{lemma}
+
+\begin{proof}
+Hall's theorem gives a perfect matching containing any prescribed
+edge. The switching bound in Section~\ref{sec:between} gives the
+upper bound. For two allowed partners \(a,b\) of a fixed vertex,
+a matching using \(a\) can be switched to use \(b\) unless the
+partner of \(b\) is forbidden at \(a\). Conditional on using \(a\)
+the residual matching is uniform, so this failure probability is
+\(O(\delta+1/t)\) by the same upper bound. The switch is reversible.
+This compares all partner counts and gives the first assertion.
+
+For the second, compare the two conditional matchings after fixing
+\(a\) and \(b\), respectively. The two residual graphs differ in
+one vertex on the same side. Reveal the partners of the two differing
+vertices using a maximal coupling of their conditional distributions.
+If the partners agree, couple the remaining graphs identically.
+Otherwise the graphs now differ in one vertex on the opposite side,
+and we repeat. This samples each matching with its correct law.
+Through the first \(\lfloor t/2\rfloor\) steps, the missing degree
+stays at most \(\delta t\). The preceding switching argument gives
+each allowed partner probability between positive constant multiples
+of \(1/t\) throughout, so agreement has probability bounded below
+by a positive constant at each step.
+
+A common surviving edge can differ only if both its endpoints
+are encountered as newly chosen partners, at different steps.
+At each step a given common vertex has conditional probability
+\(O(1/t)\) of being chosen in either matching. For steps \(u<v\)
+the probability of the two encounters is at most
+\(O(t^{-2})(1-c)^{v-2}\), using survival at the other steps, for
+some \(c>0\). Summing and adding the exponentially small probability
+of reaching half the steps gives \(O(t^{-2})\).
+To compare with the unconditional marginal, average over the second
+partner. The exceptional choice deleting an endpoint of the edge
+has probability \(O(1/t)\), and the conditional marginal in the
+first graph is \(O(1/t)\).
+\end{proof}
+
+\subsection{A distribution on the next column}
+
+For each colour make a bipartite graph between its remaining edges
+and its middle cells together with \(L\) extra positions accepting
+any edge. The extra positions record the leftovers. Join an edge to
+a middle cell exactly when it is allowed there. Initially the two
+sides have common size
+\[
+ t_i^0=r+O(\gamma n+T+Q),
+\]
+and the missing degree on either side is \(O(a_0 n)\).
+Process the middle columns in a uniform random order, deleting each
+assigned edge and position from its colour graph. When \(m'\)
+middle columns remain, put \(t=m'+L\). We require throughout that
+the residual sizes \(t_i\) satisfy \(c_3t\le t_i\le t\), and that
+all missing degrees are at most \(C_3 a_0 t\), for appropriate fixed
+\(c_3,C_3>0\).
+
+For an unfilled column \(c\), let \(p_i(x,c)\) be the marginal of
+edge \(x\) at its colour's cell in a uniform perfect matching of
+that residual graph. Use only colours with cells there.
+Track the matrix
+\[
+ A_c=\sum_{i,x} p_i(x,c)L_x
+\]
+on \(S\setminus Z_c\) and the corresponding weighted incidences
+from each \(v\notin G_c\) to \(U_c\) in Lemma~\ref{lem:rank}.
+Also track \(A_*\) for one of the extra positions in each colour,
+with all colours included, on \(S\). The extra positions within a
+colour are interchangeable.
+
+Initially all matrices and scalar quantities have bounded norm,
+by the original degree bound and Lemma~\ref{lem:matching}.
+For a physical column the initial weights satisfy the assumptions
+on \(x\) in Lemma~\ref{lem:rank}. The missing colours are precisely
+those occupied by exceptional or extra edges. Early and reserved
+edges cost maximum degree \(o(\eta^{20}n)\), and each allowed
+remaining edge of an eligible colour has weight
+\((1+O(a_0)+o(\eta^{20}))/r\).
+Stop at the first violation of the size or missing-degree requirements
+or the first deviation of a tracked quantity by more than
+\(\varepsilon=n^{-\alpha/40}\) from its initial value.
+
+At a step before stopping, for the current column \(c\), sample
+\(s\) edges independently with replacement from \(p_i(\cdot,c)\)
+for each colour with a cell there. Use independent samples across
+colours. Give each draw weight \(1/s\), adding weights if it is
+repeated. The resulting vector \(y\) has sum one in every such
+colour and total \(r_c'\). Its expected Laplacian is \(A_c\).
+For any sufficiently small fixed \(\zeta>0\),
+\[
+ \Pr\big(\|L(y)-A_c\|>\zeta\eta\mid\text{past}\big)
+ \le O(n)\exp(-\Omega(\eta^2s)).
+\]
+Indeed, each matrix term has norm at most \(2/s\), and
+\(L_x^2=2L_x\) gives variance parameter at most \(2\|A_c\|/s\).
+The scalar incidence tests have the same estimate by the scalar
+Bernstein inequality, since the means are bounded. As
+\(\varepsilon=o(\eta)\), Lemma~\ref{lem:rank} applies on these
+events of small error. The support has degree \(O(s)\) by the
+diagonal entries of its weighted Laplacian.
+
+Redraw if these tests fail. Otherwise sample a rainbow basis from
+a convex decomposition with edge marginals \(y\). This fills the
+column and uses edges of total maximum degree \(O(s)\).
+The rejection probability is at most \(n^{-40}\) for large \(n\).
+Since each valid marginal is at least a constant times \(1/n\),
+the actual conditional marginal of every allowed edge is
+\[
+ (1+O(n^{-38}))p_i(x,c).
+\]
+The chosen edges of different colours may be strongly dependent.
+
+\subsection{Control along the process}
+
+Fix the column order for the moment. If the selection marginal
+were exactly \(p_i\), the conditional expectation of every future
+matching marginal in that colour would equal its current value.
+This follows by exposing the current partner in a uniform matching
+and completing uniformly. The relative error above thus gives
+drift \(O(n^{-38})\) for each tracked quantity before stopping.
+For the matrices this follows by comparison in the positive
+semidefinite order, since the conditional matrices in a given
+colour are positive semidefinite and the sum of their ideal means
+has bounded norm.
+
+Every step changes a tracked matrix by \(O(s/t)\) in norm.
+Indeed the change on surviving edges is \(O(1/t^2)\) per edge by
+Lemma~\ref{lem:matching}. Their unweighted Laplacian sum is bounded
+in the positive semidefinite order by \(O(t)\) times the old tracked
+matrix, by the lower marginal bound. Each removed edge loses
+\(O(1/t)\) in weight and the removed set has degree \(O(s)\).
+The scalar incidence bounds follow in the same way. Freeze quantities
+when their column is filled and at the first stop, including the
+step causing that stop. The sum of squared bounds on the centred
+increments is \(O(s^2/L)\). Matrix Azuma, applied to both signs,
+and its scalar counterpart show that a deviation stop has
+overwhelmingly small probability, since
+\(\varepsilon^2 L/s^2\) grows as a positive power of \(n\).
+There are only polynomially many quantities and times to test.
+
+For completeness, the missing-degree condition needs control in
+both vertex classes. If the process stops, complete each remaining
+matching uniformly for this test alone. Such matchings exist because
+each previous assigned edge had positive marginal at the time.
+Conditional on any fixed column order, the trajectory of a single
+colour, including this completion, differs in total variation by
+\(O(n^{-37})\) from that of a uniform matching in its initial graph.
+Indeed at each exposure, even given the other colours' histories,
+the partner distribution has relative error \(O(n^{-38})\) or
+is exact after the stop. Averaging over histories given the
+colour's own past and multiplying these bounds proves the claim.
+Hence for each separate colour we may estimate events under the
+product law of a uniform initial matching and an independent random
+column order, with the indicated additive error.
+
+Each remaining suffix of physical columns is a uniform subset of
+the original middle columns. Hypergeometric bounds give \(t_i\ge c_3t\)
+for all suffixes with overwhelming probability, using the \(L\)
+extra positions when \(m'\le L\). For any edge, its initially
+forbidden columns number \(O(a_0n)\), so only \(O(a_0t)\) lie
+in a given suffix. Conversely fix a position, including any final
+cell for this test, and mark the originally forbidden edges.
+Given the whole uniform matching, the physical positions matched
+to marked edges form a set of size \(O(a_0n)\) independent of the
+order. The same suffix estimate applies. Among the \(L\) extra
+positions only \(O(a_0L)\) have marked partners with overwhelming
+probability. Expose them successively and use the upper bound
+\(O(1/n)\) on each partner throughout these \(o(n)\) exposures.
+All the tail estimates hold uniformly since \(a_0L\gg\log n\).
+
+Taking a union bound, including the separate total variation costs,
+shows that with probability \(1-o(1)\) all middle columns are filled
+without a stop. Let \(F_i\) be the resulting \(L\) leftover edges
+of colour \(i\). At each final cell of colour \(i\) at most
+\(O(a_0L)\) of \(F_i\) are forbidden. Moreover
+\[
+ A_*=\frac1L\sum_i L(F_i)
+\]
+at the end, since all remaining positions are interchangeable.
+Thus the combined leftovers have maximum degree \(O(L)\).
+
+\section{Completing the last columns}\label{sec:last}
+
+\subsection{Placing the leftovers}
+
+Independently for each colour \(i\), mark a uniform \(L\)-subset
+of its \(h_i\) final cells. We place \(F_i\) in those cells,
+requiring that at a column no two placed edges meet the same
+class other than \(G_c\) of the initial contraction.
+Call the classes other than \(G_c\) small. They have size at most two.
+
+For a given leftover edge, only \(O(\gamma Q)\) of the original
+\(h_i\) cells are forbidden. Thus among the marked cells only
+\(O(\gamma L)\) are forbidden with overwhelming probability.
+For each marked cell the reverse bound \(O(a_0L)\) on forbidden
+edges was already proved. We now bound the additional conflicts
+when we place the colours in succession.
+
+Fix one edge of \(F_i\) and condition on the marks of \(i\). At
+a marked column only \(O(L)\) other colours have a leftover edge
+meeting either of its small endpoint classes. For any \(j\) distinct
+columns and a specification of one such rival at each, the probability
+that every specified rival has marked the indicated cell is at most
+\((CL/Q)^j\). This holds even for a repeated rival, by sampling
+without replacement. Thus the probability of losing at least
+\(j=\lceil L/8\rceil\) choices for this edge to earlier placements
+is at most
+\[
+ \binom Lj(CL^2/Q)^j=o(n^{-A})
+\]
+for every fixed \(A\).
+
+In the reverse direction, fix \(i,c\). All \(L\) candidate edges
+together touch \(O(L)\) vertices in small endpoint classes, hence
+at most \(O(L^2)\) rival colours could interfere. The number of
+these marking the column has mean \(O(L^3/Q)=O(1)\) and is
+at most \(\log^2 n\) with overwhelming probability. Each rival's
+actual edge rules out at most \(4D\) edges of \(F_i\).
+Consequently at each successive placement the bipartite graph on
+\(F_i\) and the marked cells has minimum degree greater than \(L/2\)
+on both sides, so Hall's theorem gives a perfect matching.
+
+At any column \(c\) the \(d_c\) marks number \(O(nL/Q)\)
+simultaneously with overwhelming probability by independence
+between colours. The placed edges form a matching of small classes
+and a star at \(G_c\) with different small leaves, on disjoint
+supports. They are independent. After contraction the new small
+classes have size at most four and the distinguished class has
+absorbed at most \(2d_c\) extra vertices. The remaining rank is
+\(r_c''=r_c'-d_c\), equal to the number of unmarked cells.
+
+\subsection{Independence at a fixed column}
+
+For each colour assign its \(q_i\) reserved lists to its \(q_i\)
+unmarked final cells by an independent uniform bijection. Only
+one edge will be used from each assigned list. We need the original
+sampling law of these lists, even though the middle columns
+and the placements of \(F_i\) depend on them.
+
+For this purpose generate the marks regardless of any earlier
+failure, and make the list assignments regardless of whether
+the marked cells could be filled. At a fixed column \(c\) give
+each colour without an unmarked cell there a fresh uniform list
+index as well, used only for probability estimates. Conditional on
+all the original lists, earlier stages and mark patterns, the
+indices for this single column are independent and uniform in
+their respective ranges. In particular their conditional law is
+constant as a function of the marks. Two consequences will be used.
+First, unconditionally, the lists queried at \(c\) are independent
+uniform \(R_0\)-subsets of the original internal forests, even
+if one fixes the marks in advance. Second, conditional on the lists,
+the leftovers and the queried indices, the marks still follow
+their original independent row laws. We estimate failure events
+on this extended experiment and intersect the resulting good events.
+No successful earlier stage is imposed on the unconditional list law.
+
+\subsection{Small flats}
+
+At the fixed column, delete from consideration edges incident with
+\(Z_c\) or becoming loops in the final contraction. For the small-flat
+test only, ignore also all edges meeting the distinguished class
+or \(V(J_c)\). We claim this loses at most \(0.03R_0\) entries
+in each queried list with probability \(1-o(1)\), simultaneously.
+The fixed supports \(Z_c,V(J_c),G_c\) hit \(o(n)\) edges in each
+original forest, so they cost at most \(0.01R_0\) by the unconditional
+list law.
+
+For the remaining exclusions fix the queries and the leftovers
+before the marks, as justified above. A new loop between small
+classes, or an endpoint absorbed into the distinguished class,
+requires an actually placed leftover touching one of the original
+small endpoint classes. Each entry has at most \(O(L)\) candidate
+leftover edges witnessing such a change. Each actual witness accounts
+for at most \(4D\) entries of a given list. Distinct actual witnesses
+in that column have distinct colours. Thus a loss of \(0.02R_0\)
+would give \(j=\lfloor0.02R_0/(4D)\rfloor\) distinct witness colours
+for different entries. Enumerating the entries and possible edges,
+and requiring their colours to mark \(c\), gives probability at most
+\(\binom{R_0}{j}(CL^2/Q)^j\). This estimate also allows the
+matching in the marked cells to depend on the queries.
+
+Suppose now that \(b+1\) unmarked lists are confined, after the
+required deletions, to a flat of rank \(b\le r_c''/2\).
+For \(b=0\) the preceding loss bound already forbids this.
+Otherwise retain the nonsingleton blocks in the partition of
+contracted classes. These involve at most \(2b\) classes.
+Remove the distinguished class and record only the remaining
+physical vertices and their partition into blocks. This uses
+at most \(8b\) vertices, so there are \(n^{O(b)}\) records.
+The forest rank of the recorded internal pairs is at most
+\(b+|J_c|+|Y_c|+d_c\le 0.51r\), by lifting the contraction
+and then restricting it. For each of the \(b+1\) lists at least
+\(0.97R_0\) entries would have to be among these pairs.
+Any original internal forest has at most \(0.51r\) such edges
+out of at least \(r-\gamma n\). For a fixed record and chosen
+colours the unconditional probability is at most
+\(\exp(-\Omega(R_0(b+1)))\), by hypergeometric tails and
+independence between colours. This pays for all records and
+choices of colours, without specifying the enlarged distinguished
+class in advance.
+
+\subsection{Large flats}
+
+Let \(b>r_c''/2\) and \(k=r_c''-b\ge1\).
+Use all list entries except deleted edges and genuine loops.
+In the lifted partition any crossing edge avoiding \(Z_c\)
+is legal. Fix the mark patterns with the above size bounds.
+For failure there must be at most \(k-1\) unmarked colours with
+a crossing edge in their lists. For \(k\le c_2\eta n\), the argument
+of Lemma~\ref{lem:cut} leaves \(\Omega(\eta n w)\) edges
+among the other colours in their original internal forests, where
+\(w\) is again the size off a largest block. In addition to the
+\(k-1\) possible hitters, we have discarded \(O(e_*+a_0n+d_c)\)
+colours, costing \(o(\eta n w)\) crossing edges. The miss
+probability is at most \(\exp(-\Omega(\eta R_0 w))\) for each
+partition and hitter set. Their number is \(n^{O(w)}\).
+
+For \(k>c_2\eta n\) each tested colour has at least
+\(k-\gamma n-D|Z_c|\ge k/2\) original crossing edges, by lifting
+the flat and using the forest rank. There are \(b+1=\Omega(n)\)
+tested colours. The probability \(\exp(-\Omega(R_0 k))\) pays for
+\(n^{O(n)}\) choices. In both ranges we have counted all physical
+partitions with the indicated rank and crossing bounds, including
+whichever ones the actual leftover matching might produce. The
+bounds hold for every fixed allowable mark pattern, and
+\(\eta R_0\gg\log n\).
+
+The estimates for both ranges and all final columns have total
+failure probability \(o(1)\). Rado's theorem yields a choice in
+each unmarked cell completing the required basis. Each list occurs
+in only one such cell. Perform the switches of
+Lemma~\ref{lem:reserve} to free exactly the chosen edge. All
+other listed edges remain in early columns of their own colour.
+Thus all internal edges have been used once.
+
+\section{Putting the parts back together}\label{sec:end}
+
+Fix one output column. Temporarily omit the exceptional children
+and their incident exceptional extra edges. In each large part where
+there was no star to contract, the internal edges form a tree on
+the retained vertices. If a part was active, contract the trees in
+all the other large parts. The connecting edges then give exactly
+the components obtained by removing the active part from the tree
+on parts, each with one attachment to it. The component selected
+in Section~\ref{sec:between} connects the centre of the contracted
+star to all its leaves by the actual extra edges. This realizes the
+connectivity represented by the star. Every other component has
+its one attachment. If there was no star, the connecting tree alone
+joins the internal trees.
+
+Finally, every omitted exceptional child attaches by its own edge
+to a retained vertex. All connecting endpoints and all other edges
+used above avoid the omitted children. We have a connected graph
+with \(n\) edges on \(n+1\) vertices, hence a tree. Its cells give
+one edge per colour, and all placements preserved the original
+edge inventory. This proves Theorem~\ref{th:trees}.
+
+For paths the remaining question is whether the multiplicity bound
+can be removed. The proof uses it twice in a substantial way.
+Nearly tight sets have linear size, and deleting the vertices of
+a short connecting path costs little at every remaining vertex.
+Both conclusions can fail when many paths share a long segment.
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{99}
+
+\bibitem{AG}
+A. Asthana and S. Goyal,
+Rainbow stars and Rota's basis conjecture for graphic matroids,
+\allowbreak\href{https://arxiv.org/abs/2310.19242v2}{arXiv:2310.19242v2} (2023).
+
+\bibitem{Ercan}
+E. Ercan,
+Rota's basis conjecture in dimension and characteristic \(p\),
+\href{https://arxiv.org/abs/2612.11136}{arXiv:2612.11136} (2026).
+
+\bibitem{GN}
+D. Gross and V. Nesme,
+Note on sampling without replacing from a finite collection of matrices,
+\href{https://arxiv.org/abs/1001.2738}{arXiv:1001.2738} (2010).
+
+\bibitem{Kuhn}
+M. K\"uhn,
+Rota's basis conjecture for random trees,
+\href{https://arxiv.org/abs/2612.13854}{arXiv:2612.13854} (2026).
+
+\bibitem{LP}
+D. A. Levin and Y. Peres, with contributions by E. L. Wilmer,
+\emph{Markov Chains and Mixing Times}, 2nd ed.,
+American Mathematical Society, Providence, RI, 2017.
+
+\bibitem{MY}
+S. Maezawa and A. Yazawa,
+Special case of Rota's basis conjecture on graphic matroids,
+\emph{Electron. J. Combin.} \textbf{29} (2022), no.~3, Paper 3.63.
+\href{https://doi.org/10.37236/10835}{doi:10.37236/10835}.
+
+\bibitem{MS}
+R. Montgomery and L. Sauermann,
+Asymptotically-tight packing and covering with transversal bases in
+Rota's basis conjecture,
+\href{https://arxiv.org/abs/2508.05601}{arXiv:2508.05601} (2025).
+
+\bibitem{Schrijver}
+A. Schrijver,
+\emph{Combinatorial Optimization: Polyhedra and Efficiency},
+Springer, Berlin, 2003.
+
+\bibitem{Tropp}
+J. A. Tropp,
+User-friendly tail bounds for sums of random matrices,
+\emph{Found. Comput. Math.} \textbf{12} (2012), 389--434.
+\href{https://doi.org/10.1007/s10208-011-9099-z}{doi:10.1007/s10208-011-9099-z}.
+
+\end{thebibliography}
+\end{document}

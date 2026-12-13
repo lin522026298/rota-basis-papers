@@ -1,0 +1,378 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Rota's basis conjecture for three repeated bases}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Three repeated bases]{Rota's basis conjecture for three repeated bases}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 05B35; Secondary 05C70}
+\keywords{Rota's basis conjecture, matroid partition, transversal bases, multiplicities}
+\begin{document}
+\begin{abstract}
+Let \(P,Q,X\) be bases of a rank-\(n\) matroid and let \(a+b+c=n\).
+Form an array with \(a\) rows equal to \(P\), \(b\) equal to \(Q\),
+and \(c\) equal to \(X\). We prove that each row can be ordered so
+that every column is a basis. The multiplicities are arbitrary and
+the three bases may overlap. We first arrange two of the bases so
+that a family of rank inequalities holds simultaneously in every
+contraction. Matroid partition then fills the remaining rows. The
+main construction pairs columns whose unions are bases and uses
+the intersections to control the rank lost in an unpaired column.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How much freedom does repetition give in Rota's basis conjecture?
+For \(n\) identical rows, cyclic shifts suffice. For two kinds of row,
+one may place all the entries of the first kind cyclically and use
+matroid partition to supply the rest. With three kinds, the first two
+must be coordinated. We prove that this can always be done.
+
+\begin{theorem}\label{thm:main}
+Let \(M\) be a finite matroid of rank \(n\ge 1\). Suppose that the
+\(n\) rows of a square array are bases of \(M\) and that, upon
+replacing each entry by its parallel class, at most three distinct
+sets occur as rows. The entries within each row can be permuted so
+that all \(n\) columns are bases.
+\end{theorem}
+
+Rota's conjecture asks for the same conclusion with arbitrary rows.
+For general matroids, Montgomery and Sauermann~\cite{MS} obtain
+\((1-o(1))n\) disjoint transversal bases. Theorem~\ref{thm:main}
+is exact in every rank under a restriction on the number of different
+rows. A different problem involving three bases occurs in
+Chow's reduction~\cite{Chow}. There the output consists of three
+bases subject to prescribed positions for certain elements. Here
+the three bases describe the input, and the number of output bases
+is the rank.
+
+The main point is visible already when the row multiplicities are
+\(1,4,2\). The seven columns must each take one entry from the
+first basis and four from the second. We group six columns in pairs.
+Within a pair the five-element sets together form a basis of size
+seven, with three entries in common. These common entries can be
+chosen to compensate for the two missing entries in the last
+column, simultaneously after every contraction. We give the
+general construction in Section~\ref{sec:pairs}. Equal
+multiplicities require a separate argument when the rank is odd.
+
+\section{Filling the last group of rows}\label{sec:fill}
+
+Select representatives \(P,Q,X\) for the three kinds of row, of
+multiplicities \(a,b,c\), respectively. We may work with disjoint
+labelled copies of these three bases, making occurrences of the same
+element parallel. In the final array we can restore each original
+row by replacing every representative with the entry of that row
+in its parallel class. Neither operation changes the ranks of the
+sets under consideration.
+
+For the moment, ignore the order of rows of the same kind.
+In each column we want \(a\) elements of \(P\), \(b\) of \(Q\)
+and \(c\) of \(X\), together forming a basis. Across all columns,
+each \(p\in P\) must be used \(a\) times, and likewise for \(Q,X\).
+These conditions suffice. Indeed, the bipartite incidence graph
+between the columns and \(P\) is \(a\)-regular, so its edges split
+into \(a\) perfect matchings by Hall's theorem. Each matching gives
+one row. Repeat for the other two kinds.
+
+Write \(r\) for the rank function. For \(T\subseteq E(M)\), put
+\[
+  \rho_T(S)=r(S\cup T)-r(T),\qquad q_T=n-r(T).
+\]
+Thus \(\rho_T\) is rank in the contraction by \(T\), extended by
+zero on \(T\). We use the matroid partition theorem~\cite{EF} in
+the following form. For matroids on the same finite set with rank
+functions \(r_i\), the set partitions into independent sets, one
+for each matroid, if and only if \(\sum_i r_i(Y)\ge |Y|\) for
+every subset \(Y\).
+
+\begin{lemma}\label{lem:complete}
+Let \(D_1,\ldots,D_\ell\) be independent sets disjoint from a
+labelled basis \(X\). Suppose \(\sum_i(n-|D_i|)=cn\) for an
+integer \(c\ge 0\). They can be extended to bases by using each
+element of \(X\) exactly \(c\) times if and only if
+\begin{equation}\label{eq:fill}
+ \sum_i \rho_T(D_i) \ \ge\ (\ell-c)q_T
+       \qquad (T\subseteq X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On \(c\) labelled parallel copies of \(X\) take the matroids
+induced by \(M/D_i\). A subset projecting onto \(T\subseteq X\)
+has rank \(r(T)+\rho_T(D_i)-|D_i|\) in the \(i\)th matroid.
+Among such subsets the largest has size \(c|T|\).
+For \(c>0\), summing and using \(r(T)=|T|\) gives
+exactly~\eqref{eq:fill}. The total number of elements equals the
+sum of the available capacities, so each extension is a basis.
+If \(c=0\), all the \(D_i\) are already bases and equality holds.
+\end{proof}
+
+We use the lemma in two ways. For \(n\) sets \(D_i\) of size
+\(a+b\) it suffices to prove
+\begin{equation}\label{eq:goal}
+       \sum_i \rho_T(D_i)\ \ge\ (a+b)q_T\qquad(T\subseteq X).
+\end{equation}
+The inequality at \(T=\varnothing\) already ensures independence.
+For the second use, let \(V_1,\ldots,V_\ell\) be subsets of \(Q\)
+in which each element of \(Q\) appears \(s\) times. For every
+\(T\subseteq E(M)\), take a basis of the contraction by \(T\)
+from \(Q\). Counting its occurrences gives
+\begin{equation}\label{eq:cover}
+       \sum_i \rho_T(V_i)\ge s q_T.
+\end{equation}
+The lemma with \(P\) in place of \(X\) therefore provides sets
+\(H_i\subseteq P\) such that \(V_i\cup H_i\) are bases and each
+element of \(P\) occurs \(\ell-s\) times.
+
+This proves the two-kind case: take \(n\) cyclic intervals of size
+\(b\) on \(Q\) and complete them from \(P\). Henceforth assume
+all multiplicities are positive.
+
+\section{Pairing the columns}\label{sec:pairs}
+
+Put \(n=2L+e\), with \(e\in\{0,1\}\). In this section we assume the
+three bases can be named so that
+\begin{equation}\label{eq:range}
+  a\le c\le L,\qquad a<c\ \text{if }e=1.
+\end{equation}
+In each pair of columns we will put disjoint \(a\)-subsets of \(P\)
+and two \(b\)-subsets of \(Q\) with intersection of size \(n-2c\).
+The union of the two \(Q\)-sets then has size \(n-2a\). We choose
+these unions and intersections first.
+
+If \(e=1\), select \(V_0\subseteq Q\) of size \(n-a\) and split
+it as \(B_0\sqcup S_0\) of sizes \(b,c\). The single column will
+use \(B_0\). If \(e=0\), put \(V_0=B_0=S_0=\varnothing\) and omit
+index \(0\) whenever we form columns or complete sets to bases.
+
+\begin{lemma}\label{lem:profiles}
+There are \(L\) pairs \(I_i\subseteq V_i\subseteq Q\) of sizes
+\(n-2c,n-2a\) such that each \(x\in Q\) occurs in the respective
+families with multiplicities
+\[
+ d_I(x)=L-c+\mathbf{1}_{S_0}(x),\qquad
+ d_V(x)=L+e-a-\mathbf{1}_{V_0}(x).
+\]
+\end{lemma}
+\begin{proof}
+Condition~\eqref{eq:range} gives \(0\le d_I(x)\le d_V(x)\le L\).
+In particular, on \(S_0\) the difference \(d_V-d_I\) is
+\(c-a-1\) when the single column is present. For each \(x\) prepare
+\(d_I(x)\) tickets of the first kind, \(d_V(x)-d_I(x)\) of the
+second and \(L-d_V(x)\) of the third. The three totals are
+\[
+ L(n-2c),\qquad 2L(c-a),\qquad 2La.
+\]
+Divide the tickets of each kind arbitrarily into groups of size
+\(L\). The bipartite multigraph joining the elements of \(Q\)
+to the groups by their tickets is \(L\)-regular. Decompose it into
+\(L\) perfect matchings. In matching \(i\) take \(I_i\) to be the
+elements assigned to a first-kind group and \(V_i\) to be those
+assigned to a first- or second-kind group.
+\end{proof}
+
+Apply~\eqref{eq:cover} and Lemma~\ref{lem:complete} to the
+\(L+e\) unions \(V_i\), including \(V_0\) when present.
+Each element of \(Q\) occurs \(L+e-a\) times. The completing
+sets \(H_i\subseteq P\) therefore use each \(p\in P\) exactly
+\(a\) times. For \(i\ge1\), divide \(H_i\) into two equal parts
+and divide \(V_i\setminus I_i\) into two equal parts. Each of the
+two columns takes one part from each division and all of \(I_i\).
+The resulting sets \(D_i^-, D_i^+\) have \(a\) entries from
+\(P\) and \((c-a)+(n-2c)=b\) entries from \(Q\).
+The single column, when present, takes \(D_0=H_0\cup B_0\).
+Each \(x\in Q\) has been used
+\(d_V(x)+d_I(x)+\mathbf{1}_{B_0}(x)=b\) times.
+
+Fix \(T\subseteq X\), abbreviating \(\rho_T,q_T\) to \(\rho,q\).
+Submodularity in the contraction gives
+\[
+   \rho(D_i^-)+\rho(D_i^+)\ \ge\ q+\rho(I_i),
+\]
+since the union is a basis before contraction. Take a maximal
+independent subset of \(S_0\) in the contraction, and extend it to
+a basis contained in \(Q\). Counting its elements in the
+intersections yields
+\[
+    \sum_{i=1}^{L}\rho(I_i)\ \ge\ (L-c)q+\rho(S_0).
+\]
+The single column contributes at least \(q-\rho(S_0)\), since
+\(D_0\cup S_0\) is a basis when \(e=1\). Thus the total is at
+least \((2L+e-c)q\), as required by~\eqref{eq:goal}.
+
+
+\section{Three equal multiplicities}\label{sec:equal}
+
+Suppose \(a=b=c=m\), so \(n=3m\). When \(m=1\) this is
+Chan's rank-three theorem~\cite{Chan}, also proved below. For \(m\ge2\), partition
+\(Q=Q_1\sqcup Q_2\sqcup Q_3\) into sets of size \(m\), with
+indices read modulo three. Fixing \(T\) as before, write
+\[
+  \Delta=\rho(Q_1)+\rho(Q_2)+\rho(Q_3)-q\ge0.
+\]
+We give two constructions with opposite errors in~\eqref{eq:goal}.
+
+\smallskip
+\noindent\emph{Three columns.}
+Complete \(Q\setminus Q_i\) to a basis by a set \(P_i\subseteq P\)
+for each \(i\), with the \(P_i\) partitioning \(P\).
+This is possible by~\eqref{eq:cover} since each element of \(Q\)
+occurs twice. Use the three sets \(P_i\cup Q_{i+1}\).
+Each element of \(P,Q\) occurs once, and their total projected rank
+is at least
+\[
+   \sum_{i=1}^3\bigl(q-\rho(Q_{i+2})\bigr)=2q-\Delta.
+\]
+
+\smallskip
+\noindent\emph{Six columns.}
+Now complete \(Q_i\) to a basis by \(H_i\subseteq P\), with each
+element of \(P\) used twice. Put \(P'_i=P\setminus H_i\). The
+three \(P'_i\) partition \(P\). Take all six sets
+\(Q_i\cup P'_j\), \(i\ne j\). Each element of \(P,Q\) occurs twice.
+For fixed \(i\) the two sets have union \(Q_i\cup H_i\) and
+intersection \(Q_i\), giving a total projected rank over all six of
+at least
+\[
+       \sum_{i=1}^3\bigl(q+\rho(Q_i)\bigr)=4q+\Delta .
+\]
+
+Use \(\lfloor m/2\rfloor\) copies of the six-column construction,
+and one three-column construction if \(m\) is odd. This uses
+exactly \(3m\) columns and every element of \(P,Q\) exactly \(m\)
+times. If \(m\) is odd it is at least three, so the excess from
+the six-column construction offsets the shortfall in the other.
+Crucially, we used the same partition of \(Q\) throughout.
+Hence the total is at least \(2mq\) for every \(T\), proving
+\eqref{eq:goal}.
+
+\section{Reduction along the most frequent basis}
+
+The last case has two equal small multiplicities. We first record
+a way of splitting a basis across two contractions.
+
+\begin{lemma}\label{lem:divide}
+Let \(Q=U\sqcup V\) be a basis, and let \(P\) be a disjoint
+basis. There is a partition \(P=P_U\sqcup P_V\) such that \(P_U\)
+is a basis of \(M/V\) and \(P_V\) is a basis of \(M/U\).
+\end{lemma}
+\begin{proof}
+For \(Y\subseteq P\), submodularity gives
+\[
+ r_{M/V}(Y)+r_{M/U}(Y)
+ =r(Y\cup V)+r(Y\cup U)-n\ \ge\ r(Y)=|Y|.
+\]
+Apply matroid partition and use \(|P|=|U|+|V|\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We induct on \(n\). With at most two kinds the result follows from
+Section~\ref{sec:fill}, including \(n=1,2\). With three positive
+multiplicities and \(n\) even, name the largest \(b\) and order the
+other two as \(a\le c\). Then~\eqref{eq:range} holds.
+For \(n\) odd, equal multiplicities are covered by
+Section~\ref{sec:equal}. If all multiplicities are at most \(L\)
+and they are not all equal, take the smallest for \(a\) and largest
+for \(c\). If one exceeds \(L\) and the other two differ, take the
+largest for \(b\) and the other two in increasing order for \(a,c\).
+These cases all follow from Section~\ref{sec:pairs}.
+
+It remains to handle \(n=b+2a\) with \(b>2a\) and \(c=a\).
+Partition \(Q=U\sqcup V\), with \(|U|=2a\) and \(|V|=b\).
+Apply Lemma~\ref{lem:divide} to \(P\) and to \(X\). In \(M/V\)
+use \(a\) copies each of \(P_U,X_U\). In \(M/U\) use \(a\)
+copies each of \(P_V,X_V\) and \(b-2a\) copies of \(V\).
+Both ranks are smaller than \(n\), so induction supplies the two
+arrays.
+
+Adjoin \(V\) to each of the first \(2a\) columns and \(U\) to
+each of the other \(b\) columns. These are bases of \(M\) by
+contraction. Each column contains \(a,b,a\) elements of \(P,Q,X\),
+respectively. Every element of \(U\) occurs \(b\) times and every
+element of \(V\) occurs \(2a+(b-2a)=b\) times. The counts on
+\(P,X\) are unchanged. The matchings of Section~\ref{sec:fill}
+restore the rows and finish the proof.
+\end{proof}
+
+\section{A rank-three argument}
+
+We give an argument for Chan's rank-three theorem~\cite{Chan}
+in the notation of Section~\ref{sec:fill}.
+We need a pairing of \(P\) with \(Q\) whose three pairs \(D_i\)
+satisfy \(\sum_i\rho_T(D_i)\ge2q_T\) for all \(T\subseteq X\).
+
+First split \(P\cup Q\) into two bases, with two elements of \(P\)
+in the first and two of \(Q\) in the second. Such a split follows
+from Lemma~\ref{lem:divide} by dividing \(Q\) into a singleton
+and a pair. Write the bases as \(H+p,H'+u\), where \(p\in P\),
+\(u\in Q\) and \(H,H'\) each meet both rows. Try the three pairs
+\(H,H',\{p,u\}\). For a given \(T\), the first two projected
+ranks are each at least \(q_T-1\), and a drop from \(q_T\) forces
+the corresponding extra element to have positive projected rank.
+Consequently failure requires
+\[
+ \rho_T(H)=\rho_T(H')=q_T-1,\qquad
+ \rho_T(\{p,u\})=1,\qquad \rho_T(p)=\rho_T(u)=1,
+\]
+where singleton braces are suppressed. It follows that \(T\) lies
+in the closure of each of \(H,H'\) and that \(p,u\) are parallel
+after contracting \(T\). Since \(p\) is outside the closure of
+\(H\), so is \(u\), and likewise \(p\) is outside the closure
+of \(H'\). Thus exchanging \(p,u\) preserves both bases.
+
+If no pairing succeeds, every such exchange is possible in every
+split of this kind. Then all mixed triples in \(P\cup Q\) are
+bases. Indeed, to change one of the two \(P\)-elements of the first
+basis, exchange it with a \(Q\)-element from the second basis.
+Exchange that incoming element back for the desired \(P\)-element.
+To change the single \(Q\)-element instead, use the same first
+move and then exchange the old \(Q\)-element for the departing
+\(P\)-element. These operations reach all triples with two
+\(P\)-elements, and complements give the remaining mixed triples.
+
+Hence every triple of the six elements is independent. For
+\(|T|=2\) at most two of them lie in the closure of \(T\), so
+at least two pairs have positive projected rank. For \(T\) empty
+or \(T=X\) the bound is automatic. A singleton \(T\) can obstruct
+a pairing only if all three pairs have projected rank one. If
+one of the six elements is in the closure of \(T\), the two
+pairs avoiding it have projected rank two. Otherwise every
+parallel class on the six elements after contraction has size at
+most two. Thus each singleton rules out at most one pairing.
+There are three singletons and six pairings, a contradiction.
+
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{Chan} W.~Chan, An exchange property of matroid,
+\emph{Discrete Math.} \textbf{146} (1995), 299--302.
+\bibitem{Chow} T.~Y.~Chow, Reduction of Rota's basis conjecture
+to a problem on three bases, \emph{SIAM J. Discrete Math.}
+\textbf{23} (2009), 369--371.
+\bibitem{EF} J.~Edmonds and D.~R.~Fulkerson, Transversals and
+matroid partition, \emph{J. Res. Nat. Bur. Standards Sect. B}
+\textbf{69B} (1965), 147--153.
+\bibitem{MS} R.~Montgomery and L.~Sauermann, Asymptotically-tight
+packing and covering with transversal bases in Rota's basis conjecture,
+\href{https://arxiv.org/abs/2508.05601}{arXiv:2508.05601} (2025).
+\end{thebibliography}
+\end{document}

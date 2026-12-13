@@ -1,0 +1,300 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Rota's basis conjecture with a linear bound on the excess of parallel classes}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Rainbow bases with few extra parallel classes]{Rota's basis conjecture with a linear bound on the excess of parallel classes}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{05B35, 05B15, 05C70}
+\keywords{Rainbow basis, matroid partition, weighted equitability, Latin square, triangle decomposition}
+\begin{document}
+\begin{abstract}
+Let \(B_1,\ldots,B_n\) be bases of a rank \(n\) matroid. For all
+sufficiently large \(n\), if their union meets at most
+\((1+10^{-6})n\) parallel classes, then one can permute the elements
+of each basis so that every column is a basis. The argument first
+chooses the sets of parallel classes required in the columns. A
+carefully chosen group of columns accommodates all classes of very
+small multiplicity. This leaves a permutation problem for the other
+infrequent classes and a dense triangle decomposition for the frequent
+ones.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+If the union of \(n\) bases of a rank \(n\) matroid meets only \(n\)
+parallel classes, each basis contains a representative of each class.
+Writing the classes in cyclic order and shifting each successive row
+by one place solves Rota's basis conjecture for these bases. Even a
+few extra classes change this argument. A class occurring in just one
+row must go into precisely the column that requests it, and several
+such classes may come from the same row.
+
+\begin{theorem}\label{main}
+There exists \(n_0\) such that for \(n\ge n_0\) the following holds.
+Let \(B_1,\ldots,B_n\) be bases of a finite matroid of rank \(n\).
+If their union meets at most \(n+10^{-6}n\) parallel classes, there is
+an \(n\times n\) array with these bases as rows and a basis in each
+column.
+\end{theorem}
+
+All occurrences are distinguished, including repeated occurrences of
+the same element. The conclusion uses every occurrence exactly once.
+For comparison, McGuinness~\cite[Theorem 1.2]{McG} obtained
+\(n-k^3\) disjoint rainbow bases on a ground set of size \(n+k\).
+For arbitrary inputs Montgomery and Sauermann~\cite{MS} give
+asymptotically sharp packing and covering bounds. Here the restriction
+on the support allows exact decomposition.
+
+We work on the simplification of the restriction to the given bases.
+Call its elements \emph{symbols}, write \(D\) for the symbol set, and
+let \(\mu_e\) be the number of rows containing symbol \(e\).
+Each row contains any given symbol at most once. A choice of symbol
+in a row thus specifies an actual occurrence. Write \(M\) for this
+simple matroid. We prove the following stronger statement.
+
+\begin{theorem}\label{freq}
+For sufficiently large \(n\) the conclusion of Theorem~\ref{main}
+holds if at most \(10^{-4}n\) symbols have \(\mu_e<0.99n\).
+\end{theorem}
+
+Indeed, if \(|D|=n+k\), then
+\(\sum_{e\in D}(n-\mu_e)=nk\). Each symbol counted in
+Theorem~\ref{freq} contributes more than \(0.01n\), which gives the
+implication.
+
+Think of the problem as filling an array from two sets of instructions.
+Row \(i\) specifies its input symbols. We may design the column
+instructions, provided that each is a basis and together they have the
+same symbol counts as the rows. We will concentrate every symbol of
+multiplicity less than 100 in a set of about \(n/50\) columns, with at
+most one such symbol per column. A second requirement, important when
+we fill the array, is that each other infrequent symbol should have
+only a small fraction of its requests in those columns.
+
+\section{Choosing the column bases}
+
+Let \(H=\{e:\mu_e<0.99n\}\), \(h=|H|\le10^{-4}n\),
+\(S=\{e:\mu_e<100\}\) and \(z=\sum_{e\in S}\mu_e\le0.01n\).
+Call the symbols in \(S\) rare, those in \(H\setminus S\) intermediate,
+and the others frequent. Assume \(n\) is large enough that \(S\subset H\).
+Set \(t=\lfloor0.02n\rfloor\), so \(0.019n\le t\le0.02n\).
+
+\begin{lemma}\label{reserve}
+The occurrences can be partitioned into \(n\) bases \(C_j\) of
+the parallel extension, with the following properties.
+\begin{enumerate}
+\item All rare symbols occur in \(C_1,\ldots,C_t\), at most one
+in each.
+\item For \(e\notin S\) at most \(0.03\mu_e+1\) of the first
+\(t\) bases contain \(e\).
+\item For every column \(j\),
+\[
+ \kappa_j=\sum_{e\in C_j\cap(H\setminus S)}\frac1{\mu_e}
+ \le 0.0155 .
+\]
+\end{enumerate}
+Here and below \(C_j\) denotes its symbol set when used in a set
+operation on \(D\).
+\end{lemma}
+
+\begin{proof}
+\emph{Fractional separation.}
+The vector \(x=\mu/n\) is in the base polytope \(P(M)\), being
+the average of the input basis vectors. There is a random basis
+\(B\) with inclusion probabilities \(x_e\) and
+\[
+ \Pr(e,f\in B)\le x_ex_f\qquad(e\ne f).
+\]
+For completeness, start at \(x\). In the minimal face containing
+the current point, choose a direction parallel to an edge if the
+face has positive dimension. Edges of a matroid base polytope are
+parallel to coordinate differences~\cite{Sch}. Move to one of the
+two endpoints of the chord in this direction, choosing probabilities
+that preserve the point in expectation. Each coordinate product for
+distinct indices is concave or affine on the chord. The dimension
+of the minimal face decreases, so iteration gives the claim.
+
+Write \(\tau=t/n\). Mark every sampled basis meeting \(S\).
+The probability of doing so is \(\alpha\le z/n\le\tau\).
+Independently mark each remaining outcome with conditional probability
+\((\tau-\alpha)/(1-\alpha)\le\tau\). For the vector
+\(y_e=n\Pr(e\in B,\ B\text{ marked})\) we have
+\[
+ y\in tP(M),\qquad \mu-y\in(n-t)P(M),\qquad y_s=\mu_s\quad(s\in S).
+\]
+For \(e\notin S\) the pair bound gives
+\[
+ y_e\le n\left(\tau x_e+\sum_{s\in S}x_ex_s\right)
+       \le 0.03\mu_e .
+\]
+
+\emph{Simultaneous rounding.}
+Form the parallel extension of \(M\) on the set \(U\) of all labelled
+occurrences. Write \(P_a\) for the base polytope of the union of
+\(a\) copies of this extension.
+The union has rank \(an\) for \(1\le a\le n\), by the input bases.
+Lift \(y\) to a vector \(p\) on \(U\) by putting \(\lfloor y_e\rfloor\)
+ones, at most one nonzero fractional entry and then zeros on the copies
+of each \(e\).
+
+For every \(Y\subseteq U\), with \(\pi Y\) its symbol set,
+\(p(Y)\le y(\pi Y)\le t r_M(\pi Y)\). Thus for \(Y\subseteq X\)
+we have \(p(X)\le t r_M(\pi Y)+|X\setminus Y|\). Minimizing over
+\(Y\) gives the union rank bound by the matroid union theorem.
+As \(p(U)=tn\), this proves \(p\in P_t\).
+The same argument gives \(\mathbf 1-p\in P_{n-t}\).
+
+Consequently \(p\) is a common base point of the first union matroid
+and the dual of the second. The intersection of their base polytopes
+is integral by Edmonds' matroid intersection theorem~\cite{Sch}.
+Fixing all coordinates on which \(p\) equals zero or one gives a
+nonempty face, so it contains a common basis vector. This splits \(U\)
+into two sets decomposable into \(t\) and \(n-t\) bases. The first set
+contains between \(\lfloor y_e\rfloor\) and \(\lceil y_e\rceil\)
+copies of every symbol \(e\).
+
+\emph{Balancing the columns.}
+Give each occurrence weight one if rare, \(100/\mu_e\) if
+intermediate, and zero otherwise. In each of the two sets separately,
+apply weighted equitability~\cite[Theorem 1]{BLRT}. The bases can
+be chosen so that the weight of each is at most the mean plus one.
+In the first set the mean is at most
+\[
+ \frac{z+3h+h}{t}
+ \le\frac{0.01+0.0004}{0.019}<0.548 .
+\]
+Here \(3h\) bounds the contribution from \(0.03\mu_e\), and \(h\)
+pays for rounding up. In the second set the mean is at most
+\(100h/(n-t)<0.011\). Thus every column has weight below \(1.55\).
+This gives the first and third assertions. The second already follows
+from the rounding.
+\end{proof}
+
+\section{Filling the infrequent symbols}
+
+For \(e\in D\) let \(I_e\) be its input rows and \(J_e\) its prescribed
+columns. Both have size \(\mu_e\). We want a bijection
+\(I_e\to J_e\) for every symbol, with no cell used twice.
+The column partition in Lemma~\ref{reserve} specifies only symbol
+sets. We are free to assign the original occurrences of a given
+symbol to those columns.
+
+Assign arbitrary bijections for the rare symbols. These assignments
+are disjoint since at most one rare symbol occurs in any column.
+For each intermediate \(e\) choose an independent uniform bijection
+\(\sigma_e:I_e\to J_e\). We forbid two kinds of events.
+\begin{enumerate}
+\item \(\sigma_e(i)=j\) for a cell already occupied by a rare symbol,
+\item \(\sigma_e(i)=\sigma_f(i)=j\) for distinct intermediate
+symbols \(e,f\) requesting the same cell.
+\end{enumerate}
+In the second case take each unordered pair once. The respective
+probabilities are \(1/\mu_e\) and \(1/(\mu_e\mu_f)\).
+
+\begin{lemma}\label{inter}
+The intermediate bijections can be chosen to avoid all forbidden events.
+\end{lemma}
+\begin{proof}
+Use the permutation form of the lopsided local lemma as stated in
+Harris and Srinivasan~\cite[Theorem 1.1]{HS}. Events are joined
+when they use the same domain index or the same range index in
+the same bijection. We bound the sum of probabilities incident
+to any one index. Put \(\delta=0.0155\).
+
+At a fixed domain index \((e,i)\) the sum from events of the
+second kind is at most
+\(\mu_e^{-1}\sum_{j\in J_e}\kappa_j\le\delta\).
+At a fixed range index \((e,j)\) the corresponding sum is at most
+\[
+ \sum_{\substack{f\in C_j\cap(H\setminus S)\\f\ne e}}
+       \frac{|I_e\cap I_f|}{\mu_e\mu_f}\le\kappa_j .
+\]
+For events of the first kind, a given domain index can be blocked
+only at columns in \(J_e\cap\{1,\ldots,t\}\). Their total probability
+is at most \(0.03+1/\mu_e\le0.04\), regardless of how many rare
+symbols occur in row \(i\). At a range index the sum is at most
+\(1/\mu_e\) since a column has at most one rare symbol.
+
+Assign \(x_A=2\Pr(A)\) to each forbidden event \(A\). An event uses
+at most four indices, so the sum of neighbouring \(x\)'s is at most
+\(8(\delta+0.04)=0.444\), even if we include the event itself.
+The product of the neighbouring \(1-x\)'s is therefore greater
+than \(1/2\). This is the required local lemma inequality.
+\end{proof}
+
+\section{A dense triangle decomposition}
+
+Put \(k=|D|-n\). Since \(|D|-h\le n/0.99\), we have
+\(0\le k\le0.010203n\). Write \(h'=\max(h,k)\).
+If \(h<k\), place \(k-h\) frequent symbols successively. Each
+requires a perfect matching between at least \(0.99n\) rows and
+the same number of columns, with at most \(h'\) forbidden partners
+at any vertex. Minimum degree at least half the part size suffices
+by Hall's theorem.
+
+There remain \(q=n+k-h'\le n\) symbols. Form a tripartite graph
+with parts the \(n\) rows, the \(n\) columns and these \(q\) symbols.
+Join rows to columns at vacant cells, rows to their remaining
+symbols and columns to their remaining requests. A triangle assigns
+one occurrence. At every vertex the degrees to the other two parts
+are equal. In the three pairs of parts any vertex misses at most
+\(0.010203n\) possible neighbours in the opposite part. Indeed
+a row or column has at most \(h'\) occupied cells and omits at
+most \(k\) symbols, and a frequent symbol misses at most \(0.01n\)
+rows or columns.
+
+To equalize the parts, remove \(n-q=h'-k\le h\) rows and the same
+number of columns, one vertex at a time. For each removed vertex
+pair its two neighbour sets by a perfect matching between them and
+take the resulting triangles. Delete their edges and the vertex.
+This preserves equality of the two degrees at every remaining vertex.
+Each removal reduces either degree of a remaining vertex by at most
+one. Throughout, these degrees are at least
+\[
+ q-0.010203n-2h>0.98n,
+\]
+since \(q\ge n-h\). Hence the two neighbour sets each have size
+greater than \(0.98n\), and each vertex misses fewer than \(0.02n\)
+vertices in the opposite part. Hall's theorem again supplies the
+matching.
+
+The remaining parts all have size \(q\), and the graph is locally
+balanced with partite minimum degree greater than \(0.98q\).
+Barber, K\"uhn, Lo, Osthus and Taylor~\cite[Theorem 1.2(i)]{BKLOT}
+give a triangle decomposition for all sufficiently large \(q\),
+since \(0.98>24/25\). Together with the triangles already chosen,
+this fills every vacancy. Each row uses every prescribed symbol
+once, and every column realizes the basis chosen for it. Replacing
+a symbol in its row by the corresponding original occurrence completes
+the proof of Theorem~\ref{freq}.
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{BKLOT} B. Barber, D. K\"uhn, A. Lo, D. Osthus and A. Taylor, Clique decompositions of multipartite graphs and completion of Latin squares, \href{https://arxiv.org/abs/1603.01043}{arXiv:1603.01043}.
+\bibitem{BLRT} K. B\'erczi, S. Liu, V. Reis and J. Tarnawski, Weighted equitability and matroid-constrained discrepancy, \href{https://arxiv.org/abs/2608.13983}{arXiv:2608.13983}, 2026.
+\bibitem{HS} D. G. Harris and A. Srinivasan, A constructive Lov\'asz local lemma for permutations, \emph{Theory Comput.} \textbf{13} (2017), no.~17, 1--41.
+\bibitem{McG} S. McGuinness, Rota's basis conjecture for matroids with density close to one, \emph{Adv. Appl. Math.} \textbf{152}, 102593. \href{https://doi.org/10.1016/j.aam.2023.102593}{doi:10.1016/j.aam.2023.102593}.
+\bibitem{MS} R. Montgomery and L. Sauermann, Asymptotically-tight packing and covering with transversal bases in Rota's basis conjecture, \href{https://arxiv.org/abs/2508.05601}{arXiv:2508.05601}, 2025.
+\bibitem{Sch} A. Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, Springer, 2003, Chapters 40--42.
+\end{thebibliography}
+\end{document}

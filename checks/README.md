@@ -1,0 +1,12 @@
+# Finite examples
+
+Run `python checks/examples.py` with Python 3.10 or later from the repository root. The script uses only the standard library. Run with assertions enabled.
+
+* **01.** One four-row assignment in the Vámos matroid gives 126 rainbow bases. In each colour every nontrivial cut admits an exchange across it.
+* **02.** Rational arithmetic checks the inequalities for the two mean weights, the permutation local lemma and the final cross-part degree.
+* **03.** On the Fano plane with two free elements added at rank three, the script tries every partition into three classes of size three for the second matroid. It also checks the opposite-edge example in the two-colour case.
+* **09.** For every rank from 4 through 50 and every indicated width, the program checks the two ordinary partitions and enumerates the eight possible triples of quotient edge types.
+
+These tests illustrate the arguments on finite inputs. The manuscripts contain the general proofs.
+
+Two separate checks can be run with `python checks/paper04.py` for a rank-four choice lemma and `python checks/paper06.py` for the arithmetic of the multiplicity reduction through rank 300.

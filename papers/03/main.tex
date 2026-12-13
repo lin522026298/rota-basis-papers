@@ -1,0 +1,284 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Common colourings of two matroids when one is paving}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Common colourings with a paving matroid]{Common colourings of two matroids when one is paving}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{05B35, 05C15}
+\keywords{Paving matroid, matroid intersection, common bases, colouring, symmetric exchange}
+\begin{document}
+\begin{abstract}
+Let \(M,N\) be matroids on the same finite set, with \(M\) paving.
+If each matroid can be coloured with \(m\ge3\) colours, then there is a common \(m\)-colouring. The colour classes can be chosen to
+differ in size by at most one. The bound three is sharp. The proof
+starts with a partition into bases of \(N\) having as few dependent
+parts in \(M\) as possible. If one defective part persists, symmetric
+exchanges with a second part force a unique pairing. A third part
+leads to incompatible pairings.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A colouring of a matroid is a partition of its ground set into
+independent sets. If two matroids live on the same set, one may ask
+how many colours are needed to make every colour class independent
+in both. For a pair of partition matroids this is bipartite edge
+colouring. More generally, Davies and McDiarmid~\cite{DM} proved that
+the larger of the two individual colouring numbers suffices for
+strongly base-orderable matroids. See B\'erczi and Schwarcz~\cite{BS}
+for extensions of this theorem, and Berger and Guo~\cite{BG} for
+bounds without exchange hypotheses.
+
+Recall that a rank \(r\) matroid is \emph{paving} if every set of
+fewer than \(r\) elements is independent.
+
+\begin{theorem}\label{main}
+Let \(M,N\) be finite matroids on \(E\), with \(M\) paving. Let
+\(m\ge3\). If \(E\) is the union of \(m\) independent sets in each
+of \(M,N\), then \(E\) has a partition into \(m\) common independent
+sets of sizes \(\lfloor |E|/m\rfloor\) or \(\lceil |E|/m\rceil\).
+Empty parts are allowed.
+\end{theorem}
+
+For \(m=2\) take the cycle matroid of \(K_4\) and the partition
+matroid allowing at most one edge from each pair of opposite edges.
+Each admits a partition into two bases. A spanning tree meeting each
+pair is a star, and its complement is a triangle. Thus there is no
+common two-colouring. This example, also used in the study of rainbow
+trees~\cite{HKL}, shows why a third colour matters.
+
+Taking \(N\) to be the partition matroid with capacity one on each
+of \(r\) disjoint input bases of \(M\) gives the paving case of Rota's
+basis conjecture for \(r\ge3\). Geelen and Humphries~\cite{GH}
+proved a more flexible transversal theorem in which the paving
+matroid can vary with the output part. Here a single paving matroid
+is paired with an arbitrary second matroid. Paving is required on
+the ground set on which the colouring is sought.
+
+\section{Reduction to partitions into bases}
+
+It suffices to treat matroids of the same rank \(r\) on \(mr\)
+elements, each separately partitionable into \(m\) bases.
+Indeed, delete repeated memberships in the two given covers to
+obtain partitions. Make each partition equitable by repeatedly
+transferring an element from a largest to a smallest part if their
+sizes differ by at least two. Augmentation permits this transfer
+and the sum of squared sizes decreases.
+
+Suppose \(E\ne\varnothing\), set \(r=\lceil |E|/m\rceil\) and
+truncate both matroids to rank \(r\). Both partitions survive and
+the first matroid remains paving. Let \(D\) be a set of \(mr-|E|\)
+new elements. Add these elements freely at rank \(r\) to the first
+matroid, one at a time. Each new element extends every independent
+set of size less than \(r\), so paving is preserved. On the second
+side take the direct sum with the uniform matroid of capacity one
+on \(D\), then truncate to rank \(r\). If \(D\) is empty these
+operations are unnecessary. In each partition put one new element
+into each short part. This gives the required pair of base partitions.
+Any common base partition of the new ground set has at most one
+new element per part. Removing them proves the size assertion.
+
+The empty ground set and rank one are immediate. In rank two make
+a bipartite multigraph whose two vertex classes are the parallel
+classes of \(M\) and of \(N\), with one edge per element. There are
+no loops in either matroid, and the maximum degree is at most \(m\).
+By K\H{o}nig's edge colouring theorem the edges split into \(m\)
+matchings. If two matchings differ in size by at least two, interchange
+their colours on an alternating path with one more edge in the larger
+matching. Repeating gives size two throughout.
+
+\section{A pair of parts with forced exchanges}
+
+Assume henceforth that \(r\ge3\), and suppose for a contradiction
+that there is no common base partition. All partitions used below
+are into bases of \(N\). A part is \emph{good} if it is also a basis
+of \(M\), and \emph{bad} otherwise. All closures and hyperplanes
+below refer to \(M\). A swap of \(x\in X\) with \(y\in Y\) is
+\emph{allowed} if both parts remain bases of \(N\). Every element
+in either part has an allowed partner in the other by symmetric
+basis exchange~\cite{Oxley}.
+
+Every bad part spans a hyperplane, and every \(r-1\) of its elements
+span that same hyperplane. Two distinct hyperplanes meet in at most
+\(r-2\) elements, because any \(r-1\) elements are independent.
+In particular, if \(A\) is bad in \(H\) and \(B\) has exactly two
+elements outside \(H\), swapping either of these with an allowed
+partner in \(A\) makes both parts good. Each then has \(r-1\)
+elements of \(H\) and one outside.
+
+\begin{lemma}\label{one}
+There is a partition with just one bad part \(A\), and a good
+part \(B\) disjoint from \(H=\operatorname{cl}(A)\).
+\end{lemma}
+\begin{proof}
+Minimize the number of bad parts. If two of them span different
+hyperplanes, swap an element of the second outside the first
+hyperplane with a partner in the first part. This makes the first
+part good. Thus all bad parts span the same \(H\).
+
+The separate partition into bases of \(M\) gives at least \(m\)
+elements outside \(H\). If two or more parts are bad, some good
+part contains at least two such elements. Swap one into a bad part.
+If the donor becomes bad, its hyperplane differs from \(H\), since
+it still has an element outside \(H\). Another bad part in \(H\)
+remains, and the preceding argument applies. This contradicts
+minimality in either case.
+
+Over all partitions with a unique bad part \(A\) and all choices
+of a second part \(B\), maximize \(q=|B\setminus H|\). The outside
+count gives \(q\ge2\), and the two-element observation excludes
+\(q=2\). For each \(b\in B\setminus H\) choose an allowed partner
+\(a_b\in A\). The new part \(A_b=A-a_b+b\) is good. Hence
+\(B_b=B-b+a_b\) must be bad in
+\[
+ K_b=\operatorname{cl}(B-b).
+\]
+In particular \(a_b\in K_b\) and \(b\notin K_b\). For distinct
+\(b,b'\) the two hyperplanes are distinct and intersect in precisely
+\(B\setminus\{b,b'\}\). Their portions outside \(B\) are disjoint.
+
+Fix a third part \(C\). Maximality of \(q\), applied after the swap,
+gives \(|C\cap K_b|\ge r-q\) for each \(b\), whence
+\(q(r-q)\le r\). If \(3\le q\le r-2\), then \(r\ge5\) and
+\(q(r-q)\ge2(r-2)>r\). If \(q=r-1\), maximality also implies
+\(A_b\cap K_b\ne\varnothing\). Since \(b\notin K_b\), this supplies
+a second element of \(A\cap K_b\) besides \(a_b\). The disjoint
+sets \(A\cap K_b\) would contain at least \(2(r-1)>r\) elements.
+Thus \(q=r\).
+\end{proof}
+
+Call \((A,B)\) a \emph{separated pair} if \(A\) is the unique bad
+part and \(B\) misses its hyperplane.
+\begin{lemma}\label{matching}
+For every separated pair the allowed swaps between its two parts
+form a perfect matching. Each swap produces a separated pair with
+the roles of the parts reversed.
+\end{lemma}
+\begin{proof}
+For all \(r\) choices of \(b\), the disjoint sets \(A\cap K_b\)
+above are nonempty, hence singletons. Every allowed partner of \(b\)
+must be in \(K_b\), or both parts would become good. The new good
+part \(A_b\) loses its unique element in \(K_b\) and gains \(b\)
+outside \(K_b\).
+\end{proof}
+
+\section{The third part in rank at least four}
+
+Fix a separated pair \((A,B)\) and a third part \(C\). Set
+\(D=A\cup B\). For \(c\in C\) define
+\[
+ L_c=\operatorname{cl}(C-c),\qquad T_c=D\cap L_c .
+\]
+The \(T_c\) are pairwise disjoint, by the intersection calculation
+in Lemma~\ref{one}. Keep \(C\) fixed and consider all partitions
+of \(D\) reachable by allowed swaps between its two parts.
+Lemma~\ref{matching} applies after every step. Call a part that
+occurs in any of these partitions a reachable part. Each reachable
+part has \(r\) neighbours obtained by one swap, of the opposite
+goodness, and the swaps pair its elements bijectively with the
+elements of its complement in \(D\).
+
+\begin{lemma}\label{third}
+If \(r\ge4\), each \(T_c\) has size two and each reachable part
+meets it in one element. Every allowed swap within a reachable
+partition exchanges the two members of one \(T_c\).
+\end{lemma}
+\begin{proof}
+If a reachable bad part \(X\) misses \(T_c\), then
+\(c\in\operatorname{cl}(X)\). Otherwise a swap of \(c\) with a
+partner in \(X\) makes \(X\) good, and \(C\) too remains good since
+the partner lies outside \(L_c\).
+
+Fix a reachable good part \(Y\). At most one of its bad neighbours
+can miss \(T_c\). Indeed, two such neighbours share \(r-2\) elements
+of \(Y\), and their hyperplanes both contain \(c\). These hyperplanes
+are distinct since their union of generating sets contains \(Y\).
+This contradicts the bound on their intersection.
+
+If \(|T_c|\le2\) and \(Y\) misses \(T_c\), at most two swaps from
+\(Y\) can insert a member of \(T_c\). At least two bad neighbours
+would miss it. Thus every reachable good part meets every \(T_c\)
+of size at most two. In particular no \(T_c\) is empty. If
+\(T_c=\{x\}\), start with a good part, make a swap avoiding \(x\),
+then from the resulting bad part make the swap removing \(x\).
+This yields a good part missing \(x\), again impossible.
+
+The \(r\) disjoint sets \(T_c\) in \(D\) therefore all have size
+two. A reachable bad part missing one of them could insert a member
+by at most two of its \(r\) swaps, although every good neighbour must
+meet that set. Thus all parts meet all \(r\) sets and do so exactly
+once. A swap preserving these counts exchanges members of a single
+set.
+\end{proof}
+
+We now change the role of the third part. For any reachable bad
+\(X\), choose \(c\in C\setminus\operatorname{cl}(X)\). Its allowed
+partner \(x\in X\) must lie in \(T_c\), since the new \(C-c+x\)
+must be bad. As \(x\) is unique in \(X\cap L_c\), the new good
+part \(X-x+c\) misses \(L_c\). Apply Lemma~\ref{matching} to the
+inverse exchange. It shows that \(C\) was disjoint from
+\(\operatorname{cl}(X)\). In particular \(C\) misses every \(K_b\)
+arising by one swap from \(A,B\).
+
+Choose any \(c\in C\) and exchange it with an allowed \(a\in A\).
+The resulting parts form a separated pair by the same argument.
+Now keep \(B\) fixed as the third part. Lemma~\ref{third} says that
+the inverse exchange of \(a,c\) takes place within one set
+\((A\cup C)\cap K_b\). This is impossible since \(C\) misses all
+\(K_b\).
+
+\section{Rank three}
+
+Let \((A,B)\) again be any separated pair, and \(C\) a third part.
+We first exclude the case in which \(C\) has a single element \(c_0\)
+outside \(H=\operatorname{cl}(A)\). Write \(C=\{c_0,c_1,c_2\}\).
+Each line \(K_b\) meets \(H\) exactly in \(a_b\), so contains neither
+\(c_1\) nor \(c_2\). If \(c_0\in K_b\), the part \(C\) has exactly
+two elements outside \(K_b\) and can repair \(B_b\). Hence \(C\)
+misses every \(K_b\).
+
+For each \(b\) the pair \((B_b,C)\) is now separated. The unique
+partner of \(c_0\) lies in \(\operatorname{cl}(C-c_0)=H\), so it
+is \(a_b\). The two elements of \(B-b\) must then lie one each on
+the two lines \(L_{c_1},L_{c_2}\), which are disjoint outside \(C\).
+This would split each of the three pairs from \(B\) between the
+same two disjoint sets, an impossibility.
+
+Since \(C\) is good, and two elements outside \(H\) would allow a
+repair, \(C\) must miss \(H\). This conclusion applies to every
+separated pair and third part. Applying it to \((B_b,A_b)\) shows
+that \(C\) misses every \(K_b\). Interchanging \(B,C\) in the
+argument gives \(B\cap L_c=\varnothing\) for every \(c\). But in
+the separated pair \((B_b,C)\), either element of \(B-b\) must
+have a partner \(c\) in \(C\) and hence belong to \(L_c\).
+This last contradiction completes the proof of Theorem~\ref{main}.
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{BS} K. B\'erczi and T. Schwarcz, Partitioning into common independent sets via relaxing strongly base orderability, \href{https://arxiv.org/abs/2302.01445}{arXiv:2302.01445}.
+\bibitem{BG} E. Berger and H. Guo, Coloring the intersection of two matroids, \href{https://arxiv.org/abs/2407.09160}{arXiv:2407.09160}.
+\bibitem{DM} J. Davies and C. McDiarmid, Disjoint common transversals and exchange structures, \emph{J. London Math. Soc.} (2) \textbf{14} (1976), 55--62.
+\bibitem{GH} J. Geelen and P. J. Humphries, Rota's basis conjecture for paving matroids, \emph{SIAM J. Discrete Math.} \textbf{20} (2006), 1042--1045.
+\bibitem{HKL} N. J. A. Harvey, T. Kir\'aly and L. C. Lau, On disjoint common bases in two matroids, \emph{SIAM J. Discrete Math.} \textbf{25} (2011), 1792--1803.
+\bibitem{Oxley} J. Oxley, \emph{Matroid Theory}, second edition, Oxford University Press, 2011.
+\end{thebibliography}
+\end{document}
