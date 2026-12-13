@@ -10,3 +10,5 @@ Run `python checks/examples.py` with Python 3.10 or later from the repository ro
 These tests illustrate the arguments on finite inputs. The manuscripts contain the general proofs.
 
 Two separate checks can be run with `python checks/paper04.py` for the earlier rank-four selection argument (superseded by the uniform three-column argument in Section 6.3) and `python checks/paper06.py` for the arithmetic of the multiplicity reduction through rank 300.
+
+For 05 and 07 run `python checks/papers05_07.py`. This checks the disjoint paths and their prescription counts for ranks 2 through 100, all 8,000 triples of 3-subsets of a 6-set against exact minimum misses, the associated factorial moments, joint inclusion inequalities on a partition matroid, and an explicit reweighting on binary products. These finite examples do not establish the large-order thresholds.

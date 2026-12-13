@@ -4,9 +4,9 @@
     "P02": 37,
     "P03": 10,
     "P04": 101,
-    "P05": 5,
+    "P05": 71,
     "P06": 15,
-    "P07": 12,
+    "P07": 73,
     "P08": 104,
     "P09": 8,
     "P10": 39,
@@ -788,6 +788,176 @@
       "Quot.sound",
       "propext"
     ],
+    "RotaSeries.P05.Assembly.Plan.connected_output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.all_releases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.assembled_connected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.column_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.early_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.expanded_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.expanded_star": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.finish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.fresh_forest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.fresh_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.inventory_once": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.lift_projected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.lift_walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.realize_star": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.release_bijective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.small_component": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.star_component": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.substitute_star": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.switch_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.tree_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Assembly.uncontract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Correction.correct_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Correction.event_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Correction.restore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Counting.column_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Counting.draw_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Counting.many_arrays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Counting.transcript": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.all_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.center_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.combined_test_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.incidence_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.laplacian_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "RotaSeries.P05.Matching.lower": [
       "Classical.choice",
       "Quot.sound",
@@ -798,7 +968,167 @@
       "Quot.sound",
       "propext"
     ],
+    "RotaSeries.P05.Matching.perturbation_of_allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.predicts_of_mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.relative_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.square_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.test_tower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.through_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Matching.trajectory_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "RotaSeries.P05.Matching.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Blocks.crossing_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Blocks.crossing_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Graph.clean_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Graph.heavy_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Graph.removal_surplus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Graph.split_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Graph.split_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Graph.trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.Graph.trimmed_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Parts.inner_change_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.image_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.indices_after_history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.marked_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.marks_after_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.marks_given_query_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.marks_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.queried_contained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.queried_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.queried_lists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.record_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.restore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.simultaneous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.small_witness_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.unconditional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P05.Queries.witness_bound": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -888,6 +1218,41 @@
       "Quot.sound",
       "propext"
     ],
+    "RotaSeries.P07.Coupling.choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Coupling.component_equal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Coupling.couple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Coupling.normalise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Coupling.on_fibre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Coupling.relative_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Coupling.total_bad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "RotaSeries.P07.Design.classes_iff": [
       "Classical.choice",
       "Quot.sound",
@@ -924,6 +1289,274 @@
       "propext"
     ],
     "RotaSeries.P07.Design.to_array": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.delete_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.delete_loads": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.delete_thick": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.extend_design": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.force_classes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.glue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.linear_budget": [
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.linear_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.prescribe_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Holes.prescribe_protected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Initial.decompose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Thick.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.Weights.loads": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.correct_protected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Positive.prescribe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.base_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.centered_mgf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.deficit_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.extend_colour": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.few_bad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.joint_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.joint_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.large_classes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.local_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.loss_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.loss_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.mgf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.pair_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.partitioned_sampler": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.product_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.sampler": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Rounding.tails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.avg_Z": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.avg_Z_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.avg_once": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.block_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.capacity_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.complete_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.lower_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.miss_exp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.pairScore_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.pair_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.paired_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.paired_rows_one_exception": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.score_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.sparse_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.variance_Z": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.variance_iid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RotaSeries.P07.Singleton.variance_pairScore": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1754,7 +2387,7 @@
     "lake-manifest.json": "f36cdda44c256bf4dbf1d0ec82a9735ec256c3a5aca158690d62442a37e154bc",
     "lakefile.lean": "2642d5ef2fc815157f0c672204224933c06af7ade5419d4751d5ee32c5f0a451",
     "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
-    "RotaSeries/Audit.lean": "d6af9552ff6a55c519b4f043bd2b5d498d1f208134dffa65a279aaed3065007c",
+    "RotaSeries/Audit.lean": "7c23750cc99379dbd5b6953b528cfd8f0a875f4dcd7315fee3e3ec1d901dfad4",
     "RotaSeries/Common/Bipartite.lean": "52e9bd9412a903e0e02682a7f399e41b8b920f5f3b83a901501d058746f0a29d",
     "RotaSeries/Common/FinMatroid.lean": "9746c38a90b989ab087ade3210024e3fa4a3d0408dad7f7302cd62ae01733fd1",
     "RotaSeries/Common/MatroidPolytope.lean": "8e8a1788469a3938594566814a4904b2dc59584f18ac53a105384ba682785b71",
@@ -1845,7 +2478,22 @@
     "RotaSeries/P04/WideCross.lean": "d8d0c94b7a68cda00cc9d655db6c7327c9dc6f918cbed7d45146419e5b66b985",
     "RotaSeries/P04/WideFinish.lean": "c4a21d9050d0d418ca40b4863d6b7583a2a42b2e7132136a100e28f696bc5e3c",
     "RotaSeries/P04.lean": "9a6ba2daaf45747faf7865dc49ab8d5b0364d68e2dc777bb0d370ab2a25cf46e",
+    "RotaSeries/P05/Assembly.lean": "44146e56e14b902fd2e5a33c00aa37a931d94286cfb7d8e7893baaa218d523f6",
+    "RotaSeries/P05/AssemblyLeftovers.lean": "d3637873853f063fcdd54eac3a2ca50bfc2e54ec649bdf2f89c33232b10b35b7",
+    "RotaSeries/P05/AssemblySwitch.lean": "87cdeab8027ceb74dfbaabc8317a3b7108bf513f20742c8a781c5829bc77eab5",
+    "RotaSeries/P05/Companion.lean": "62f68316fab4462d6b6f7b09b93607645967b63c8b50b0dec6468846b55c510e",
+    "RotaSeries/P05/Counting.lean": "ee32ce3f02908cb42a9af66a73bf12df2d1b899206f77252e13d7dbd2e178292",
     "RotaSeries/P05/Matching.lean": "80367d53b5e92957c79acb7b8cea1964f8aaafc60d3662b882b92c7a81e736b3",
+    "RotaSeries/P05/Perturbation.lean": "b0d2bfc492e75b94085debc9c69244406c7a032bf3bba113e9d7cc530454c09f",
+    "RotaSeries/P05/PerturbationControl.lean": "3ae54b663cf0b3c73f3e3c916f51b93fb6ffa0dc63954eb747b3f92836ed79fa",
+    "RotaSeries/P05/PerturbationCorrection.lean": "d3184feae3cfba068df5b2849379eeec29932503d64ff508bebf55c88234bfe5",
+    "RotaSeries/P05/PerturbationCuts.lean": "524f79862e96efb4503babc02e8f01e8ce50e357b1b5f29c362b402c7a547f10",
+    "RotaSeries/P05/PerturbationLaplacian.lean": "87ee766b40767cc07921681e907bb1393f4a5b5177ae4c8a57e2a2433522627f",
+    "RotaSeries/P05/PerturbationParts.lean": "74cee4b67b8ca9c45e8d65c25f8b3577186b2135d98ed30760ac8be81e7863d5",
+    "RotaSeries/P05/PerturbationProduct.lean": "1923574c0df582a902baeb978e0b448ef073399079543c1a5f72dd0a290bdd15",
+    "RotaSeries/P05/PerturbationTrajectory.lean": "2b2dab8004d6162655584392eba03d1f75d431323a9e29b1d5fdb13c88e9f718",
+    "RotaSeries/P05/Queries.lean": "0cadab5c2c6351b7e3fd45207ef76a8525b51c79683322ecff57f592eea4a51c",
+    "RotaSeries/P05/QueriesUniform.lean": "56c2710b2dd6a986669d9f1ee17bd08821f9766f0ad18bc107ff27de943e9347",
     "RotaSeries/P05.lean": "83d549465fdedfc03eebcee50d0ee61fd6f9595d19e38a2b648bde18444c3f6d",
     "RotaSeries/P06/Blocks.lean": "deccc71a686d115b95a9238891314680c2e6e156094883977f56e621a52c492e",
     "RotaSeries/P06/Complete.lean": "1e299919522589467bb2585ea3dd0717d1373643d7661e2e79d0e6211b0c73da",
@@ -1862,7 +2510,26 @@
     "RotaSeries/P06/Rows.lean": "c90ed52e0c550cbb92736d317b24033c513a424c20e8774655949584e10fdf1b",
     "RotaSeries/P06/Transport.lean": "b67b5a07520e35bac5ec3379a05fc47ed51b3bbe71fc7a4a45afcc41bea28ceb",
     "RotaSeries/P06.lean": "4afe95a90fb9db8f34206fa3f75988e0a140f6c1094b9841191187e7512924e6",
+    "RotaSeries/P07/Classes.lean": "a820e6fe157a3738c3a5f66f4b0629e91fbef7ec1caf12f6655dca977b60bf67",
+    "RotaSeries/P07/Companion.lean": "b109df7f66b396f55448d419c18b376e7b55c8a888a439abb563658eefb8ad9c",
+    "RotaSeries/P07/Coupling.lean": "aacb72911d0ca604daf958ae185b0bef637c977262f1b61962b53bb423330cd1",
     "RotaSeries/P07/Design.lean": "71f072e275e6d9c8559cf3d057e4654fd32c7e78af07be67299030f539247362",
+    "RotaSeries/P07/Joint.lean": "a5319ce33d67e78ec65e98632f5bffffcaac6e474de01db20bfd6cfb6fcb252e",
+    "RotaSeries/P07/Moments.lean": "547a9f5bd1e17b8770d36c3eea06ec60625a0057cfab54bcbef84f0265df8938",
+    "RotaSeries/P07/Positive.lean": "37e25f63adc4751069250b35324d996dc0296927785401ce33aece5fe482aeb3",
+    "RotaSeries/P07/PositiveBalance.lean": "14dda1acec15d447c7d96fb76ffd790063d8ae5991fa755fe5ccb1cb710880cd",
+    "RotaSeries/P07/PositiveCompletion.lean": "8fefaab87d709eebb869434302748911ba75ff616204016d18f24f25e7d2a1b8",
+    "RotaSeries/P07/PositiveForce.lean": "3cf5f5d62e8db4948a4c38025a538db972e621ab49d2906140a43b27c63818dd",
+    "RotaSeries/P07/PositiveHoles.lean": "f570af30ec0a76e833f0e6e73156816c04576f4c28d3a62559213e60fc2d4942",
+    "RotaSeries/P07/PositiveLinear.lean": "3e0ae426ee0f16f6e3169c3e69c748c14d49d7546d8eadbece285a8b631820fd",
+    "RotaSeries/P07/PositiveSpread.lean": "4ec3777d46e87b0f5f3e6c5662a283f0a49cacfdec5fa13053c9a087101175f4",
+    "RotaSeries/P07/PositiveWeights.lean": "9fed1fd5aa2a368ed761bde630893341ed33ed135585d2c77899d74aefb46008",
+    "RotaSeries/P07/Rounding.lean": "b60ba09eed1af7da307facd7928f5ee479cf7eaebd90a8fe02f38e569f2f9b70",
+    "RotaSeries/P07/Singleton.lean": "8c15476208c8f2fc706f325a0eb4348b49e7ac184d222ca77c0ae1961090509e",
+    "RotaSeries/P07/SingletonCount.lean": "f0124b6fbf7bc3212537a1793b692cf0a6d1ec4cb50457682066288a98572801",
+    "RotaSeries/P07/SingletonPairs.lean": "f974cfbdae213364de68f7d71aa8731163986e0490dcc6f4ea7d5075b155634e",
+    "RotaSeries/P07/SingletonVariance.lean": "ca5ee0ec405c65a9e5c50f800bf4f1b04b324ca78141f890414291b9568aaee9",
+    "RotaSeries/P07/Tails.lean": "376805e70f4cc6f9d77a266a2e1ab96bbb65dc4dec08aff6a6e78d1bf5eebe9e",
     "RotaSeries/P07.lean": "750b04c8dca47c74c99beb1f9e417695672511ba9d3a522f163d086a5a4898d2",
     "RotaSeries/P08/Certificates.lean": "5d0e0ffce620dfa2c651b612735ec1ad59401a7eec8dda424541aac8f7cd2842",
     "RotaSeries/P08/ColumnInstance.lean": "1f9323c1839dd339edeb26828911fdb2d713d14a9abff2de8bb9285457f5c8bd",
@@ -1911,7 +2578,7 @@
     "RotaSeries/P11/Spectral.lean": "265d2a88d66225d6cd0b5a8fdee37ce4fe5ea87a52285bb2b943f114c566b7c3",
     "RotaSeries/P11/Unique.lean": "176e0add53be7b08c2836dd81bd7c5b29a28403ee4a1a1e8a4cb9389115251a1",
     "RotaSeries/P11.lean": "90be1e65be096c249e85269b7c92a3c8482a853708236f754f1004344efa8408",
-    "RotaSeries.lean": "f2b68bf06d4764ab6f1017c3208cc574be35ee21f1d05bd67e04e3d3282d6e15",
+    "RotaSeries.lean": "f90d4f9f08357f9759fe74e82df3953da9eeb563d2408a762e21f27a452d05af",
     "verify.py": "fcdebf6db6ecb4dcbf74587a86025bef4493ef4bc45aa4418e55938966c3a0d0"
   }
 }

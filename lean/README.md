@@ -1,6 +1,6 @@
 # Lean proofs for Rainbow bases and related problems
 
-Six papers have a Lean proof of their main mathematical statements in this snapshot. For the other five, the table identifies the last proved step. The general Rota basis conjecture remains open in this collection. The checked statements can be read in the source independently of the papers.
+Seven papers have Lean proofs of their main results in the stated models. Two use separate inputs or complexity arguments. Papers 05 and 07 have partial formalizations. The general Rota basis conjecture remains open in this collection. The checked statements can be read in the source independently of the papers.
 
 ## Reproduce the checks
 
@@ -37,8 +37,32 @@ The toolchain is Lean 4.36.0-rc2. The Lake manifest pins mathlib to `07977d29216
 
 | Paper | Checked statements | Work still required for the main theorem |
 | --- | --- | --- |
-| [05](../papers/05/main.pdf) | [Rainbow selection and convex decomposition](RotaSeries/P05.lean) and [finite upper and lower switching bounds](RotaSeries/P05/Matching.lean) for edge marginals in a uniform perfect matching. | The conditional perturbation estimate, spectral and probabilistic bounds, reserve construction and final assembly for paths and trees. |
-| [07](../papers/07/main.pdf) | [Tree marginals and singleton obstruction](RotaSeries/P07.lean). [Design](RotaSeries/P07/Design.lean) proves equivalence with triangle decompositions and the signed integer lattice condition. | Concentration for volume sampling, the existence of a nonnegative decomposition, the asymptotic probability bounds and the random complete-graph obstruction. Signed solutions alone can have negative entries. |
+| [05](../papers/05/main.pdf) | [Matching perturbation, marginal correction, switches, finite estimates, counting and assembly](RotaSeries/P05/Companion.lean) | The construction of the initial allocation and reserve, the full spectral and stochastic arguments, and the uniform asymptotic conclusions. |
+| [07](../papers/07/main.pdf) | [Sampling and concentration, deterministic sparse completion, coupling and obstructions](RotaSeries/P07/Companion.lean) | The external design theorem, general submodular dominance argument, random initial table, conditional colouring, factorial moment limit and uniform asymptotics. |
+
+## Proof guide for paper 05
+
+The manuscript proves the path and tree theorems and a lower bound on the number of arrays. The Lean files establish finite steps of those proofs. There is no end-to-end Lean proof of Theorems 1.1–1.3.
+
+- Section 1. RotaSeries.P05.rainbow_of_contained_lists and rainbow_distribution give the list criterion and a convex decomposition preserving every label marginal.
+- Sections 2 and 4. Parts.Graph handles splitting, the choice of the retained subset and deletion of vertices with too many outgoing edges. Parts.Blocks treats crossing weights and their perturbation. The iteration, uniform asymptotic parameters and the full contracted rank argument are in the paper.
+- Sections 5 and 8. Assembly.early_column and all_releases prove that switches supported by fixed connecting paths work simultaneously and that a released entry is used exactly once. Assembly.finish takes the actual row inventory and local connectivity data, and concludes that the columns are spanning trees with the required colour and inventory conditions.
+- Section 6. Matching.perturbation_of_allowed bounds the surviving marginal change by 256 divided by the square of the current order when the maximum missing degree is at most one twenty-fourth of that order. Correction.restore removes a bad event while preserving all single-draw marginals and bounding the density by two. Matching.laplacian_change, square_budget and trajectory_error control quadratic forms, sums of squared increments and the law for a single colour. The manuscript uses exact marginals. The files also include the approximate variant.
+- Section 7. Queries uses the fixed-column sampling law, including dummy indices and histories where earlier stages failed. The finite sampling identities, witness bounds, leftover-forest argument and bounds on the new component sizes are checked.
+- Section 9. Counting.column_hit and many_arrays give finite bounds for a prescribed segment and for the number of outputs under the stated probability inequalities.
+
+The existence of all required local data is a separate part of the argument. The proof of the incidence theorem, the allocation between parts, the analysis of the walks, matrix concentration, construction of the full stochastic process and asymptotic estimates are outside the Lean verification. The Walecki construction is given in the paper. The additional finite script checks path examples and the companion obstruction.
+
+## Proof guide for paper 07
+
+The paper concerns independent samples from laws satisfying submodular dominance. It includes an existence result for any feasible dense marginal vector on a finite matroid, a sparse completion theorem, an exact coupling and a lower bound for the fraction of misses. The Lean files prove several finite theorems used in the paper. They do not prove the full asymptotic statements.
+
+- Rounding.partitioned_sampler constructs a finite law on bases of an arbitrary finite matroid from the base-polytope inequalities and the total mass. It simultaneously preserves the marginals, gives large classes with lower bounds for small joint inclusions, and gives two-sided exponential tails. Rounding.joint_loss sums over ordered pairs, which costs a factor of two in the constant compared with the unordered-pair estimate in the paper. The thresholds suffice in either form. Rounding.tails proves the inequality at a free exponential parameter. The code uses tests along exchange directions. The paper also treats laws supplied directly through submodular dominance.
+- Positive.Holes.linear_completion fixes an initial table passing quantitative frequency, neighbourhood and weight tests. It gives a completion for every legal partial table within a linear load budget. The code first forces the prescribed classes, corrects the remaining counts and deletes the fixed triangles before the design step. The paper starts by deleting the prescribed entries. Both arguments use the same buffer exchange. DesignInput3 states the external triangle decomposition input explicitly. The specialization of Keevash's Theorem 5.13 and the random construction of a passing table are in the paper.
+- Coupling.couple preserves the entire law of each coordinate, assuming a conditional failure bound at every positive atom. It proves a two-sided density bound on the retained outcomes. The conditional colouring and the uniform large-order estimates are in the paper.
+- Singleton.complete_obstruction proves a finite lower bound from singletons. Singleton.pair_obstruction supplies the improved capacity and variance argument in terms of the mean score. The factorial moments, Poisson approximation at zero and limiting constant 0.1688736189 are derived in the paper. The functions paired_rows and paired_rows_one_exception check the disjoint repeated-row counts in the companion paper on paths.
+
+The package includes the necessary exchange and probability modules from the other papers. No separate checkout of the series is needed.
 
 ## Proof guide for paper 10
 

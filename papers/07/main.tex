@@ -4,7 +4,7 @@
 \usepackage[margin=1.13in]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
-\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Prescribing the Columns in Rainbow Decompositions of Volume-Sampled Bases}}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Prescribed Columns and Sparse Completion for Random Matroid Bases}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -16,72 +16,139 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \setlength{\emergencystretch}{2em}
-\title[Rainbow decompositions of volume-sampled bases]{Prescribing the Columns in Rainbow Decompositions of Volume-Sampled Bases}
+\title[Prescribed columns for random bases]{Prescribed Columns and Sparse Completion for Random Matroid Bases}
 \author{Yan-cheng Lin}
 \address{Anhui University of Chinese Medicine, China (present affiliation)}
 \email{lin522026298@outlook.com}
 \urladdr{https://orcid.org/0009-0000-8474-1268}
-\date{December 13, 2026}
+\date{December 14, 2026}
 \subjclass[2020]{Primary 05B35, 05C70; Secondary 05C05, 60C05}
-\keywords{Rainbow bases, Rota basis conjecture, determinantal measure, spanning tree, triangle decomposition}
+\keywords{Rainbow bases, Rota basis conjecture, submodular dominance, spanning tree, triangle decomposition}
 \begin{document}
 \begin{abstract}
-Let \(A\) be a real matrix of rank \(n\) with \(n\) rows.
-Sample \(n\) column bases independently, with probabilities proportional
-to their squared determinants. If each column has inclusion probability
-at least a fixed positive constant, then with high probability the bases
-can be ordered as the rows of a square whose \(j\)th column consists
-of exactly the elements of the \(j\)th input basis. In particular, this
-holds for uniform spanning trees of any sequence of connected graphs
-of bounded maximum degree. On complete graphs the prescribed columns
-are almost surely impossible in the limit. The proof separates the
-ground set into classes in which every small set has positive inclusion
-probability, balances their row and column counts by switches, and
-applies a triangle decomposition theorem to each class.
+Can we order a list of bases as the rows of a square so that reading
+down the columns recovers the same list of bases? We prove that this
+holds with high probability for independent samples from a common law
+satisfying submodular dominance, provided all inclusion probabilities
+are bounded away from zero. The result allows an arbitrary sparse
+partial filling. By allowing dependence between rows we can guarantee
+completion while preserving the exact law of each row.
+On every finite matroid one can choose a sampling law
+with any feasible marginals satisfying this bound. Examples include
+uniform spanning trees on bounded-degree graphs. On the complete
+graph, at least \(16.88\%\) of the entries miss their prescribed
+columns with high probability, even after reordering the columns.
 \end{abstract}
 \maketitle
 
 \section{Prescribing the output bases}
 
 Suppose \(B_1,\ldots,B_n\) are bases of a matroid of rank \(n\).
-Rota's basis conjecture asks for an arrangement with these bases as rows
-and a basis in each column. We ask when the list of columns can itself
-be prescribed to be \(B_1,\ldots,B_n\), in that order. This is a problem
-about the incidences of the sets alone. For example, if some \(B_i\)
-contains two elements occurring in no other row, both would have to
-occupy the cell \((i,i)\). Even one such row rules out the prescription.
+Rota's basis conjecture asks for an arrangement with these bases as
+rows and a basis in each column. We ask for column \(j\) to contain
+exactly \(B_j\). Even two elements occurring only in row \(i\) make
+this impossible. Both need the cell \((i,i)\).
 
-Let \(E\) index the columns of a real \(n\times |E|\) matrix \(A\)
-of row rank \(n\). A basis sampled by volume has law
+There is a second obstacle. If two elements are parallel, no input
+basis contains both. More generally, short circuits can prevent whole
+groups of elements from occurring together. We show that a condition
+on the sampling law lets us divide the elements into a bounded number
+of classes within which all small groups occur often. The key estimate
+bounds the loss in a joint inclusion probability by the sum of the
+losses for pairs.
+
+Let \(B\) be a random \(n\)-element subset of a finite set \(E\).
+Write \(p_e=\Pr(e\in B)\) and let \(R\) include the elements
+independently with probabilities \(p_e\). Following Qiu and
+Singla~\cite{QS}, we say the law satisfies \emph{submodular dominance}
+if
 \[
- \Pr(B=T)=\frac{\det(A_T)^2}{\det(AA^{\mathsf T})}
- \qquad (T\subseteq E,\ |T|=n).
+ \mathbb E f(B)\ge \mathbb E f(R)
 \]
-Here \(A_T\) is the submatrix with column set \(T\).
-We keep the indices of the columns, even when some vectors coincide.
+for every submodular function \(f\) on \(2^E\), that is, every \(f\)
+satisfying \(f(S)+f(T)\ge f(S\cup T)+f(S\cap T)\).
+For supermodular functions the inequality reverses.
 
-\begin{theorem}\label{th:volume}
-Fix \(\alpha>0\). Suppose \(p_e=\Pr(e\in B)\ge\alpha\) for every
-\(e\in E\). For \(n\) independent samples \(B_1,\ldots,B_n\) from the
-volume law, with probability \(1-o(1)\) there is an array
-\((b_{ij})_{i,j=1}^n\) such that
+For given samples, a partial filling is \emph{legal} if each filled
+cell \((i,j)\) contains an element of \(B_i\cap B_j\), with no
+repetition in a row or a column. Its \emph{load} is the largest
+number of filled cells in a row, in a column, or carrying a single
+element.
+
+\begin{theorem}\label{th:general}
+For every \(\alpha>0\) there is a constant \(\delta>0\) with the
+following property. Let \(B_1,\ldots,B_n\) be independent copies of
+\(B\), whose law satisfies submodular dominance and \(p_e\ge\alpha\)
+for all \(e\in E\). With probability \(1-o(1)\), every legal partial
+filling of load at most \(\delta n\) extends to an array satisfying
 \[
  \{b_{ij}:1\le j\le n\}=B_i,\qquad
  \{b_{ij}:1\le i\le n\}=B_j .
 \]
-The error tends to zero uniformly over matrices satisfying the hypothesis.
+The error is uniform over all such laws.
 \end{theorem}
 
-Each row and each column has \(n\) different elements. The row index
-records the origin of each occurrence. Thus the columns use all the
-original occurrences exactly once, including when two input bases agree.
+The filling may be chosen after seeing all the samples. In particular
+the empty filling is allowed. Each occurrence is used precisely once,
+with its row recording its origin.
+
+\begin{corollary}\label{cor:matroid}
+Let \(p\) be a point of the base polytope of a rank-\(n\) matroid,
+with \(p_e\ge\alpha>0\) for every element. There is a law on its bases
+with marginals \(p\) to which Theorem~\ref{th:general} applies.
+Such a law with \(\alpha=1/k\) exists whenever the ground set can
+be covered by \(k\) independent sets.
+\end{corollary}
+
+\begin{proof}
+Start with a convex combination of basis vectors with mean \(p\)
+and apply swap rounding~\cite{CVZ}. Here are the details that give
+dominance simultaneously for all submodular functions. To merge
+distinct bases \(A,C\) of positive weights \(a,c\), take
+\(u\in A\setminus C\). Symmetric basis exchange gives
+\(v\in C\setminus A\) such that both exchanges give bases.
+Replace \(A\) by \(A-u+v\) with probability \(c/(a+c)\), and
+otherwise replace \(C\) by \(C-v+u\). This reduces the difference
+between them. Once equal, combine their weights and continue.
+The mean vector is a martingale whose steps are along coordinate
+differences. The multilinear extension of a submodular function is
+convex on each such line, since its mixed second derivatives are
+nonpositive and its pure second derivatives vanish. Its expected
+value therefore never decreases. At termination we have a single
+basis with the required marginals and dominance. For the last claim,
+extend each of the \(k\) sets to a basis and average their indicators.
+\end{proof}
+
+The choice of law matters. For instance, choose one of two disjoint
+bases with equal probability. Every marginal is \(1/2\), yet two
+different samples leave their common cell empty.
+
+\begin{corollary}\label{th:volume}
+Let \(A\) be a real matrix of row rank \(n\) with \(n\) rows.
+Theorem~\ref{th:general} applies to the volume law
+\(\Pr(B=T)=\det(A_T)^2/\det(AA^{\mathsf T})\) on sets of \(n\)
+column indices whenever the marginal bound holds.
+\end{corollary}
+
+\begin{proof}
+The law is the projection determinantal measure associated with
+\(A^{\mathsf T}(AA^{\mathsf T})^{-1}A\), by taking principal minors
+of order \(n\). Such measures are negatively associated
+\cite[Theorem~6.5]{Lyons}. Negative association implies submodular
+dominance~\cite{QS}. Indeed, make one coordinate at a time independent
+of the others, retaining its marginal. The gain in a submodular
+function from adding that element decreases as the other set grows.
+Its covariance with the coordinate is therefore nonnegative.
+Making the coordinate independent can only decrease the expectation,
+and negative association persists under this operation.
+\end{proof}
 
 \begin{corollary}\label{cor:trees}
 Let \(G\) be a connected loopless graph on \(n+1\) vertices. Suppose
 each edge has at least one endpoint of degree at most a fixed \(D\).
 With probability \(1-o(1)\), \(n\) independent uniform spanning trees
 \(T_1,\ldots,T_n\) of \(G\) can be arranged with row \(i\) and column
-\(i\) both having edge set \(T_i\).
+\(i\) both having edge set \(T_i\). The same sparse completion conclusion holds.
 \end{corollary}
 
 \begin{proof}
@@ -91,7 +158,7 @@ determinant one. For an edge \(e\) at a vertex \(v\) of degree at most
 \(D\), map each tree omitting \(e\) to a tree containing it. Add \(e\)
 and remove the other edge of the resulting cycle at \(v\). Each image
 has at most \(D-1\) preimages, since the removed edge determines the
-original tree. Thus \(p_e\ge 1/D\), and Theorem~\ref{th:volume} applies.
+original tree. Thus \(p_e\ge 1/D\), and Corollary~\ref{th:volume} applies.
 \end{proof}
 
 This includes graphs of bounded maximum degree, as well as the graph
@@ -105,29 +172,9 @@ K\"uhn~\cite[Theorems~1.3 and 3.3]{Kuhn} resolved the complete-graph
 problem and gave a deterministic criterion for pseudorandom rooted tree
 systems. The freedom to change the output trees matters on that host.
 
-\begin{proposition}\label{prop:single}
-For \(n\) independent uniform spanning trees of \(K_{n+1}\), with
-probability \(1-o(1)\) at least \((e^{-2}-o(1))n^2\) cells of any
-arrangement of the given rows have entries outside their prescribed
-column sets. This holds simultaneously for every permutation of the
-list of prescribed columns.
-\end{proposition}
-
-\begin{proof}
-By symmetry the inclusion probability of an edge is \(2/(n+1)\).
-The number \(Z\) of edges occurring exactly once therefore satisfies
-\[
- \mathbb E Z=n^2(1-2/(n+1))^{n-1}.
-\]
-Resampling one tree changes \(Z\) by at most \(2n\). In the martingale
-of conditional expectations on revealing the trees successively, each
-increment has absolute value at most \(2n\), so
-\(\operatorname{Var} Z\le 4n^3\).
-With high probability \(Z=(e^{-2}+o(1))n^2\).
-Each singleton can meet its prescription only in the cell of its
-unique row and the column assigned to that row's tree. At most \(n\)
-such cells are available, in any permutation.
-\end{proof}
+In Section~\ref{sec:miss} we quantify the obstruction on the complete
+graph. First we prove the positive result, using only the incidences
+of the sampled sets.
 
 \subsection*{The incidence graph}
 Make two copies \(I,J\) of \([n]=\{1,\ldots,n\}\), for the rows and
@@ -234,83 +281,78 @@ For some fixed \(\tau>0\), assume that any at most \(K\) of the
 \(B_i\) have at least \(\tau n\) elements in common in each \(E_a\),
 and any at most \(K\) elements of one \(E_a\) occur together in at least
 \(\tau n\) of the \(B_i\). Here \(K\) is from Lemma~\ref{lem:design}.
-Then, for all sufficiently large \(n\), the \(B_i\) can be arranged with
-column \(j\) equal as a set to \(B_j\).
+Then every legal partial filling of load \(o(n)\) extends to
+the prescribed array for all sufficiently large \(n\).
 \end{lemma}
 
 \begin{proof}
-Set \(m_{ia}=|B_i\cap E_a|\). We assign a class to each cell so
-that row \(i\) and column \(i\) both contain exactly \(m_{ia}\) cells
-of class \(a\). We also require the assigned cells to be well spread
-over the incidence graph.
+Delete the filled cells and their two membership edges from the
+incidence graph. Write \(I_e^r,I_e^c\) for the remaining row and
+column neighbours of \(e\). Both differ from \(I_e\) in \(o(n)\)
+places. Put \(m^r_{ia},m^c_{ja}\) equal to the remaining numbers of
+elements of class \(a\) needed by row \(i\) and column \(j\).
+Both are \(n\rho_a+o(n)\). Their totals over the respective lines
+agree, since a filled cell removes one demand on each side.
 
 \medskip
 \noindent\textit{Initial assignment.}
-Independently in each row \(i\), permute a list containing \(m_{ia}\)
-copies of each symbol \(a\) uniformly at random.
-The following properties hold simultaneously with probability \(1-o(1)\).
+In row \(i\), place \(m^r_{ia}\) copies of each symbol \(a\) into
+the vacant cells in a uniformly random order, independently between
+rows. The following properties hold simultaneously with probability
+\(1-o(1)\).
 \begin{enumerate}
-\item Each column \(j\) contains \(m_{ja}+o(n)\) copies of symbol
-\(a\). For any distinct columns \(j,j'\) and distinct \(a,b\), at
-least \(\beta n\) rows have the ordered pair \(a,b\) in those columns,
-for a constant \(\beta>0\).
-\item For every \(a\), every \(e\in E_a\) and every row or column,
-the number of cells of class \(a\) on that line whose opposite index
-belongs to \(I_e\) is \(n\rho_a p_e+o(n)\).
-\item For each \(a\), retain only the row--column edges assigned
-\(a\) and the edges representing membership in \(E_a\).
-In this tripartite graph, any set of at most \(K\) vertices outside
-one part has at least \(\gamma n\) common neighbours in that part,
-for a constant \(\gamma>0\).
+\item Each column \(j\) contains \(m^c_{ja}+o(n)\) copies of each
+symbol \(a\). For distinct columns \(j,j'\) and distinct \(a,b\),
+at least \(\beta n\) rows have the ordered pair \(a,b\) in these
+two vacant positions, for some constant \(\beta>0\).
+\item For each \(e\in E_a\), each row contains
+\(n\rho_a p_e+o(n)\) cells labelled \(a\) in columns of \(I_e^c\).
+The same holds for each column with row indices in \(I_e^r\).
+\item For each \(a\) take the row--column edges labelled \(a\) and
+the remaining membership edges at \(E_a\). In this graph every set
+of at most \(K\) vertices outside one part has at least \(\gamma n\)
+common neighbours in that part, for some fixed \(\gamma>0\).
 \end{enumerate}
-For (1) use independence between rows. The probability of the ordered
-pair in row \(i\) is \(m_{ia}m_{ib}/(n(n-1))\), bounded below
-uniformly. For (2) we have a hypergeometric count in a row and a sum
-of independent indicators in a column. Equation~\eqref{eq:margins}
-gives the required means up to \(o(n)\).
+For (1), all but \(o(n)\) rows are available at both columns.
+Each such row has probability \(\rho_a\rho_b+o(1)\) of giving the
+pair. The single-column probabilities at vacant cells are
+\(\rho_a+o(1)\). For (2) the count is hypergeometric in a row and
+a sum of independent indicators in a column, with the stated mean
+up to \(o(n)\) by \eqref{eq:margins}.
 
 For (3), common neighbours in \(E_a\) are supplied by hypothesis,
-identifying repeated indices from \(I,J\). To count common neighbours
-in \(I\), first take the at least \(\tau n\) rows containing the
-specified elements of \(E_a\). If \(u\le K\) columns are specified,
-each such row \(i\) qualifies independently with probability
-\((m_{ia})_u/(n)_u\), where \((x)_u=x(x-1)\cdots(x-u+1)\).
-This is at least \((\lambda/2)^u\) for large \(n\). For common
-neighbours in \(J\), start with the indices containing the
-specified elements, then intersect successively with the positions
-of \(a\) in each specified row. Given the earlier rows, each step
-is hypergeometric and retains at least a fraction \(\lambda/2\)
-of the current set with failure probability \(\exp(-\Omega(n))\).
-The number of choices in all three assertions is polynomial in \(n\)
-since \(K\) is fixed. The concentration bounds therefore suffice.
+with at most \(Ko(n)\) losses. For common neighbours in \(I\),
+start with the rows containing all specified elements and discard
+those unavailable at a specified column or missing a required
+membership edge. At least \(\tau n-o(n)\) remain. For \(u\le K\)
+specified columns each such row qualifies independently with
+probability at least \((\lambda/2)^u\) for large \(n\). For common
+neighbours in \(J\), start with the corresponding columns and
+intersect successively with the positions of \(a\) in each specified
+row. Each step retains a fraction at least \(\lambda/2\) except with
+probability \(\exp(-\Omega(n))\), by hypergeometric concentration.
+There are only polynomially many tests.
 
 \medskip
 \noindent\textit{Correcting column counts.}
-Fix a table with these properties. In each column pair its surplus
-symbols with its missing symbols, counting units. For each pair put
-an arc \(a\to b\) from the surplus symbol to the missing one, labelled
-by the column. Row counts are exact, so indegree equals outdegree at
-each symbol. Decompose the arcs into simple directed cycles.
+Fix such a table and a buffer symbol \(a_0\). If there is only
+one symbol the counts are already exact. Otherwise, whenever
+\(a\ne a_0\) is in surplus at \(j\), it is in deficit at some \(k\).
+Choose a row with \(a,a_0\) in two originally vacant cells at
+\(j,k\), and exchange them. The sum of absolute discrepancies for
+nonbuffer symbols drops by two. At the end the buffer counts are
+forced by the column sizes.
 
-For one cycle choose an auxiliary column distinct from all its labels.
-For each arc \(a\to b\) labelled \(j\), choose a different row with
-\(a\) in column \(j\) and \(b\) in the auxiliary column. Exchange the
-two symbols in that row. The auxiliary column has no net change and
-the discrepancies indicated by the cycle are removed, even when a
-column labels several arcs.
-
-To justify the choices, take \(\xi=o(1)\), with \(\xi\ge n^{-1/2}\),
-so each column labels at most \(\xi n\) arcs. Count each change
-of a cell as one touch. Never select a row or auxiliary column with
-at least \(\sqrt{\xi}\,n\) prior touches. There are at most
-\(2\xi n^2\) touches in total, so only \(o(n)\) rows or columns
-can be excluded this way. Each row receives at most
-\(\sqrt{\xi}\,n+2\) touches. Each column receives at most
-\(\sqrt{\xi}\,n+d+\xi n\), allowing its last auxiliary use and
-all its own arcs. Thus in (1) at most \(o(n)\) candidates are lost
-to changes in the two columns. The required distinct rows exist.
-The resulting table has the exact counts, and (2) and (3) persist
-with errors \(o(n)\) and a possibly smaller \(\gamma\).
+To see that a row is always available, bound the initial nonbuffer
+discrepancy sum in each column by \(\xi n\), where \(\xi=o(1)\)
+and \(\xi\ge n^{-1/2}\). Each column changes at most \(\xi n\)
+times. Exclude rows already touched at least \(\sqrt{\xi}\,n\)
+times. There are at most \(\sqrt{\xi}\,n\) such rows since the
+total number of touches is at most \(\xi n^2\).
+At least \(\beta n-2\xi n-\sqrt{\xi}\,n>0\) choices remain.
+Every row thus receives at most \(\sqrt{\xi}\,n+2\) touches.
+Properties (2) and (3) persist with errors \(o(n)\) and a possibly
+smaller \(\gamma\).
 
 \medskip
 \noindent\textit{Decomposing each class.}
@@ -320,83 +362,92 @@ The graph in (3) is now balanced at every vertex. For a triangle
  w(i,j,e)=
  \begin{cases}
   (n\rho_a p_e)^{-1}& i\ne j,\\
-  m_{ia}^{-1}& i=j .
+  |B_i\cap E_a|^{-1}& i=j .
  \end{cases}
 \]
 These weights are uniformly of order \(1/n\).
-The diagonal row--column edges have load exactly one, and the others
-have load \(1+o(1)\) by \eqref{eq:pairs}. For an edge between a
+The diagonal row--column edges have load \(1+o(1)\), since only
+\(o(n)\) membership edges per line were removed. The others
+have the same load by \eqref{eq:pairs} and \(p_e\ge\alpha\). For an edge between a
 row or column and an element \(e\), property (2) gives
 \(n\rho_a p_e+o(n)\) triangles, at most one of which is diagonal.
 Its load is also \(1+o(1)\).
 Lemma~\ref{lem:design} gives a triangle decomposition in each class.
-The classes partition the cells and the two sets of membership edges.
-Their decompositions together give the required array.
+The classes partition the remaining cells and membership edges.
+Restore the original entries to obtain the required array.
 \end{proof}
 
-\section{The classes for volume sampling}
+\section{From pair correlations to common neighbourhoods}
 
-We now verify the hypotheses of Lemma~\ref{lem:classes}.
-Write \(U=(AA^{\mathsf T})^{-1/2}A\) and \(P=U^{\mathsf T}U\).
-Then \(UU^{\mathsf T}=I_n\), and \(P\) is an orthogonal projection.
-By Cauchy--Binet,
+Let \(X_e\) denote the indicator of \(e\in B\). For \(e\ne f\), put
 \[
- \mathbb E\prod_{e\in B}z_e
-   =\det(U\operatorname{diag}(z_e)U^{\mathsf T}).
+ d_{ef}=p_ep_f-\mathbb E(X_eX_f).
 \]
-Setting \(z_e=1+t_e\), using \(\det(I+XY)=\det(I+YX)\),
-and comparing coefficients of \(\prod_{e\in F}t_e\), we obtain
-\begin{equation}\label{eq:det}
- \Pr(F\subseteq B)=\det P[F].
-\end{equation}
-In particular \(p_e=P_{ee}\), and \(\sum_e p_e=n\). Hence
-\(n\le |E|\le n/\alpha\).
+The following observation explains why we can control short circuits
+without using a representation of the matroid.
+
+\begin{lemma}\label{lem:loss}
+Under submodular dominance, for every \(F\subseteq E\),
+\[
+ 0\le \prod_{e\in F}p_e-\Pr(F\subseteq B)
+ \le \sum_{\{e,f\}\subseteq F}d_{ef}.
+\]
+In particular \(d_{ef}\ge0\). If \(|B|=n\) almost surely, then
+\(\sum_{f\ne e}d_{ef}=p_e(1-p_e)\le1/4\).
+\end{lemma}
+\begin{proof}
+The indicator of containing \(F\) is supermodular. Subtracting the
+number of pairs present from \(F\) makes it submodular. Indeed,
+the mixed difference in two coordinates of \(F\) is now either
+\(-1\) or zero, and all other mixed differences vanish. Comparing
+each function with its expectation under independent sampling gives
+the two bounds. The identity follows from
+\(\sum_{f\ne e} X_eX_f=(n-1)X_e\) and \(\sum_f p_f=n\).
+\end{proof}
 
 \begin{lemma}\label{lem:concentration}
-For fixed \(C>0\) and weights \(0\le w_e\le C\), let
-\(Z=\sum_{e\in B}w_e\). For some \(c_C>0\) and all large \(n\),
+For \(0\le w_e\le C\) and \(Z=\sum_{e\in B}w_e\), we have
 \[
  \Pr\left(\left|Z-\sum_e p_e w_e\right|>n^{3/4}\right)
- \le 2\exp(-c_C\sqrt n).
+ \le 2\exp(-c_C\sqrt n)
 \]
+for some \(c_C>0\) and all sufficiently large \(n\).
 \end{lemma}
-
 \begin{proof}
-Use \(z_e=\exp(t w_e)\) in the generating function. The matrix
-inside the determinant is positive definite, so the logarithm of
-its determinant is at most the trace of its difference from \(I_n\).
-For \(|t|\le 1\) this gives
+For either sign of \(t\) the function
+\(S\mapsto\exp(t\sum_{e\in S}w_e)\) is supermodular, since
+\((\exp(tw_e)-1)(\exp(tw_f)-1)\ge0\).
+Independent sampling therefore bounds the exponential moment from
+above. For \(|t|\le1\) this gives
 \[
  \log\mathbb E\exp(t(Z-\mathbb E Z))
- \le \sum_e p_e\big(\exp(tw_e)-1-tw_e\big)
- \le C'nt^2
+ \le \sum_e p_e(\exp(tw_e)-1-tw_e)\le C'nt^2
 \]
-for a constant \(C'\) depending only on \(C\). Apply the exponential
-Markov inequality with \(t=\pm n^{-1/4}/(2C')\).
+with \(C'\ge1\) depending only on \(C\). Apply Markov's inequality
+at \(t=\pm n^{-1/4}/(2C')\).
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{th:volume}]
-We choose the classes before taking any samples. Join \(e\ne f\)
-when \(|P_{ef}|>\alpha/(2K)\). Since
-\(\sum_f |P_{ef}|^2=P_{ee}\le1\), the maximum degree is at most
-\(D=\lceil 4K^2/\alpha^2\rceil\).
-Colour this graph properly with \(d=D+1\) colours. We can ensure
-that every class has at least \(\delta n\) vertices, where
-\(\delta=1/(10d^2)\). Indeed, take a largest class of size
-at least \(n/d\). Bring each undersized class up to
-\(\lceil\delta n\rceil\) by moving vertices from this largest class.
-The existing members of a small class exclude at most
-\(D\lceil\delta n\rceil\) candidates, earlier moves consume at most
-\(d\lceil\delta n\rceil\), and vertices moved from the largest class
-are mutually nonadjacent. These bounds leave enough vertices for
-every move and for the donor class.
+\begin{proof}[Proof of Theorem~\ref{th:general}]
+We can assume \(0<\alpha\le1\). Since \(\sum_e p_e=n\), we have
+\(n\le |E|\le n/\alpha\). Take \(K\ge2\) from Lemma~\ref{lem:design}.
+Join two elements if \(d_{ef}>\alpha^K/(2K^2)\).
+By Lemma~\ref{lem:loss} this graph has maximum degree at most
+\(D=\lceil K^2/\alpha^K\rceil\).
+Colour it properly with \(d=D+1\) colours. Each class can be made
+to have at least \(\epsilon n\) vertices, where
+\(\epsilon=1/(10d^2)\). Take a largest class of size at least \(n/d\).
+Bring every undersized class up to \(\lceil\epsilon n\rceil\)
+by transferring vertices from this donor class. The existing members
+of a small class exclude at most \(D\lceil\epsilon n\rceil\)
+candidates. Earlier moves consume at most \(d\lceil\epsilon n\rceil\),
+and all the transferred vertices are mutually nonadjacent.
+Enough vertices remain for every move and for the donor class.
 
-Let \(E_a\) be the resulting classes. We have \(\rho_a\ge\alpha\delta\).
-For \(F\subseteq E_a\), \(|F|\le K\), diagonal dominance gives
-\(\lambda_{\min}(P[F])\ge\alpha/2\) if \(F\) is nonempty.
-By \eqref{eq:det},
+Let \(E_a\) be the resulting classes. We have \(\rho_a\ge\alpha\epsilon\).
+For \(F\subseteq E_a\), \(|F|\le K\), Lemma~\ref{lem:loss} gives
 \[
- \Pr(F\subseteq B)\ge(\alpha/2)^K.
+ \Pr(F\subseteq B)\ge\alpha^K-\binom K2\frac{\alpha^K}{2K^2}
+ \ge\alpha^K/2 .
 \]
 Thus with high probability each such \(F\) is contained in a positive
 fraction of the \(n\) independent samples, simultaneously for all \(F\).
@@ -418,53 +469,224 @@ with weights bounded by \(1/\alpha\) and conditional expectation
 \(|B_i\cap E_a|\). Another application of the lemma gives
 \eqref{eq:pairs} uniformly. All failure probabilities tend to zero
 with bounds depending only on \(\alpha\) and absolute constants.
-Lemma~\ref{lem:classes} completes the proof.
+The resulting deterministic conditions depend only on the fixed
+\(\alpha\), with errors bounded by a constant times \(n^{3/4}\).
+They guarantee a uniform positive load fraction. Otherwise we could
+choose arbitrarily large counterexamples satisfying these conditions
+with loads at most \(n/j\), for successive \(j\to\infty\).
+This sequence contradicts Lemma~\ref{lem:classes}.
 \end{proof}
 
-\section{Choosing a sampling law}
+\subsection*{Counting completions}
+Even a small positive load fraction yields many arrays. For a fixed
+\(\alpha\) there is \(c>0\) such that, with probability \(1-o(1)\),
+the number of prescribed arrays is at least \(n^{c n^2}\).
+Indeed, on the good event just proved, all pairwise intersections
+have size at least \(\tau n\), by the common neighbourhood condition.
+Take \(\lfloor\kappa n\rfloor\) disjoint cyclic diagonals, with
+\(0<\kappa<\delta\) so small that \(2\kappa+2\kappa/\delta<\tau/2\).
+Fill these cells in any order. At most \(2\kappa n\) elements are
+already used on the two lines, and at most \(2\kappa n/\delta\)
+have reached \(\lfloor\delta n\rfloor\) uses anywhere in the table.
+At least \(\tau n/2\) choices remain at each step. Every filling so
+constructed extends, and different fillings have disjoint sets of
+completions. This gives the claim.
 
-The inclusion hypothesis has a useful formulation in terms of the
-underlying vector matroid if one can choose the lengths of the vectors.
+\section{Preserving the distribution of each row}\label{sec:couple}
 
-\begin{corollary}
-Suppose the columns of a real matrix of rank \(n\) can be covered by
-\(k\) independent sets, for fixed \(k\). There is a positive rescaling
-of the columns such that \(n\) independent volume samples from the
-rescaled matrix admit the prescribed arrangement with probability
-\(1-o(1)\).
-\end{corollary}
+Conditioning the samples on the conclusion of Theorem~\ref{th:general}
+removes all bad arrays, but may bias even the law of a single row.
+We show that the bias can be avoided.
+
+\begin{theorem}\label{th:couple}
+Under the hypotheses of Theorem~\ref{th:general}, for all sufficiently
+large \(n\) there is a joint law \(\nu\) on \(n\) rows with the
+original distribution on each row, supported on lists for which
+every legal partial filling of load at most \(\delta n\) extends.
+For the independent law \(\mu\), there is \(c>0\) depending only on
+\(\alpha\) such that, for every event \(A\),
+\[
+ \nu(A)\le (1+\exp(-c\sqrt n))\mu(A).
+\]
+\end{theorem}
+
+We first isolate the finite probability argument. The bound below
+does not involve the smallest atom of any row law.
+
+\begin{lemma}\label{lem:couple}
+Let \(X_1,\ldots,X_m\) be pairwise independent finite-valued variables
+under a law \(\mu\), with \(m\ge1\). Suppose a bad event \(H\) satisfies
+\(\Pr(H\mid X_i=a)\le\varepsilon\) at every positive atom, and
+\(m\varepsilon\le1/10\). There is a law on \(H^c\) preserving the
+law of each \(X_i\) and having density at most
+\[
+ \frac{1+2m\varepsilon}{(1-2m\varepsilon)(1-\varepsilon)}
+\]
+relative to \(\mu\). On \(H^c\) the density is also bounded
+below by \((1-2m\varepsilon)/(1+2m\varepsilon)\).
+\end{lemma}
+\begin{proof}
+Let \(Y\) be the vector of all centred indicators
+\(\mathbf{1}_{\{X_i=a\}}-\Pr(X_i=a)\). For a linear functional \(f\)
+write \(Z=f(Y)=\sum_i Z_i(X_i)\) by grouping coordinates. All summands
+are centred and pairwise independence gives
+\(Z_i(X_i)=\mathbb E[Z\mid X_i]\). Consequently
+\[
+ \mathbb E[\mathbf{1}_H|Z|]
+ \le\varepsilon\sum_i\mathbb E|Z_i(X_i)|
+ \le m\varepsilon\mathbb E|Z|.
+\]
+Put \(a_0=2m\varepsilon\). The vectors \(\mathbb E[wY]\) with
+\(w=0\) on \(H\) and \(1-a_0\le w\le1+a_0\) on \(H^c\) form a
+compact convex set. For our functional, choosing
+\(w=\mathbf{1}_{H^c}(1+a_0\operatorname{sgn}Z)\) gives
+\[
+ \mathbb E[wZ]\ge(a_0-(1+a_0)m\varepsilon)\mathbb E|Z|\ge0.
+\]
+Separation now puts the origin in the set. Normalize a weight giving
+zero by its expectation, which lies between
+\((1-a_0)(1-\varepsilon)\) and \(1+a_0\). This gives the assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:couple}]
+Fix the value \(B_1=S\) of one row, leaving the others independent.
+We show uniformly in \(S\) that the failure probability is at most
+\(\exp(-c_1\sqrt n)\). The one point needing care is the choice of
+classes. We need \(|S\cap E_a|=n\rho_a+O(n^{3/4})\) even though \(S\)
+is already fixed.
+
+Use the same graph of incompatible pairs as in the proof of
+Theorem~\ref{th:general}. Take a proper colouring with \(d=D+1\)
+colours to divide it into \(d\) independent layers. Assign each vertex
+a fresh independent uniform permutation of the \(d\) colours. Process
+the layers in order, giving each vertex the first colour in its
+permutation that has not been used at an earlier neighbour. This
+produces a proper colouring, uniform in colour at each vertex by
+symmetry. Two vertices at distance greater than \(2d\) have independent
+colours, since their decisions depend on disjoint sets of permutations.
+The degree is bounded, so for any one colour the variance of a sum
+of vertex indicators weighted in \([0,1]\) is \(O_\alpha(n)\).
+Use weights \(p_e\) and \(\mathbf{1}_{\{e\in S\}}\) in turn.
+Both sums have mean \(n/d\). By Chebyshev's inequality we can fix
+a colouring with both sums within \(n^{3/4}\) of their means for
+every colour.
+
+With this fixed partition the remaining estimates are uniform.
+For intersections involving \(S\), start with \(S\cap E_a\) and
+expose the other rows. For weighted pair sums involving \(S\),
+condition on \(S\) first. Counts of rows containing specified elements
+lose at most one trial. Each random test on the samples now fails
+with probability at most \(O(\exp(-c_2\sqrt n))\), and there are
+polynomially many tests. The subsequent choice of the cell classes
+is an existence argument for each list that passes. As before the
+deterministic conditions give a uniform positive load fraction,
+decreasing \(\delta\) if needed. This proves the claimed conditional
+bound. The same reasoning works at every row. Apply
+Lemma~\ref{lem:couple} with \(m=n\) and absorb the polynomial factor
+into the exponential.
+\end{proof}
+
+Exact preservation of even one pair of rows can fail. For the matrix
+\([I_n\ I_n]\), volume sampling chooses independently one of the two
+copies of each coordinate vector. Two independent bases are disjoint
+as sets of column indices with probability \(2^{-n}\). If rows
+\(i,j\) have this joint law, cell \((i,j)\) has no admissible entry
+on that event.
+
+\section{Sparse samples and the cost of prescribing columns}\label{sec:miss}
+
+Suppose \(B_1,\ldots,B_n\) are independent copies of an \(n\)-set \(B\).
+We call a cell a miss if its entry lies outside the set prescribed for
+its column. Allow all permutations of the prescribed list. After
+permuting the physical columns back, we may always call the column
+requesting \(B_i\) column \(i\).
+
+\begin{proposition}\label{prop:single}
+Suppose \(\max_e p_e\le A/n\) for a fixed \(A\), and
+\(\Pr(F\subseteq B)\le\prod_{e\in F}p_e\) for every \(F\).
+Put
+\[
+ b_n=\frac1n\sum_e p_e(1-p_e)^{n-1},\qquad
+ \lambda_n=\sum_e p_e^2(1-p_e)^{n-2}.
+\]
+With probability \(1-o(1)\) the fraction of misses in every
+arrangement of the rows is at least
+\[
+ b_n+\lambda_n-1+\exp(-\lambda_n)-o(1).
+\]
+\end{proposition}
 
 \begin{proof}
-Extend each independent set to a basis and let \(x\) be the average
-of their incidence vectors. Every coordinate of \(x\) is at least
-\(1/k\). Let \(y\) be the midpoint of \(x\) and the mean of the
-uniform distribution on all bases. Thus \(y\) is in the relative
-interior of the basis polytope and \(y_e\ge1/(2k)\).
+An element appearing only once can be placed correctly only on the
+diagonal. An element appearing in rows \(i,j\) alone can also use
+\((i,j)\) and \((j,i)\). All elements with this same pair of rows
+compete for just those two off-diagonal cells.
 
-Write \(u_B\) for a basis indicator and \(c_B=\det(A_B)^2>0\).
-On the span of the vectors \(u_B-y\), minimize
+Write \(Z\) for the number of singletons and \(D_{ij}\) for the
+number of elements present precisely in rows \(i,j\).
+The number of misses is at least
 \[
- f(z)=\log\sum_B c_B\exp\langle z,u_B-y\rangle .
+ W-n,\qquad W=Z+2\sum_{i<j}(D_{ij}-1)_+ .
 \]
-If the span is nonzero, \(\max_B\langle z,u_B-y\rangle\) is positive
-on its unit sphere by relative interior and has a positive minimum
-there. Thus \(f\) tends to infinity with \(\|z\|\) in the span.
-In either case a minimizer exists. The gradient lies in that span,
-so at the minimizer it vanishes. Consequently the distribution with
-weights \(c_B\exp\langle z,u_B\rangle\) has mean \(y\).
-This is the volume law obtained by scaling column \(e\) by
-\(\exp(z_e/2)\). Apply Theorem~\ref{th:volume}.
+Changing one row alters the occurrence sets of at most \(2n\)
+elements. Removing one such element's old contribution and inserting
+its new one changes \(W\) by at most two, since each operation has
+size at most two and the two operations have opposite signs.
+The martingale of successive conditional expectations has increments
+of absolute value at most \(4n\), so \(\operatorname{Var}W\le16n^3\).
+
+We have \(\mathbb E Z=n^2b_n\) and
+\(\mathbb E D_{12}=\lambda_n\). We claim
+\(\Pr(D_{12}=0)=\exp(-\lambda_n)+o(1)\).
+For fixed \(k\ge1\), sum over ordered tuples of \(k\) distinct
+elements, writing \(F\) for their underlying set. Put
+\(q_F=\Pr(F\subseteq B)\), \(p_F=\prod_{e\in F}p_e\),
+and \(r_F=\Pr(F\cap B=\varnothing)\). Then
+\[
+ \mathbb E(D_{12})_k=\sum_F q_F^2 r_F^{n-2}.
+\]
+Since \(0\le q_F\le p_F\), we have
+\(\sum_F(p_F-q_F)\le n^k-(n)_k=O_k(n^{k-1})\).
+Hence replacing \(q_F^2\) by \(p_F^2\) costs \(O_{A,k}(1/n)\),
+using \(p_F\le(A/n)^k\).
+The first two inclusion--exclusion bounds, applied to the dependent
+and independent laws, give
+\(r_F=\prod_{e\in F}(1-p_e)+O_{A,k}(n^{-2})\).
+Raising these quantities to power \(n-2\) costs \(O_{A,k}(1/n)\)
+in the sum because \(\sum_F p_F^2\le(\sum_e p_e^2)^k\le A^k\).
+Finally the contribution of tuples with repetitions is
+\(O_{A,k}(n^{-2})\), by fixing a repeated pair and using
+\(\sum_e p_e^4\le (A/n)^2\sum_e p_e^2\).
+Thus \(\mathbb E(D_{12})_k=\lambda_n^k+o(1)\).
+Use the even and odd inclusion--exclusion truncations for
+\(\Pr(D_{12}=0)\), then let the truncation order grow. The exponential
+series converges uniformly for \(0\le\lambda_n\le A\), proving the claim.
+
+Now \(\mathbb E(D_{12}-1)_+=\lambda_n-1+\Pr(D_{12}=0)\).
+Substitution in \(\mathbb E W\) and Chebyshev's inequality give the result.
 \end{proof}
 
-The proof uses a uniform lower bound on the marginals to obtain
-a bounded number of classes. The complete graph shows that one
-cannot drop the hypothesis altogether. It would be interesting
-to determine how rapidly the marginals can tend to zero in simple
-regular graphs while a prescribed arrangement remains likely.
+For uniform spanning trees of \(K_{n+1}\), symmetry gives
+\(p_e=2/(n+1)\), and the inclusion bound follows from
+Lemma~\ref{lem:loss}. Thus \(b_n\to e^{-2}\) and
+\(\lambda_n\to 2e^{-2}\). The lower bound on the fraction of misses
+is
+\[
+ 3e^{-2}-1+\exp(-2e^{-2})-o(1)=0.1688736\ldots-o(1).
+\]
+Counting only singletons gives \(e^{-2}-o(1)\). The extra term
+measures competition between elements with the same two possible rows.
+It remains open here how close the minimum fraction comes to this bound.
 
 \par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
 
 \begin{thebibliography}{9}
+\raggedright
+
+\bibitem{CVZ}
+C. Chekuri, J. Vondr\'ak and R. Zenklusen,
+Dependent randomized rounding for matroid polytopes and applications,
+\href{https://arxiv.org/abs/0909.4348}{arXiv:0909.4348} (2009).
 
 \bibitem{Hoeffding}
 W. Hoeffding,
@@ -481,6 +703,15 @@ Coloured and directed designs,
 M. K\"uhn,
 Rota's basis conjecture for random trees,
 \href{https://arxiv.org/abs/2612.13854}{arXiv:2612.13854} (2026).
+
+\bibitem{Lyons}
+R. Lyons, Determinantal probability measures,
+\href{https://arxiv.org/abs/math/0204325}{arXiv:math/0204325} (2003).
+
+\bibitem{QS}
+F. Qiu and S. Singla, Submodular dominance and applications,
+\emph{LIPIcs} \textbf{245} (2022), 44:1--44:21.
+\href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2022.44}{doi:10.4230/LIPIcs.APPROX/RANDOM.2022.44}.
 
 \bibitem{Sauermann}
 L. Sauermann,

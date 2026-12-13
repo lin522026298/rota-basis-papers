@@ -21,7 +21,7 @@
 \address{Anhui University of Chinese Medicine, China (present affiliation)}
 \email{lin522026298@outlook.com}
 \urladdr{https://orcid.org/0009-0000-8474-1268}
-\date{December 13, 2026}
+\date{December 14, 2026}
 \subjclass[2020]{Primary 05C70, 05B35; Secondary 05C05, 05C80}
 \keywords{Rota basis conjecture, Hamilton path, rainbow spanning tree, matroid intersection, absorption}
 \begin{document}
@@ -30,11 +30,12 @@ Let \(n\) Hamilton paths be given on a common set of \(n+1\) vertices.
 If no pair of vertices is consecutive in more than a fixed number of paths,
 then for all sufficiently large \(n\) their edge occurrences can be
 partitioned into \(n\) spanning trees, each taking one edge from each path.
-The same conclusion holds for trees of bounded degree under an upper
-bound on the maximum degree of their union with multiplicities.
-The proof separates nearly tight vertex sets, then reserves short paths
-that allow individual edge choices to be changed after most of the
-trees have been built.
+Under the same multiplicity restriction, the conclusion extends to
+trees of bounded degree subject to an upper bound on the maximum degree of their union with multiplicities.
+In both cases the number of ordered solutions is at least
+\(\exp(n^2\log n-O(n^2\log\log n))\). We separate nearly tight
+vertex sets and build short paths that allow individual edge choices
+to be changed after most of the trees have been built.
 \end{abstract}
 \maketitle
 
@@ -71,6 +72,22 @@ degree at most \(D\), every pair of vertices has edge multiplicity at most
 Then \(E\) is the disjoint union of \(n\) rainbow spanning trees.
 \end{theorem}
 
+We also count the solutions, keeping the columns ordered and the edge
+occurrences distinguished.
+
+\begin{theorem}\label{th:count}
+Under the hypotheses of either theorem, the number \(N\) of valid
+arrays satisfies
+\[
+ n^2\log n-O_{K,D}(n^2\log\log n)\le\log N\le n\log(n!).
+\]
+\end{theorem}
+
+The upper bound counts all possible row permutations. Thus the
+leading term in the logarithm is unchanged by requiring all columns
+to be trees. Forgetting the order of the columns costs only a factor
+of \(n!\).
+
 A path has maximum degree two, so Theorem~\ref{th:path} follows
 immediately. One difficulty is that a large proper vertex set can
 induce a connected subpath in every input path. Counting edges then
@@ -104,7 +121,8 @@ out of the early columns.
 
 The middle columns are chosen by matroid intersection. We control
 their effect on the unused edges by comparing one colour at a time
-with a uniform matching. The last columns take a few ordinary
+with a uniform matching. A bound on the probability of any one choice will also let us count
+the solutions. The last columns take a few ordinary
 unused edges and one choice from each assigned list. At that point
 the independent transversal theorem suffices.
 
@@ -365,7 +383,7 @@ there are at most \(\gamma n\) possible edges in the former case and
 
 \subsection{The local task}
 Suppress \(f\) and write \(S,r,E_S\) for \(S_f,r_f,E_f\).
-At column \(c\) delete \(Z_c\). The component chosen above attaches
+At column \(c\) delete \(Z_c\). When there are extra edges in the active part, the component chosen above attaches
 to \(S\) by one connecting edge, at a vertex \(u\). Represent the
 extra edges just placed by a star \(P_c\) from \(u\) to \(Y_c\).
 This star is empty in other parts and when \(Y_c\) is empty.
@@ -498,8 +516,9 @@ Use the parameters
  m=\lceil n^\alpha\rceil,\quad
  L=\lceil n^{\alpha/3}\rceil,\quad Q=m+L,\quad
  R_0=\lceil n^{\alpha/10}\rceil,\quad
- s=\lceil n^{\alpha/20}\rceil,\quad U=\lceil n^{2\alpha}\rceil .
+ s=\lceil \lambda^{2P+4}\rceil,\quad U=\lceil n^{2\alpha}\rceil .
 \]
+In particular \(s=n^{o(1)}\) and \(\eta^2s\ge\lambda^4\).
 Choose \(Q\) final columns uniformly outside the early columns.
 All other columns are called middle columns.
 Each remaining colour \(i\) has \(h_i=\Theta(Q)\) unfilled cells
@@ -720,31 +739,35 @@ the residual matching is uniform, so this failure probability is
 \(O(\delta+1/t)\) by the same upper bound. The switch is reversible.
 This compares all partner counts and gives the first assertion.
 
-For the second, compare the two conditional matchings after fixing
-\(a\) and \(b\), respectively. The two residual graphs differ in
-one vertex on the same side. Reveal the partners of the two differing
-vertices using a maximal coupling of their conditional distributions.
-If the partners agree, couple the remaining graphs identically.
-Otherwise the graphs now differ in one vertex on the opposite side,
-and we repeat. This samples each matching with its correct law.
-Through the first \(\lfloor t/2\rfloor\) steps, the missing degree
-stays at most \(\delta t\). The preceding switching argument gives
-each allowed partner probability between positive constant multiples
-of \(1/t\) throughout, so agreement has probability bounded below
-by a positive constant at each step.
+For the second estimate we give a counting argument. Let \(d\) be
+the maximum missing degree. We prove by induction on the current
+size \(t\) that the change is at most \(64/g^2\), where
+\(g=1+\max\{t-12d,0\}\). For \(g\le8\) this is immediate. Otherwise
+put \(h=(t-1-2d)^{-1}\). By switching, any single partner has
+probability at most \(h\), even after the first exposure. We have
+\(dh\le1/10\), \(h\le 2/g\), and \(64/(g-1)^2\le128/g^2\).
 
-A common surviving edge can differ only if both its endpoints
-are encountered as newly chosen partners, at different steps.
-At each step a given common vertex has conditional probability
-\(O(1/t)\) of being chosen in either matching. For steps \(u<v\)
-the probability of the two encounters is at most
-\(O(t^{-2})(1-c)^{v-2}\), using survival at the other steps, for
-some \(c>0\). Summing and adding the exponentially small probability
-of reaching half the steps gives \(O(t^{-2})\).
-To compare with the unconditional marginal, average over the second
-partner. The exceptional choice deleting an endpoint of the edge
-has probability \(O(1/t)\), and the conditional marginal in the
-first graph is \(O(1/t)\).
+Write \(p_a\) for the marginal of \(jy\) given \(i\mapsto a\),
+where \(i\ne j\) and \(a\ne y\). Compare two feasible choices
+\(a,b\ne y\), \(a\ne b\). In the first class let \(k\) be the row
+matched to \(b\). If \(ka\) is allowed, interchange the partners of
+\(i,k\). This gives a bijection of the switchable matchings in the
+two classes, preserving the indicator \(X\) of \(jy\).
+
+In the first class, let \(B\) be the event that the switch fails.
+Then \(\Pr(B)\le dh\). In each failing fibre indexed by \(k\ne j\),
+the conditional mean of \(X\) differs from \(p_a\) by at most
+\(128/g^2\) by induction. On the fibre \(k=j\), \(X=0\), and
+both \(p_a\) and the fibre probability are at most \(h\). Thus
+\[
+ |\mathbb E[(X-p_a)\mathbf{1}_B]|
+ \le 128dh/g^2+h^2.
+\]
+Dividing by \(\Pr(B^c)\) bounds the change on restricting to
+switchable matchings by \(20/g^2\). Applying this on both sides
+gives \(|p_a-p_b|\le40/g^2\). Finally average over \(b\). The
+exception \(b=y\) contributes at most \(h^2\), closing the induction.
+For \(24d\le t\) we obtain the claimed bound with constant \(256\).
 \end{proof}
 
 \subsection{A distribution on the next column}
@@ -809,29 +832,65 @@ Bernstein inequality, since the means are bounded. As
 events of small error. The support has degree \(O(s)\) by the
 diagonal entries of its weighted Laplacian.
 
-Redraw if these tests fail. Otherwise sample a rainbow basis from
-a convex decomposition with edge marginals \(y\). This fills the
-column and uses edges of total maximum degree \(O(s)\).
-The rejection probability is at most \(n^{-40}\) for large \(n\).
-Since each valid marginal is at least a constant times \(1/n\),
-the actual conditional marginal of every allowed edge is
+\subsection{Keeping the marginals exact}
+
+Call a draw good when all the preceding tests pass. Simply conditioning
+on this event can change the edge marginals. We use a small change of
+measure to avoid any drift. The argument will also give a bound on the
+probability of prescribing several edges in a column.
+
+\begin{lemma}\label{lem:restore}
+Let \(X_1,\ldots,X_N\) be pairwise independent finite-valued
+random variables on a finite probability space with law \(\mu\).
+Suppose every positive atom of each marginal has mass at least
+\(\rho>0\). If an event \(B\) has probability \(\delta\le1/6\)
+with \(5N\delta\le \rho\), there is a probability law \(\nu\) on
+\(B^c\) with the same individual marginals and \(\nu\le2\mu\).
+\end{lemma}
+\begin{proof}
+Discard null outcomes. Let \(Y\) be the vector of all centred
+indicators \(\mathbf{1}_{\{X_i=a\}}-\Pr(X_i=a)\). For any linear
+functional \(f\), write \(Z=f(Y)=\sum_i Z_i(X_i)\) by grouping
+coordinates, so each summand is centred. Pairwise independence gives
 \[
- (1+O(n^{-38}))p_i(x,c).
+ Z_i(a)=\mathbb E[Z\mid X_i=a],
+ \qquad \|Z\|_\infty\le (N/\rho)\mathbb E|Z|.
 \]
-The chosen edges of different colours may be strongly dependent.
+Indeed, conditioning on any one coordinate leaves all other summands
+centred, and the absolute conditional mean is at most
+\(\mathbb E|Z|/\rho\). Consider the compact convex set of vectors \(\mathbb E[wY]\)
+where \(w=0\) on \(B\) and \(3/4\le w\le5/4\) elsewhere.
+For the given functional take
+\(w=\mathbf{1}_{B^c}(1+\operatorname{sgn}(Z)/4)\). Then
+\[
+ \mathbb E[wZ]\ge\tfrac14\mathbb E|Z|
+      -\tfrac54\delta\|Z\|_\infty\ge0.
+\]
+Thus no strict separating functional exists and the set contains
+zero. Choose a weight giving zero and put
+\(d\nu=w\,d\mu/\mathbb Ew\). Since \(\mathbb Ew\ge5/8\),
+the density is at most two.
+\end{proof}
+
+Apply Lemma~\ref{lem:restore} to the individual draws, counting
+repetitions separately. Here \(N\le ns\), \(\rho=1/(2n)\) by Lemma~\ref{lem:matching}, and the
+probability of failing the tests is at most \(n^{-40}\). Draw under
+the corrected law, then sample a rainbow basis from the convex
+decomposition of the empirical weights. Every edge has its original
+matching marginal, since each draw has kept its law. Any prescribed
+collection of cells can be realised only if every specified edge
+appears in its own sample. This event costs at most twice its
+probability under independent sampling.
+The chosen basis still has maximum degree \(O(s)\).
 
 \subsection{Control along the process}
 
-Fix the column order for the moment. If the selection marginal
-were exactly \(p_i\), the conditional expectation of every future
-matching marginal in that colour would equal its current value.
-This follows by exposing the current partner in a uniform matching
-and completing uniformly. The relative error above thus gives
-drift \(O(n^{-38})\) for each tracked quantity before stopping.
-For the matrices this follows by comparison in the positive
-semidefinite order, since the conditional matrices in a given
-colour are positive semidefinite and the sum of their ideal means
-has bounded norm.
+Fix the column order. Conditional on any history before stopping,
+the partner selected in a given colour has its uniform matching
+marginal. In a uniform matching, revealing that partner leaves a
+uniform matching on the residual graph. The tower property therefore
+makes every future matching marginal a martingale until it is frozen.
+The same holds for the tracked matrices and scalar tests by linearity.
 
 Every step changes a tracked matrix by \(O(s/t)\) in norm.
 Indeed the change on surviving edges is \(O(1/t^2)\) per edge by
@@ -839,29 +898,26 @@ Lemma~\ref{lem:matching}. Their unweighted Laplacian sum is bounded
 in the positive semidefinite order by \(O(t)\) times the old tracked
 matrix, by the lower marginal bound. Each removed edge loses
 \(O(1/t)\) in weight and the removed set has degree \(O(s)\).
-The scalar incidence bounds follow in the same way. Freeze quantities
-when their column is filled and at the first stop, including the
-step causing that stop. The sum of squared bounds on the centred
+The scalar incidence bounds follow in the same way. Freeze the tests for the current column at their values just before
+its exposure. Update all other active tests through the step causing
+a stop, then freeze them as well. The sum of squared bounds on the centred
 increments is \(O(s^2/L)\). Matrix Azuma, applied to both signs,
 and its scalar counterpart show that a deviation stop has
 overwhelmingly small probability, since
-\(\varepsilon^2 L/s^2\) grows as a positive power of \(n\).
+\(\varepsilon^2 L/s^2\) is at least a positive power of \(n\).
 There are only polynomially many quantities and times to test.
 
 For completeness, the missing-degree condition needs control in
 both vertex classes. If the process stops, complete each remaining
 matching uniformly for this test alone. Such matchings exist because
 each previous assigned edge had positive marginal at the time.
-Conditional on any fixed column order, the trajectory of a single
-colour, including this completion, differs in total variation by
-\(O(n^{-37})\) from that of a uniform matching in its initial graph.
-Indeed at each exposure, even given the other colours' histories,
-the partner distribution has relative error \(O(n^{-38})\) or
-is exact after the stop. Averaging over histories given the
-colour's own past and multiplying these bounds proves the claim.
-Hence for each separate colour we may estimate events under the
-product law of a uniform initial matching and an independent random
-column order, with the indicated additive error.
+Conditional on any fixed column order, each colour now has exactly
+the law of a uniform perfect matching of its initial graph. Indeed,
+before and after the stop its next partner, even given the histories
+of all colours, has the uniform residual matching marginal.
+Induction on the exposed positions gives the assertion. Thus for a
+single colour we can use an independent uniform matching and a random
+column order.
 
 Each remaining suffix of physical columns is a uniform subset of
 the original middle columns. Hypergeometric bounds give \(t_i\ge c_3t\)
@@ -878,7 +934,7 @@ probability. Expose them successively and use the upper bound
 \(O(1/n)\) on each partner throughout these \(o(n)\) exposures.
 All the tail estimates hold uniformly since \(a_0L\gg\log n\).
 
-Taking a union bound, including the separate total variation costs,
+Taking a union bound
 shows that with probability \(1-o(1)\) all middle columns are filled
 without a stop. Let \(F_i\) be the resulting \(L\) leftover edges
 of colour \(i\). At each final cell of colour \(i\) at most
@@ -947,8 +1003,8 @@ one edge will be used from each assigned list. We need the original
 sampling law of these lists, even though the middle columns
 and the placements of \(F_i\) depend on them.
 
-For this purpose generate the marks regardless of any earlier
-failure, and make the list assignments regardless of whether
+If the earlier stages fail, set all \(F_i\) to the empty set before
+generating the marks. Generate the marks regardless of failure and make the list assignments regardless of whether
 the marked cells could be filled. At a fixed column \(c\) give
 each colour without an unmarked cell there a fresh uniform list
 index as well, used only for probability estimates. Conditional on
@@ -1065,6 +1121,85 @@ with \(n\) edges on \(n+1\) vertices, hence a tree. Its cells give
 one edge per colour, and all placements preserved the original
 edge inventory. This proves Theorem~\ref{th:trees}.
 
+\section{Counting solutions and prescribing columns}
+
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+Fix everything chosen before the middle stage, including the orders
+in which middle columns are processed in the different parts. We
+may choose these data so that the conditional probability of success
+through the last stage is at least \(1/2\), by averaging over the
+experiment just proved successful with probability \(1-o(1)\).
+We impose no conditioning on future success when running the
+remaining steps. Work through one part at a time.
+
+In each part count only the steps at which at least \(n/\lambda\)
+middle columns remain. At such a step with \(l\) unfilled cells, fix
+one proposed edge for each of those cells. Before a stop, each
+matching marginal is at most \(C\lambda/n\), by the residual size
+bounds and Lemma~\ref{lem:matching}. In the product experiment the
+probability that every proposed edge appears among the draws of
+its own colour is at most \((Cs\lambda/n)^l\). This uses only the
+union bound over the \(s\) draws within each cell and independence
+across cells. The rounding can select only drawn edges.
+Lemma~\ref{lem:restore} therefore bounds the conditional probability of
+the proposed column segment by \(2(Cs\lambda/n)^l\).
+
+There are \(O_K(n)\) counted steps. Their cell counts sum to
+\(n^2-O_{K,D}(n^2/\lambda)\). Indeed, early and final columns use
+at most \(n(T+Q)\) cells and the omitted tail of each part uses
+at most \(n\lceil n/\lambda\rceil\). Connecting edges use \(nq\)
+cells, exceptional colours at most \(ne_*\), and all extra edges
+together at most \(\sum_f\sigma(S_f)\). These bounds hold for
+every admissible preliminary choice.
+
+Fix a complete array. Its entries at the counted steps will never
+be changed by the final switches, which act only in early columns.
+Multiply the conditional bounds along histories agreeing so far,
+discarding stopped histories and bounding all other steps by one.
+The probability of success with that particular output is at most
+\[
+ 2^{O_K(n)}(Cs\lambda/n)^{n^2-O_{K,D}(n^2/\lambda)}
+ =\exp\{-n^2\log n+O_{K,D}(n^2\log\log n)\}.
+\]
+The claimed lower bound follows by summing over the possible outputs.
+\end{proof}
+
+\subsection*{How different must the columns be from the rows?}
+One might hope to recover the input paths as the column edge sets.
+In fact the following examples force almost every cell to miss its
+prescribed set, despite having many rainbow tree decompositions.
+
+\begin{proposition}\label{prop:separate}
+For every sufficiently large \(n\) there are \(n\) Hamilton paths
+of edge multiplicity at most two for which every row arrangement,
+under every permutation of the prescribed column sets, has exactly
+\(n^2-2n\) misses for even \(n\) and \((n-1)^2\) for odd \(n\).
+Here we compare unordered endpoint pairs, ignoring colour. A miss is
+an entry outside the prescribed edge set of its column.
+\end{proposition}
+\begin{proof}
+Use the classical Walecki construction. On \(\{\infty\}\cup\mathbb Z_{2m}\)
+the cycles
+\[
+ \infty,s,s-1,s+1,s-2,s+2,\ldots,s-(m-1),s+(m-1),s-m,\infty
+ \qquad(0\le s<m)
+\]
+partition the edges. Indeed the finite edges of each cycle are exactly
+the distinct-endpoint pairs of sums \(2s-1\) and \(2s\) modulo \(2m\),
+and the two ends of the finite paths together exhaust the residues.
+For \(n=2m\) delete one edge from each cycle and use each path twice.
+For \(n=2m-1\) delete the vertex \(\infty\) from every cycle, use
+one resulting path once and each other path twice.
+
+Distinct paths are edge-disjoint. If a path has multiplicity \(a\),
+precisely the \(a^2\) intersections of its rows and prescribed
+columns are correct for that path. This gives \(2n\) correct cells
+in the even case and \(2n-1\) in the odd case. Theorem~\ref{th:count}
+still applies to both families. Thus an abundance of rainbow tree
+decompositions can coexist with almost complete failure of the
+prescribed edge sets.
+\end{proof}
+
 For paths the remaining question is whether the multiplicity bound
 can be removed. The proof uses it twice in a substantial way.
 Nearly tight sets have linear size, and deleting the vertices of
@@ -1074,11 +1209,12 @@ Both conclusions can fail when many paths share a long segment.
 \par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
 
 \begin{thebibliography}{99}
+\raggedright
 
 \bibitem{AG}
 A. Asthana and S. Goyal,
 Rainbow stars and Rota's basis conjecture for graphic matroids,
-\allowbreak\href{https://arxiv.org/abs/2310.19242v2}{arXiv:2310.19242v2} (2023).
+\href{https://arxiv.org/abs/2310.19242v2}{arXiv:2310.19242} (2023), version 2.
 
 \bibitem{Ercan}
 E. Ercan,
