@@ -32,7 +32,11 @@ def estimates():
     assert 8*(F(155, 10000) + lam + F(1, L)) < F(1, 2)
     k = F(100, 99) - 1 + h
     assert k < F(10203, 1000000)
-    assert 1-h-k-2*h > F(98, 100) > F(24, 25)
+    # A trimming step consumes an edge only at vertices in the other parts.
+    assert min(1-k, 1-2*h, F(99,100)-2*h) > F(98,100)
+    assert 1+k < F(1011,1000)
+    assert F(1011,1000)-F(98,100) < F(98,100)/2
+    assert F(98,100) == F(24,25) + F(1,50)
     print('02: rational bounds passed')
 
 

@@ -9,4 +9,4 @@ Run `python checks/examples.py` with Python 3.10 or later from the repository ro
 
 These tests illustrate the arguments on finite inputs. The manuscripts contain the general proofs.
 
-Two separate checks can be run with `python checks/paper04.py` for a rank-four choice lemma and `python checks/paper06.py` for the arithmetic of the multiplicity reduction through rank 300.
+Two separate checks can be run with `python checks/paper04.py` for the earlier rank-four selection argument (superseded by the uniform three-column argument in Section 6.3) and `python checks/paper06.py` for the arithmetic of the multiplicity reduction through rank 300.

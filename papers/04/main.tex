@@ -61,6 +61,11 @@ Any \(m\ge r\) pairwise disjoint bases of a rank-\(r\) split matroid
 admit a rainbow decomposition.
 \end{theorem}
 
+For disjoint bases of a sparse paving matroid, the Lean development
+in~\cite{MDS} gives a rectangular decomposition for \(m\ge r+1\).
+Theorem~\ref{th:split} includes the square case and allows arbitrary
+split matroids.
+
 The second allows repetitions. Two nonloops have the same
 \emph{direction} if they belong to the same parallel class.
 
@@ -507,15 +512,16 @@ We obtain
 \]
 where \(\alpha,\delta\) are involutions fixing only \(i\), and
 \(\beta,\gamma\) are involutions fixing only \(j\).
-In the union of the matchings for \(\alpha,\beta\), the path
-from \(i\) to \(j\) starts with a \(\beta\)-edge and ends with an
-\(\alpha\)-edge. If its length is \(2s\), then \(\alpha\beta\)
-forms a cycle of length \(2s+1\) on these vertices and takes
-\(s\) iterations to go from \(i\) to \(j\): it visits the even
-positions forwards and the odd positions backwards. For
-\(\gamma\delta\) the order is reversed. Equality of cycle lengths
-forces the same \(s\), but the forward distance is now \(s+1\).
-This is impossible.
+Put \(P=\alpha\beta=\gamma\delta\), composing from right to
+left. Both \(\alpha\) and \(\delta\) conjugate \(P\) to its
+inverse and fix \(i\). Thus both send \(x_s=P^s(i)\) to \(x_{-s}\).
+The orbit length cannot be even, since its midpoint would be a
+second fixed point of \(\alpha\). Write it as \(2s+1\).
+Then \(\beta=\alpha P\) fixes \(x_s\), whereas
+\(\gamma=P\delta\) fixes \(x_{s+1}\). Both points must be \(j\).
+Consecutive points of this orbit coincide only if its length is one,
+which would give \(i=j\).
+
 \end{proof}
 
 
@@ -654,113 +660,65 @@ Using the new word as zero, the three supports are
  A=\{t,a_1,\ldots,a_k\},\qquad
  B=\{t,b_1,\ldots,b_k\},\qquad C=\{w,a_1,\ldots,a_k\}.
 \]
-Regard \(\{t,w\}\) as one additional pair.
-
-\begin{claim}\label{cl:double}
-A set taking both members of one pair, neither member of another,
-and one member of every remaining pair is good.
-\end{claim}
-\begin{proof}
-For each \(i\) form \(R\) by switching \(A,B\) at all indices
-except \(i\), leaving their other column with \(t,b_i\) and
-the \(a_j\) for \(j\ne i\). This other column forces \(t,w\)
-to be paired in \(R,C\) by Lemma~\ref{lem:splitall}.
-A switch sending \(b_j\) from \(R\) to \(C\), \(j\ne i\), therefore
-replaces some \(a_h\), \(h\ne i\), and makes \(C-a_h+b_j\) bad.
-For fixed \(j\) the index \(h\) must be the same for every
-\(i\ne j\), since two different choices would give adjacent bad
-sets from the same unchanged \(C\). Thus \(h=j\).
-
-It follows by odd subsets of these switches that every odd word
-with \(w\) is bad, except possibly the word of all ones:
-choose an index \(i\) where the word has a zero. Every even word
-with \(t\) is already known to be bad. A set as in the claim is
-adjacent to four words, counting the choice of \(t,w\) as a further
-coordinate. Exactly two of these have even total parity, assigning
-zero to \(t\) and one to \(w\). At most one is the exception.
-\end{proof}
-
-In the pairing of \(A,B\) all switches must respect the indices,
-since a crossed switch would repair both columns by
-Claim~\ref{cl:double}. At least \(k-2\) indices align directly
-by colour. In fact the component through \(t\) can account for
-at most one paired exchange, and at most one pair of odd paths
-is possible, since odd paths can be paired arbitrarily. Every
-remaining pair is a path of length two through a common colour.
-
-For the disjoint supports \(B,C\), any switch exchanging
-\(b_i,a_j\) for \(i\ne j\) would keep both supports good by the
-claim and give \(B\) even distance \(k-1\) from \(A\).
-Thus the permutations of all \(k+1\) pairs obtainable by pairing
-the endpoints are the identity or a transposition involving
-\(\{t,w\}\). Here again at least \(k-2\) ordinary indices align
-directly by colour. Indeed, three unmatched endpoints on each
-side allow a crossed ordinary pair. With two on each side they
-must consist of the special index and the same ordinary index
-on both sides. With at most one on each side, at most one ordinary
-index is lost to an unmatched endpoint and at most one more to a
-transposition. For \(k\ge5\) some index aligns directly in both
-comparisons. Its \(a_i\) in \(A,C\) then has the same colour as
-\(b_i\) in \(B\), which repeats a colour--direction incidence.
-
-\subsection{The remaining triple of columns in rank four}
-
-Here \(k=3\). Relabel the special pair as \(\{a_1,b_1\}\), so
-the three supports, in a convenient order, are
+We will rearrange just these three columns. First observe that
+\(B-b_i+a_i\) and \(C-a_i+b_i\) are bad for every \(i\).
+The first assertion follows by a single switch with \(A\).
+For the second, choose \(h\ne i\) and switch just \(i,h\) between
+\(A,B\). The new bad column \(R\) has
 \[
-   A=\{a_1,a_2,a_3,a_4\},\quad
-   C=\{b_1,a_2,a_3,a_4\},\quad B=\{a_1,b_2,b_3,b_4\}.
+ R\setminus C=\{t,b_i,b_h\},\qquad C\setminus R=\{w,a_i,a_h\}.
 \]
-Call the \(a\)'s the default directions. Let \(W\) consist of the
-colours occurring three times in the three columns.
-We will select a new column of four distinct colours including
-\(W\). It will use \(b_1,b_j\) for some \(j>1\), one occurrence
-from \(L=\{a_1,a_j\}\), and one from the two remaining default
-directions \(D\). Such a column is good by Claim~\ref{cl:double}.
+Its companion contains \(t,a_i,a_h\) and none of \(w,b_i,b_h\).
+By Lemma~\ref{lem:splitall}, \(b_i\) must be paired with \(a_i\)
+or \(a_h\) in any pairing of \(R,C\). Hence either \(C-a_i+b_i\)
+or \(C-a_h+b_i\) is bad. If the first were good, two different
+choices of \(h\) would give adjacent bad sets.
 
-Let \(p\) be the colour of \(b_1\) and \(q_j\) that of \(b_j\).
-Choose \(q_j\ne p\) leaving at most two required colours in
-\(W\setminus\{p,q_j\}\). If \(|W|=4\) all occurrences have
-colours in \(W\). If \(|W|=3\) and \(p\notin W\), at least two of
-\(q_2,q_3,q_4\) belong to \(W\). This proves the choice in all
-cases. Every remaining required colour has two distinct default
-directions from \(A,C\). Call a colour flexible if it has defaults
-from both \(L,D\).
+Denote the colours of \(a_i\) in \(A,C\) by \(\alpha_i,\gamma_i\),
+respectively, and that of \(b_i\) in \(B\) by \(\beta_i\).
+Write \(p\) for the colour of \(w\) in \(C\).
+We have \(\alpha_i\ne\gamma_i\), since a colour contains each
+direction at most once. Also \(\beta_i\ne p\). Indeed, in the
+preceding construction choose \(h\ne i\). The occurrence of
+\(b_i\) in \(R\) has retained its original colour. If this were
+\(p\), exchanging \(b_i,w\) directly would give neighbours of
+the bad sets \(R,A\), respectively, repairing the layout.
 
-If two colours are required, they cannot both have only \(L\),
-since each would need the one occurrence of \(a_j\) in \(C\).
-If both have only \(D=\{a_\ell,a_v\}\), they must have both those
-directions and the two remaining outsider colours \(q_\ell,q_v\)
-in \(B\). Use \(q_\ell\) instead of \(q_j\). Now \(q_v\) is
-flexible in the new groups, so can supply whichever group is
-needed after accommodating \(q_j\) if required. In all other cases
-we may take one default from each required colour directly.
+For \(i\ne j\) we cannot exchange \(b_i\) in \(B\) directly for
+\(a_j\) in either \(A\) or \(C\). In both cases the new \(B\)
+would be adjacent to the bad set \(B-b_i+a_i\). The new \(A\)
+would be adjacent to \(A\), or the new \(C\) to \(C-a_i+b_i\).
+Thus both changed columns would be good. In the second case the
+new \(B\) would also be at even distance \(k-1\) from the sole
+bad column \(A\).
 
-Suppose at most one colour is required. The colours \(p,q_j\)
-have at most two default occurrences each, and \(p\) has at most
-one from \(D\). Thus a \(D\)-occurrence is available outside these
-colours. A required colour offering only \(L\) can use this choice.
-If it is flexible, some further colour has a default occurrence,
-since \(p,q_j\) and any third colour account for at most seven of
-the eight defaults. With no required colour the same count allows
-distinct choices as soon as both groups are available. A required
-colour offering only \(D\) needs just an available \(L\)-occurrence.
+A direct exchange is possible for equal colours or if each colour
+is absent from the other column. It follows that \(A\) misses at
+most one of the colours \(\beta_i\). Otherwise \(A\) also has
+at least two colours missing from \(B\), one of them on an \(a_j\),
+and we could choose a missing \(\beta_i\) with \(i\ne j\).
+The same argument applies to \(C\).
 
-The only difficulty left is that all four \(L\)-occurrences might
-belong to \(p,q_j\). Then \(p\) uses \(a_1\) in \(B\) and \(a_j\)
-in \(A\), so \(q_j\) uses \(a_j\) in \(C\) and \(a_1\) in \(A\).
-Replace \(q_j\) by any other \(q_\ell\). The newly required colour
-\(q_j\) is flexible, as is any still required colour previously
-confined to \(D\). This completes the selection.
+At most one \(\beta_i\) can occur on \(t\) in \(A\).
+Since \(k\ge3\), some \(\beta_i\) equals \(\alpha_i\).
+This colour is absent from \(C\), since it equals neither
+\(\gamma_i\) nor \(p\), and cannot occur on any other \(a_j\).
+For every \(j\ne i\) we must therefore have \(\beta_j=\gamma_j\).
+Such a colour can occur in \(A\) only on \(t\). Choose \(j\ne i\)
+for which it is absent from \(A\).
 
-Remove the selected column. Every remaining colour occurs at most
-twice. Identify the two remaining outsider occurrences temporarily
-at a single direction vertex. The bipartite multigraph has maximum
-degree two, so splits into two matchings of size four by the
-balancing argument of Section~\ref{sec:paths}. Each contains one
-outsider and three distinct defaults. These are neighbours of
-the bad set \(A\), hence good. This contradiction finishes the
-sparse paving case.
+Make the following simultaneous replacements, with superscripts
+indicating the source column of a transferred occurrence:
+\[
+  A-a_i+b_j,\qquad
+  B-b_i-b_j+a_i^A+a_j^C,\qquad
+  C-a_j+b_i .
+\]
+The middle column receives exactly the colours it lost. Each
+outer column receives a colour it lacked. These three supports
+are respectively adjacent to the bad sets \(A\), \(B-b_i+a_i\)
+and \(C-a_i+b_i\). All three are therefore good. This finishes
+the sparse paving case, including rank four.
 
 \section{From sparse paving to paving}\label{sec:wide}
 
@@ -780,27 +738,16 @@ Assume no solution exists. We use two properties of any layout
 with one bad column \(A\subseteq F\) and a good column \(B\).
 
 \begin{lemma}\label{lem:wide}
-The number \(k=|B\setminus F|\) is odd. If \(k\ge2\), then
-\(B\cap F\subseteq A\).
+Write \(k=|B\setminus F|\). Then \(k\ne2\), and if \(k\ge2\)
+we have \(B\cap F\subseteq A\).
 \end{lemma}
 \begin{proof}
-Fix a pairing of the exclusive directions of \(A,B\). At each
-subset of switches precisely one of the columns is bad. Indeed, if
-both were bad their hyperplanes would be distinct since their union
-contains the old basis \(B\). They could then be repaired together
-by Lemma~\ref{lem:near}.
+A column with exactly one direction outside \(F\) is a basis:
+the other \(r-1\) directions are independent and span \(F\).
+If \(k=2\), switch one of these outsiders into \(A\).
+Both columns now have exactly one outsider, a contradiction.
 
-Index the vertices of a Boolean cube by these subsets and set
-\(f=1\) when the \(A\)-side is bad and \(f=0\) otherwise.
-If three vertices in a two-dimensional face give bad supports on
-the \(A\)-side, they lie in one hyperplane by adjacency, and their
-union contains the fourth support. The same holds on the \(B\)-side.
-Thus the mod-two sum of \(f\) around every face is zero. Its
-change along any edge depends only on the coordinate of the edge,
-since opposite edges of each face have equal change. At the empty
-subset the switches changing \(f\) are exactly those bringing an
-element outside \(F\) into \(A\). Switching all pairs interchanges
-the supports, proving that \(k\) is odd.
+Fix a pairing of the exclusive directions of \(A,B\).
 
 For each outside element \(b_i\) paired with \(a_i\in A\), a
 single switch makes \(B-b_i+a_i\) bad in
@@ -817,7 +764,7 @@ belong to every \(K_i\), impossible for \(k\ge2\).
 Take the sole bad column \(A\subseteq F\) in the layout just
 constructed, with \(F\) large. Since the input has at least \(m\)
 occurrences outside \(F\), some good \(B\) has \(k\ge2\) such
-directions. By the lemma, \(k\ge3\) is odd and \(B\cap F\subseteq A\).
+directions. By the lemma, \(k\ge3\) and \(B\cap F\subseteq A\).
 Fix \(A,B\) switches \((a_i,b_i)\) as in the proof, and retain the
 notation \(K_i\). Some used direction \(h\in F\setminus A\)
 occurs in a third column \(C\). The lemma gives
@@ -826,15 +773,14 @@ occurs in a third column \(C\). The lemma gives
 Fix a pairing for \(B,C\). At least \(k-1\) switches send an
 outside element \(b_i\) to \(C\) and return an inside element
 \(y_i\in F\) to \(B\), by counting outsiders. Each of these
-switches gives two bad columns. If both were good they would have
-positive even outside counts \(k-1,2\), contradicting
-Lemma~\ref{lem:wide}. If only one were bad it could be repaired
+switches gives two bad columns. If both were good, the new \(C\) would have exactly
+two directions outside \(F\), contradicting Lemma~\ref{lem:wide}. If only one were bad it could be repaired
 with \(A\) since it still has an outsider. In particular
 \(y_i\in K_i\setminus B\).
 
 No switch in this pairing can join two elements of \(F\) or
 two outsiders. Otherwise perform it after either of two different
-switches of the preceding kind. The positive even counts remain,
+switches of the preceding kind. The outside counts remain unchanged,
 so both columns are again bad. By adjacency the element entering
 \(B\) in this additional switch belongs to both corresponding
 \(K_i\)'s, which is impossible outside \(B\).
@@ -903,5 +849,8 @@ Rota's basis conjecture for paving matroids,
 M.~Joswig and B.~Schr\"oter, Matroids from hypersimplex splits,
 \href{https://doi.org/10.1016/j.jcta.2017.05.001}
 {\emph{J. Combin. Theory Ser. A} \textbf{151} (2017), 254--284}.
+\bibitem{MDS} Mathematics Distributed Systems,
+\href{https://mathematics.distributed.systems/proofs/open-rota-basis-matroids/RotaRainbowDecompositions.lean}{\emph{RotaRainbowDecompositions.lean}},
+theorem \texttt{rect\_rota\_sparse\_paving}, accessed 13 December 2026.
 \end{thebibliography}
 \end{document}

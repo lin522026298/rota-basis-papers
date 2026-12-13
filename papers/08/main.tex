@@ -93,7 +93,10 @@ The last condition of Theorem~\ref{th:columns} isolates the cost of
 keeping the prescribed trees. If they may be changed, the supplied
 solution already suffices. In both theorems the specified conditions
 and witnesses can be checked in polynomial time. We reject malformed
-instances. A completed array certifies a positive answer.
+instances. A certificate consists of the row permutations. To verify a column,
+one may root its proposed tree, record a parent edge and a depth at
+each nonroot vertex, and check that depth decreases along every
+parent edge. With $n$ edges on $n+1$ vertices, connectivity suffices.
 
 The two-column problem is closely related to earlier hardness results.
 B\'erczi, Cs\'aji and Kir\'aly~\cite[Theorem~1]{BCK} proved that
@@ -203,24 +206,21 @@ The resulting condition is exactly $E$.
 
 We now ensure that no occurrence edge can leave the occurrence
 columns, while making the fixed rows themselves spanning trees.
-Index the first $d$ columns by $t=0,\ldots,d-1$, with the occurrence
-columns first, and index the leaves by $j=0,\ldots,d-1$ in the order
-displayed above. Give the edge at leaf $j$ in column $t$ to fixed
-row $j-t\bmod d$. Each fixed row then sees each leaf once.
+Index the leaves and the fixed rows by
+$\mathbb Z/s\mathbb Z\times\mathbb Z/4\mathbb Z$. The four blocks
+of leaves are the $a$-leaves, the $b$-leaves and the two halves
+of the $u$-leaves, in that order. Index the first $d$ columns by
+the same group, using block zero for the occurrence columns.
+In column $t$, give row $j$ the edge at leaf $j+t$. Thus each
+fixed row sees each leaf exactly once.
 
-In all auxiliary columns attach every $a$- and $b$-leaf to $z$.
-The $u$-leaves also attach to $z$ except in the four columns given by
-\[
- \begin{array}{c|c}
- t &\text{attachment of every }u\text{-leaf}\\ \hline
- s,\ 3s &\alpha\\
- s+1,\ 3s+1 &\beta
- \end{array}
-\]
-For a fixed row the leaves at $t$ and $t+2s$ are opposite in the
-cyclic list of length $4s$. Exactly one of these two leaves is a
-$u$-leaf. Consequently in each fixed row the components containing
-$\alpha$ and $\beta$ each contain a leaf. All three components meet
+In all but four auxiliary columns every leaf attaches to $z$. In the four exceptional columns the $a$- and $b$-leaves still attach to $z$.
+Choose two distinct indices $p,q$ modulo $s$. Attach all $u$-leaves
+to $\alpha$ in columns $(p,1),(p,3)$ and to $\beta$ in columns
+$(q,1),(q,3)$. For any fixed row, the leaves in the first pair
+of columns lie two blocks apart, so exactly one is a $u$-leaf.
+The same holds for the second pair. Consequently the three components
+of every fixed row all meet
 \[
  V_0=\{z\}\cup\{\text{all leaves}\}.
 \]
@@ -273,7 +273,10 @@ so the row remains a tree. In column $i$ this edge joins the
 $\beta$-component to the $\alpha$-component, completing a tree.
 This gives the previous solution required in Theorem~\ref{th:rows}.
 The update from that solution is the single change $\beta a_i\to za_i$.
-All choices above take polynomial time, proving Theorem~\ref{th:rows}.
+For an input with $v$ variables and $c$ clauses we obtain
+$v+15c+3$ exact-one clauses, so $n=12v+180c+38$.
+The greedy steps can scan all vertex pairs and test component
+membership. All choices take polynomial time, proving Theorem~\ref{th:rows}.
 
 \section{Prescribing all but two columns}\label{sec:cols}
 
@@ -412,25 +415,22 @@ possible directed cycles are the $3k$ local triangles and the $k$
 clause triangles, since edges between these groups only go towards
 the clauses.
 
-A triangle with a repeated colour cannot lie in one column.
-For any of the other triangles, exactly $n$ of the $n(n-1)(n-2)$
-ordered triples of distinct shifts put it in a single column, one
-choice for each column. Under a uniformly random bijection the
-expected number of such triangles is at most
-\[
- \frac{4k}{(n-1)(n-2)}=\frac{1}{3(n-1)}<1.
-\]
-We can choose the shifts deterministically in polynomial time. For
-each triangle and each candidate column, test the already assigned
-shifts. If the required shifts agree with those choices and the
-remaining required shifts are available, the conditional probability
-is $1/(u(u-1)\cdots(u-j+1))$, where $u$ shifts are unused and $j$
-of the triangle's distinct colours remain unassigned. Otherwise it is
-zero. Skip triangles with a repeated colour. Summing these probabilities
-gives the conditional expectation. At each step choose an unused shift
-minimizing it. The expectation cannot increase and ends at an integer
-below one. The resulting solution completes the reduction and the
-proof of Theorem~\ref{th:columns}.
+Each old colour occurs on exactly one edge of these triangles.
+Indeed, in the order of \eqref{eq:classes}, the four colours at
+position $i$ occur on $w_i z_i$, $z_i v_i$, $v_i w_i$ and
+$c_i c_{i'}$, respectively. Thus the triangles use disjoint sets
+of colours.
+
+Start with any bijection between colours and shifts. In each triangle,
+list the three edges in cyclic order. If the first two edges lie in
+the same column, interchange the shifts of the second and third
+colours. The second edge changes column because the shifts are
+distinct. The first edge stays in place, and the interchange affects
+no other triangle. One pass through the triangles therefore leaves
+every column free of directed cycles. The reduction uses $2v+14c+5$ triples for $v$ variables and $c$
+clauses, so $n=24v+168c+62$. Repeated bipartite matching produces
+the prescribed stars in polynomial time, and the shifts take one
+pass through the triangles. This proves Theorem~\ref{th:columns}.
 
 \par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
 

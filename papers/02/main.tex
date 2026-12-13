@@ -30,9 +30,7 @@ Let \(B_1,\ldots,B_n\) be bases of a rank \(n\) matroid. For all
 sufficiently large \(n\), if their union meets at most
 \((1+10^{-6})n\) parallel classes, then one can permute the elements
 of each basis so that every column is a basis. The argument first
-chooses the sets of parallel classes required in the columns. A
-carefully chosen group of columns accommodates all classes of very
-small multiplicity. This leaves a permutation problem for the other
+chooses the sets of parallel classes required in the columns. We reserve a small group of columns for the classes of lowest multiplicity. This leaves a permutation problem for the other
 infrequent classes and a dense triangle decomposition for the frequent
 ones.
 \end{abstract}
@@ -61,8 +59,7 @@ the same element. The conclusion uses every occurrence exactly once.
 For comparison, McGuinness~\cite[Theorem 1.2]{McG} obtained
 \(n-k^3\) disjoint rainbow bases on a ground set of size \(n+k\).
 For arbitrary inputs Montgomery and Sauermann~\cite{MS} give
-asymptotically sharp packing and covering bounds. Here the restriction
-on the support allows exact decomposition.
+asymptotically sharp packing and covering bounds. Here the bound on the number of parallel classes gives all \(n\) bases.
 
 We work on the simplification of the restriction to the given bases.
 Call its elements \emph{symbols}, write \(D\) for the symbol set, and
@@ -243,45 +240,36 @@ than \(1/2\). This is the required local lemma inequality.
 
 \section{A dense triangle decomposition}
 
-Put \(k=|D|-n\). Since \(|D|-h\le n/0.99\), we have
-\(0\le k\le0.010203n\). Write \(h'=\max(h,k)\).
-If \(h<k\), place \(k-h\) frequent symbols successively. Each
-requires a perfect matching between at least \(0.99n\) rows and
-the same number of columns, with at most \(h'\) forbidden partners
-at any vertex. Minimum degree at least half the part size suffices
-by Hall's theorem.
+Let \(k=|D|-n\). Since the \(n+k-h\) frequent symbols each
+occur in at least \(0.99n\) rows, \(0\le k\le0.010203n\).
+Form a tripartite graph on the rows, columns and frequent symbols.
+A vacant cell gives a row--column edge. Each unfilled request
+gives an edge to the requested symbol. At every vertex the
+degrees into the other two parts agree. A triangle fills one
+cell and meets both requests.
 
-There remain \(q=n+k-h'\le n\) symbols. Form a tripartite graph
-with parts the \(n\) rows, the \(n\) columns and these \(q\) symbols.
-Join rows to columns at vacant cells, rows to their remaining
-symbols and columns to their remaining requests. A triangle assigns
-one occurrence. At every vertex the degrees to the other two parts
-are equal. In the three pairs of parts any vertex misses at most
-\(0.010203n\) possible neighbours in the opposite part. Indeed
-a row or column has at most \(h'\) occupied cells and omits at
-most \(k\) symbols, and a frequent symbol misses at most \(0.01n\)
-rows or columns.
+We reduce all three parts to size \(q=\min(n,n+k-h)\). To remove
+a vertex from an oversized part, match its two neighbourhoods to
+one another, take the resulting triangles and delete their edges.
+This preserves local balance. At a surviving vertex the common
+degree drops by at most one, and only when the removed vertex
+belongs to another part.
 
-To equalize the parts, remove \(n-q=h'-k\le h\) rows and the same
-number of columns, one vertex at a time. For each removed vertex
-pair its two neighbour sets by a perfect matching between them and
-take the resulting triangles. Delete their edges and the vertex.
-This preserves equality of the two degrees at every remaining vertex.
-Each removal reduces either degree of a remaining vertex by at most
-one. Throughout, these degrees are at least
-\[
- q-0.010203n-2h>0.98n,
-\]
-since \(q\ge n-h\). Hence the two neighbour sets each have size
-greater than \(0.98n\), and each vertex misses fewer than \(0.02n\)
-vertices in the opposite part. Hall's theorem again supplies the
-matching.
+Initially the rows and columns have degree at least \(n-h\)
+into each opposite part, and the symbols have degree at least
+\(0.99n\). If \(k\ge h\) we remove \(k-h\) symbols. Otherwise
+we remove \(h-k\) rows and as many columns. In either case the
+degrees stay above \(0.98n\), while each part has size at most
+\(1.011n\). Thus the two neighbourhoods to be matched have
+the same size \(t>0.98n\), and each vertex misses fewer than
+\(0.031n<t/2\) possible partners. Hall's theorem gives the matching.
 
-The remaining parts all have size \(q\), and the graph is locally
-balanced with partite minimum degree greater than \(0.98q\).
+The remaining graph is locally balanced, with parts of size
+\(q\ge n-h\) and partite minimum degree at least \(0.98q\).
+
 Barber, K\"uhn, Lo, Osthus and Taylor~\cite[Theorem 1.2(i)]{BKLOT}
 give a triangle decomposition for all sufficiently large \(q\),
-since \(0.98>24/25\). Together with the triangles already chosen,
+with \(\varepsilon=1/50\), since \(24/25+1/50=0.98\). Together with the triangles already chosen,
 this fills every vacancy. Each row uses every prescribed symbol
 once, and every column realizes the basis chosen for it. Replacing
 a symbol in its row by the corresponding original occurrence completes

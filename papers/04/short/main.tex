@@ -1,0 +1,251 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Yan-cheng Lin},pdfdisplaydoctitle=true,pdftitle={Rainbow decompositions of disjoint bases in split matroids}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title[Rainbow decompositions in split matroids]{Rainbow decompositions of disjoint bases in split matroids}
+\author{Yan-cheng Lin}
+\address{Anhui University of Chinese Medicine, China (present affiliation)}
+\email{lin522026298@outlook.com}
+\urladdr{https://orcid.org/0009-0000-8474-1268}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 05B35; Secondary 05C15}
+\keywords{Rota's basis conjecture, split matroid, rainbow basis, basis exchange}
+\begin{document}
+\begin{abstract}
+Let \(M\) be a split matroid of rank \(r\), and let \(m\ge r\).
+We prove that the union of \(m\) pairwise disjoint bases of \(M\)
+can be partitioned into \(m\) bases, each meeting each of the given
+bases at most once. We first treat a family of rank constraints
+with a bound on pairwise intersections. In an optimal partition
+any remaining violation can be moved from one column to another.
+Following the same colour in both directions forces an impossible
+intersection of two constraints.
+\end{abstract}
+\maketitle
+
+\section{Rainbow decompositions}
+
+Colour the elements of \(m\) disjoint bases of a rank-\(r\) matroid
+according to the basis they come from. A set is \emph{rainbow} if
+its colours are distinct. When \(m=r\), a partition into \(m\)
+rainbow bases would put each colour exactly once in every part.
+This is Rota's basis conjecture for disjoint bases. Geelen and
+Humphries~\cite{GH} proved the square case for paving matroids,
+even allowing the target matroid to vary from column to column.
+We consider a single split matroid and allow more colours than
+the rank.
+
+\begin{theorem}\label{th:split}
+Let \(m\ge r\). The union of any \(m\) pairwise disjoint bases of
+a rank-\(r\) split matroid has a partition into \(m\) rainbow bases.
+\end{theorem}
+
+For disjoint bases of a sparse paving matroid, the Lean development
+in~\cite{MDS} gives a rectangular decomposition for \(m\ge r+1\).
+Theorem~\ref{th:split} includes the square case and allows arbitrary
+split matroids.
+
+We start with the part of the proof that uses the split hypothesis.
+Let \(E\) be partitioned into \(m\) colour classes of size \(r\).
+For each member \(H\) of a family of subsets of \(E\) fix an integer
+\(0\le s_H<r\). Suppose that
+\begin{equation}\label{eq:overlap}
+ |H\cap K|\le s_H+s_K-r\qquad(H\ne K).
+\end{equation}
+Call an \(r\)-set \(X\) \emph{good} if
+\(|X\cap H|\le s_H\) for every \(H\). Call \(H\) tight or slack
+at \(X\) according as equality or strict inequality holds.
+
+\begin{proposition}\label{prop:split}
+If \(m\ge r\) and each colour class is good, then \(E\) has a
+partition into \(m\) good rainbow \(r\)-sets.
+\end{proposition}
+
+We call any partition into \(m\) rainbow \(r\)-sets a \emph{layout}
+and its parts \emph{columns}. Such a layout exists. Number the
+colours and columns modulo \(m\) and distribute colour \(i\) over
+columns \(i,i+1,\ldots,i+r-1\), one element in each. The empty
+case is immediate.
+
+\section{Moving an excess}
+
+For every column \(X\) and distinct constraints \(H,K\),
+\[
+ |X\cap H|+|X\cap K|\le r+|H\cap K|\le s_H+s_K .
+\]
+A bad column therefore violates a unique constraint and is slack
+for all others. Its \emph{excess} is the amount by which it violates
+that constraint. Give a good column excess zero. If \(H,K\) are both
+tight at \(X\), equality throughout gives
+\begin{equation}\label{eq:tight}
+ H\cap K\subseteq X\subseteq H\cup K.
+\end{equation}
+In particular, at most one tight constraint contains a given
+element outside \(X\), and at most one misses a given element in \(X\).
+
+Throughout the proof take a layout minimizing the sum of the
+excesses. An exchange is permissible if both columns remain rainbow.
+To find permissible exchanges between two columns, match the two
+entries of each colour present in both and pair the remaining
+entries arbitrarily. Every matched pair can be exchanged.
+
+\begin{lemma}\label{lem:one}
+In a minimum layout with a bad column, exactly one column is bad
+and its excess is one.
+\end{lemma}
+\begin{proof}
+First suppose \(X,Y\) violate different constraints \(H,K\),
+respectively. The sets \(X\cap(H\setminus K)\) and
+\(Y\cap(K\setminus H)\) have total size at least
+\(s_H+s_K+2-|H\cap K|\ge r+2\), since the columns are disjoint.
+Some matched pair joins them. Exchanging it reduces both excesses,
+as the other constraints were slack.
+
+Thus all bad columns violate the same \(H\). Choose one, \(X\).
+Since \(|H|\le m s_H\), some column \(Y\) is slack for \(H\).
+It is good. Some matched pair exchanges an element of \(X\cap H\)
+for one of \(Y\setminus H\). The excess at \(X\) falls by one.
+Minimality forces \(Y\) to acquire excess one at a constraint
+\(K\ne H\), and the resulting layout is again minimum. By the first
+paragraph no violation of \(H\) can remain.
+\end{proof}
+
+Suppose henceforth that the minimum is positive. Write \(X\) for
+the unique bad column and \(H\) for its violated constraint.
+A \emph{candidate} exchanges \(a\in X\cap H\) for
+\(c\in Y\setminus H\) permissibly. It repairs \(X\). Minimality
+forces a constraint \(K\) tight at \(Y\) to become violated,
+so \(a\in K\) and \(c\notin K\). We call \(K\) the \emph{blocker}
+of the exchange. The new layout is still minimum.
+
+\begin{lemma}\label{lem:block}
+If \(Y\) is slack for \(H\), then candidates between \(X,Y\)
+have at least three distinct blockers. Some candidate exchanges
+two elements of the same colour.
+\end{lemma}
+\begin{proof}
+Write \(|Y\cap H|=s_H-d\), with \(d>0\). The matching above
+gives at least \(d+1\) candidates. For any blocker \(K\ne H\),
+\[
+ |(H\cap K)\setminus Y|+|Y\setminus(H\cup K)|
+    = |H\cap K|+r-|Y\cap H|-|Y\cap K|\le d .
+\]
+Each matched pair blocked by \(K\) uses one element from each
+set on the left. Thus one blocker accounts for at most
+\(\lfloor d/2\rfloor\) pairs, proving the first assertion.
+
+If none of the matched candidates has the same colour at both
+ends, their colours on each side are missing from the other column.
+Fix one of the \(a\)'s and pair it in turn with the \(d+1\) or more
+choices of \(c\). These candidates have the same blocker by
+\eqref{eq:tight}, since \(a\notin Y\). The two sets on the left
+now have sizes at least one and \(d+1\), a contradiction.
+\end{proof}
+
+\section{Following a colour}
+
+There is useful freedom in a repaired column. After a candidate
+exchange, write \(X'=X-a+c\). At this position we may put any
+element of the same colour as \(c\) from outside \(H\). Indeed,
+every such replacement repairs the original violation at \(X\),
+and all other constraints were slack there.
+
+\begin{lemma}\label{lem:spare}
+Suppose \(Y\) is slack for \(H\) and the candidate \(a,c\) has
+the same colour at both ends. Then \(c\) is the only element of
+this colour outside \(H\).
+\end{lemma}
+\begin{proof}
+Make the exchange and write \(K\) for its blocker. The new bad
+column is \(Y'=Y-c+a\). The repaired column \(X'\) is slack for
+\(K\), since \(X\) was slack for \(K\) and lost \(a\in K\)
+in exchange for \(c\notin K\).
+
+Suppose there is a second element \(d\) of this colour outside
+\(H\), in a third column \(W\). First let \(W\) be slack for \(K\).
+Among the blockers of candidates from \(Y'\) to \(W\), at most
+one misses \(d\) and at most one contains \(c\), by
+\eqref{eq:tight}. Lemma~\ref{lem:block} gives a candidate whose
+blocker contains \(d\) and misses \(c\). Make this exchange.
+The element leaving \(W\) lies outside the blocker, so \(d\)
+stays. Now swap \(d\) with \(c\) in \(X'\). This repairs \(W\)
+and leaves \(X'\) good, a contradiction.
+
+If \(W\) is tight for \(K\) and \(d\in K\), the matching gives
+a candidate from \(Y'\) to \(W\), since the two loads of \(K\)
+differ by one. Its blocker is \(K\) itself, which contains \(d\)
+and misses \(c\). The same two exchanges work.
+
+Finally let \(W\) be tight for \(K\) and \(d\notin K\).
+Exchange \(a\) in \(Y'\) with \(d\) in \(W\). The bad column
+is now \(W-d+a\), violating \(K\), while \(Y'-a+d\) can
+accept any replacement for \(d\) outside \(K\) of that colour.
+Apply the first case with \(X'\) as the slack column, \(c\) as
+the spare element and \(Y'-a+d\) as the repaired column. This
+again gives a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:split}]
+Choose a same-colour candidate \(a,c\) between \(X\) and a
+column \(Y\) slack for \(H\). By Lemma~\ref{lem:spare}, the
+other \(r-1\) elements of that colour belong to \(H\).
+Make the exchange and apply the lemma in reverse. Now \(Y'\)
+violates \(K\), and \(X'\) is slack for \(K\). The reverse
+exchange sends \(a\) back to \(X'\) and takes \(c\) in return.
+Thus those same \(r-1\) elements belong to \(K\), contrary to
+\(|H\cap K|\le s_H+s_K-r\le r-2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:split}]
+A split matroid has at most one nonuniform connected
+component~\cite[Proposition 15]{JS}. That component is elementary
+split, so its bases are exactly the good sets in the presentation
+of Proposition~\ref{prop:split}, with the component rank in place
+of \(r\)~\cite[Theorems 6, 8 and 11]{BKSYY}. Restrict each input
+basis to this component of rank \(u\) and apply the proposition.
+If all components are uniform, start with empty columns and \(u=0\).
+
+Join each colour to each column missing it. This bipartite graph
+is \((m-u)\)-regular. Choose \(r-u\) disjoint perfect matchings
+and assign to each uniform component as many matchings as its rank.
+For every assigned matching place one unused element of that
+component from each colour into its matched column. Each column
+receives a basis in every component, and the matchings keep its
+colours distinct.
+\end{proof}
+
+\par\medskip\begingroup\hyphenpenalty=10000\noindent\textbf{AI assistance.} GPT-series agents (OpenAI Codex) provided assistance. The author is responsible for the manuscript and accompanying code.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{BKSYY}
+K.~B\'erczi, T.~Kir\'aly, T.~Schwarcz, Y.~Yamaguchi and Y.~Yokoi,
+Hypergraph characterization of split matroids,
+\href{https://doi.org/10.1016/j.jcta.2022.105697}
+{\emph{J. Combin. Theory Ser. A} \textbf{194} (2023), 105697}.
+\bibitem{GH}
+J.~Geelen and P.~J.~Humphries,
+Rota's basis conjecture for paving matroids,
+\emph{SIAM J. Discrete Math.} \textbf{20} (2006), 1042--1045.
+\bibitem{JS}
+M.~Joswig and B.~Schr\"oter, Matroids from hypersimplex splits,
+\href{https://doi.org/10.1016/j.jcta.2017.05.001}
+{\emph{J. Combin. Theory Ser. A} \textbf{151} (2017), 254--284}.
+\bibitem{MDS} Mathematics Distributed Systems,
+\href{https://mathematics.distributed.systems/proofs/open-rota-basis-matroids/RotaRainbowDecompositions.lean}{\emph{RotaRainbowDecompositions.lean}},
+theorem \texttt{rect\_rota\_sparse\_paving}, accessed 13 December 2026.
+\end{thebibliography}
+\end{document}

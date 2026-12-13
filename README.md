@@ -4,14 +4,14 @@ Yan-cheng Lin · [ORCID](https://orcid.org/0009-0000-8474-1268) · Drafts of 13 
 
 This collection studies exact rainbow decompositions, their obstructions, and related questions about matroid intersection. The last paper concerns invariant spaces on paths. The general form of Rota's basis conjecture remains open in this work.
 
-These are private working manuscripts. The written proofs are under review. The [Lean companion](lean/README.md) covers the main statements of papers 01, 03, 06, 09, 10 and 11. Papers 02, 04, 05, 07 and 08 have partial proofs. The [declaration list](lean/RotaSeries/Audit.lean) and [audit results](lean/audit.json) identify the exact verification scope.
+These are private working manuscripts. The [Lean companion](lean/README.md) proves the main statements of 01, 03, 04, 06, 09, 10 and 11 in the models described there. Paper 02 uses the published dense triangle decomposition theorem as an explicit input. Paper 08 has verified finite reductions and certificate checkers. Papers 05 and 07 have partial proofs. See the [declarations](lean/RotaSeries/Audit.lean) and [reference audit](lean/audit.json).
 
 | Paper | Manuscript | Source | Pages |
 |---|---|---|---:|
 | 01 | [The lattice of rainbow bases in a matroid and a polynomial bound for repeated decompositions](papers/01/main.pdf) | [TeX](papers/01/main.tex) | 4 |
 | 02 | [Rota's basis conjecture with a linear bound on the excess of parallel classes](papers/02/main.pdf) | [TeX](papers/02/main.tex) | 4 |
 | 03 | [Common colourings of two matroids when one is paving](papers/03/main.pdf) | [TeX](papers/03/main.tex) | 4 |
-| 04 | [Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids](papers/04/main.pdf) | [TeX](papers/04/main.tex) | 11 |
+| 04 | [Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids](papers/04/main.pdf) | [TeX](papers/04/main.tex) | 10 |
 | 05 | [Rainbow Spanning Trees from Hamilton Paths of Bounded Edge Multiplicity](papers/05/main.pdf) | [TeX](papers/05/main.tex) | 14 |
 | 06 | [Rota's basis conjecture for three repeated bases](papers/06/main.pdf) | [TeX](papers/06/main.tex) | 5 |
 | 07 | [Prescribing the Columns in Rainbow Decompositions of Volume-Sampled Bases](papers/07/main.pdf) | [TeX](papers/07/main.tex) | 6 |
@@ -19,6 +19,8 @@ These are private working manuscripts. The written proofs are under review. The 
 | 09 | [Graphic counterexamples to Chow's rectangular basis conjecture up to width n−2](papers/09/main.pdf) | [TeX](papers/09/main.tex) | 3 |
 | 10 | [When Removable Bases Form a Matroid](papers/10/main.pdf) | [TeX](papers/10/main.tex) | 5 |
 | 11 | [Synchrony and Antisynchrony on a Path](papers/11/main.pdf) | [TeX](papers/11/main.tex) | 4 |
+
+A [short alternative for paper 04](papers/04/short/main.pdf) covers the first theorem alone. The main manuscript is the recommended version.
 
 ## Reading and reproducing the examples
 
