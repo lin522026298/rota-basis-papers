@@ -1,10 +1,13 @@
 cff-version: 1.2.0
-message: "For a specific manuscript, cite the title and version printed in its PDF."
-title: "Rainbow bases and related problems"
+message: "For an individual preprint, include its title and paper number with the DOI of this collection."
+title: "Rota's Basis Conjecture and Related Problems: Eleven Preprints with Lean Verification Materials"
 authors:
   - family-names: Lin
     given-names: Yan-cheng
     orcid: "https://orcid.org/0009-0000-8474-1268"
     affiliation: "Anhui University of Chinese Medicine"
 repository-code: "https://github.com/lin522026298/rota-basis-papers"
-version: "0.1.0-draft"
+version: "1.0"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.25160497"
+url: "https://zenodo.org/records/25160497"

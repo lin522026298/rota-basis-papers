@@ -2,6 +2,8 @@
 
 **Yan-cheng Lin** · [ORCID](https://orcid.org/0009-0000-8474-1268) · Preprints, 13–14 December 2026
 
+[Read the collected volume (72-page PDF)](https://zenodo.org/records/25160497/files/00_Rota_Basis_Collection.pdf) · [Zenodo v1.0](https://doi.org/10.5281/zenodo.25160497) · [All versions](https://doi.org/10.5281/zenodo.25160496)
+
 Write *n* bases of a rank-*n* matroid as the rows of a square. Can we permute each row so that every column is a basis? Rota’s conjecture asks for this in full generality. These papers treat special cases, count solutions and study what happens when some entries or entire column sets are prescribed.
 
 ## Suggested reading order
@@ -36,4 +38,4 @@ The [Lean guide](lean/README.md) states the hypotheses and scope of each formali
 
 - [Audited declarations](lean/RotaSeries/Audit.lean) · [Dependency report and source hashes](lean/audit.json) · [Finite examples](checks/README.md)
 - To build a manuscript, run `tectonic main.tex` in its directory. Each source includes its bibliography.
-- For a citation, use the title and date of the individual preprint. [Collection metadata](CITATION.cff)
+- To cite an individual paper, give its title and paper number with the [collection DOI](https://doi.org/10.5281/zenodo.25160497). The DOI identifies the whole volume. [Citation metadata](CITATION.cff)
