@@ -4,7 +4,7 @@ Yan-cheng Lin · [ORCID](https://orcid.org/0009-0000-8474-1268) · Drafts of 13 
 
 This collection studies exact rainbow decompositions, their obstructions, and related questions about matroid intersection. The last paper concerns invariant spaces on paths. The general form of Rota's basis conjecture remains open in this work.
 
-These are private working manuscripts. The written proofs are under review. The companion Lean project is in progress, and this snapshot makes no claim of machine verification.
+These are private working manuscripts. The written proofs are under review. The [Lean companion](lean/README.md) covers the main statements of papers 01, 03, 06, 09, 10 and 11. Papers 02, 04, 05, 07 and 08 have partial proofs. The [declaration list](lean/RotaSeries/Audit.lean) and [audit results](lean/audit.json) identify the exact verification scope.
 
 | Paper | Manuscript | Source | Pages |
 |---|---|---|---:|
